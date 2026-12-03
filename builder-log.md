@@ -36,3 +36,10 @@ Do not edit or delete past lines.
   "Who's adopting?" toggle; in an AI world the learning half of adoption collapses
   (Rust 60h human -> 8h agent), so the model carries both indices rather than
   assuming a human learner. Ops/money/lock-in deliberately do not collapse.
+- 2026-12-03 visual design: restyled the viewer with the Slush sticker-book system
+  (pastel paper, black outlines, pill nav, huge display wordmark); dropped the
+  dark toggle since the system is light-only. Beat the plain dashboard look, which
+  read like a spreadsheet.
+- 2026-12-03 chart labels: flip inside near the right/top edges and more plot
+  padding, so no point label is clipped; caught by rendering app-performance and
+  llm-models and seeing edge labels run under the card.

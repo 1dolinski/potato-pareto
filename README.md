@@ -182,7 +182,8 @@ evidence behind it.
   page header.
 - **Deep-link a view:** `index.html#llm-models?x=quality&y=maintenance`.
 - Works straight from disk (data embedded, so `file://` needs no fetch);
-  **← / →** switch curves, **◐** toggles light/dark.
+  **← / →** switch curves. Styled with the [Slush](https://styles.refero.design/)
+  sticker-book system (pastel paper, black outlines, pill shapes).
 
 Like `frontier.md`, it is **generated** from the curves by `scripts/build.py` —
 edit a `frontier.json`, run the build, and the page updates. CI fails if it's

@@ -23,6 +23,12 @@ The data schema carries its own `schema_version`.
 
 ### Changed
 
+- Viewer restyled to the **Slush** sticker-book design system (light theme: pastel
+  paper bands, 1px black outlines, pill nav/buttons, 20–40px cards, huge crushed
+  display wordmark, no shadows or gradients). Removed the light/dark toggle — the
+  system is light-only.
+- Fixed point labels clipping at the chart edges: labels now flip inside near the
+  right edge and drop below near the top, with more plot padding.
 - README now leads with an explicit **"For agents: start with `llms.txt`"**
   call-out, including ready-to-run `curl` commands for `llms.txt`, a curve's
   `frontier.json`, and the schema.
