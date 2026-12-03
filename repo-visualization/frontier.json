@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "need": "Understand a GitHub repo's shape — its state machines, how it changes over time, and where the features and bugs live — without reading every line.",
+  "refresh_sources": [
+    "https://gource.io/",
+    "https://codecharta.com/docs/overview/introduction/",
+    "https://codescene.com/pricing",
+    "https://github.com/sverweij/dependency-cruiser",
+    "https://stately.ai/viz",
+    "https://sourcegraph.com/pricing"
+  ],
+  "last_verified": "2026-12",
+  "notes": "Four different pictures get called 'visualize the repo': (1) change over time — gource (animated history), GitHub's Insights; (2) structure/metrics — CodeCharta's 3D city of size/complexity/commits, dependency graphs; (3) behavioural 'where the bugs are' — CodeScene hotspots, change coupling, knowledge maps; (4) state machines — XState/Stately, and only if the code actually models a statechart. No single tool does all four: the frontier is a combination, and the honest answer is 'start free/local, add CodeScene only for the org-level view'. cost = your setup hours + money to first insight; payoff = how much of the picture you actually get.",
+  "entries": [
+    {
+      "id": "github-insights",
+      "name": "GitHub Insights (built-in)",
+      "kind": "platform",
+      "homepage": "https://github.com/features",
+      "open_source": false,
+      "license": "included with GitHub",
+      "cost": {
+        "setup_hours": 0.1,
+        "ai_setup_hours": 0.1,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
+      "payoff": 5,
+      "aspects": {
+        "quality": 5,
+        "speed": 9,
+        "maintenance": 10
+      },
+      "signals": {
+        "adoption": {
+          "value": "on every GitHub repo — Pulse, Code frequency, Contributors, Network graph",
+          "source": "https://github.com/features",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "maintained by GitHub as part of the product",
+          "source": "https://github.com/features",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "github/changelog",
+          "source": "https://github.blog/changelog/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Zero setup: commit frequency, contributors and a commit network, but no structure, dependencies or hotspot analysis",
+            "source": "https://github.com/features",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/features",
+        "https://github.blog/changelog/"
+      ],
+      "verdict": "Free and instant, and the only option with literally no setup — but it shows activity, not shape. You get 'what changed' and 'who', never 'where the bugs are' or 'how it's wired'. The starting point, not the answer."
+    },
+    {
+      "id": "gource",
+      "name": "Gource",
+      "kind": "tool",
+      "homepage": "https://gource.io/",
+      "open_source": true,
+      "license": "GPL-3.0",
+      "cost": {
+        "setup_hours": 1,
+        "ai_setup_hours": 0.5,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
+      "payoff": 6,
+      "aspects": {
+        "quality": 6,
+        "speed": 8,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "~13.2k GitHub stars; the default 'repo over time' animation since 2009",
+          "source": "https://github.com/acaudwell/gource",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "16 releases, 23 tags; steady maintenance",
+          "source": "https://github.com/acaudwell/gource",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "releases on GitHub",
+          "source": "https://github.com/acaudwell/gource/releases",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Animated tree of files/dirs with contributors flying in; parses Git/Mercurial/Bazaar/SVN logs. Beautiful for 'changes over time', useless for structure",
+            "source": "https://gource.io/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://gource.io/",
+        "https://github.com/acaudwell/gource"
+      ],
+      "verdict": "The best 'changes over time' picture and a great thing to show someone — years of history in 90 seconds. It tells you when and where activity happened, not whether the code is any good. On the frontier for the effort-to-story ratio."
+    },
+    {
+      "id": "dependency-cruiser",
+      "name": "dependency-cruiser",
+      "kind": "tool",
+      "homepage": "https://github.com/sverweij/dependency-cruiser",
+      "open_source": true,
+      "license": "MIT",
+      "cost": {
+        "setup_hours": 1,
+        "ai_setup_hours": 0.5,
+        "monthly_usd": 0,
+        "lockin": 2
+      },
+      "payoff": 7.5,
+      "aspects": {
+        "quality": 7.5,
+        "speed": 8,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "the JS/TS standard for dependency graphs + CI layer rules (no-circular, no-orphans)",
+          "source": "https://github.com/sverweij/dependency-cruiser",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "v18; requires Node 22/24/26; commits within days",
+          "source": "https://repowise.dev/blog/comparisons/madge-vs-dependency-cruiser",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "widest output set: dot, archi, mermaid, d2, html matrix, interactive HTML",
+          "source": "https://repowise.dev/blog/guides/javascript-typescript-dependency-graph",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Turns 'how is this wired' into a picture AND a CI gate; --reaches answers 'what breaks if I change this'. (Madge is the quicker one-off, but its latest release is 8.0.0 from Aug 2024.)",
+            "source": "https://repowise.dev/blog/comparisons/madge-vs-dependency-cruiser",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/sverweij/dependency-cruiser",
+        "https://repowise.dev/blog/guides/javascript-typescript-dependency-graph"
+      ],
+      "verdict": "If you want cycles, layering and a blast-radius view for JS/TS, this is the one — and it doubles as an architectural CI gate. Dominated here only because CodeCharta bundles a dependency view with metrics and history for the same effort."
+    },
+    {
+      "id": "codecharta",
+      "name": "CodeCharta",
+      "kind": "tool",
+      "homepage": "https://codecharta.com/",
+      "open_source": true,
+      "license": "BSD-3-Clause",
+      "cost": {
+        "setup_hours": 2,
+        "ai_setup_hours": 1,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
+      "payoff": 8.5,
+      "aspects": {
+        "quality": 8.5,
+        "speed": 6,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "~584 stars; used by MaibornWolff for client 'software health checks'",
+          "source": "https://github.com/MaibornWolff/codecharta",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active (BSD-3); needs Node ≥22.19 and Java 22",
+          "source": "https://codecharta.com/docs/overview/getting-started/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "docs + releases on GitHub",
+          "source": "https://github.com/MaibornWolff/codecharta",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "One map, three views: 3D metric city (area/height/colour = LOC/complexity/commits/authors), domain word cloud, and a dependency graph with cycles and upward deps. Runs fully local, nothing uploaded. Reads Java/TS/Python/Go/Rust/C++/…",
+            "source": "https://codecharta.com/docs/overview/introduction/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://codecharta.com/docs/overview/introduction/",
+        "https://github.com/MaibornWolff/codecharta"
+      ],
+      "verdict": "The best free picture on this curve, and it sits on the frontier: metrics + history + dependencies in one local run, with 'big + tall + red = look here' hotspots and temporal coupling. Needs Node 22 + Java 22, which is the only real cost."
+    },
+    {
+      "id": "codescene",
+      "name": "CodeScene",
+      "kind": "service",
+      "homepage": "https://codescene.com/",
+      "open_source": false,
+      "license": "proprietary (free for OSS)",
+      "cost": {
+        "setup_hours": 1,
+        "ai_setup_hours": 0.5,
+        "monthly_usd": 100,
+        "lockin": 3
+      },
+      "payoff": 9,
+      "aspects": {
+        "quality": 9,
+        "speed": 7,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "the reference 'behavioural code analysis' vendor; G2 leader",
+          "source": "https://codescene.com/pricing",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active: CodeHealth MCP server, PR refactoring agent",
+          "source": "https://codescene.com/product/behavioral-code-analysis",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "pricing/features page, revised for AI-era code",
+          "source": "https://codescene.com/pricing",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "€18/author/mo Standard, €27 Pro (yearly), free for open source; ≈$100/mo for a 5-author team. Hotspots, change coupling, knowledge distribution, bus-factor simulation, file-level X-Ray",
+            "source": "https://codescene.com/pricing",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://codescene.com/pricing",
+        "https://codescene.com/product/behavioral-code-analysis"
+      ],
+      "verdict": "The only tool here that answers 'where are the bugs and who owns them' — hotspots weighted by git activity, temporal coupling, bus-factor. Highest payoff, and on the frontier, but you pay per active author and it's a vendor lock-in. Free for OSS."
+    },
+    {
+      "id": "xstate-viz",
+      "name": "XState / Stately visualizer",
+      "kind": "tool",
+      "homepage": "https://stately.ai/viz",
+      "open_source": true,
+      "license": "MIT (XState) / hosted viz",
+      "cost": {
+        "setup_hours": 0.5,
+        "ai_setup_hours": 0.5,
+        "monthly_usd": 0,
+        "lockin": 2
+      },
+      "payoff": 6,
+      "aspects": {
+        "quality": 7,
+        "speed": 9,
+        "maintenance": 9
+      },
+      "signals": {
+        "adoption": {
+          "value": "the de-facto statechart tool for JS/TS; visualizer built on open-source XState",
+          "source": "https://stately.ai/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active: drag-and-drop editor, AI assistance, export",
+          "source": "https://stately.ai/viz",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "xstate.js.org + Stately releases",
+          "source": "https://xstate.js.org/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Renders a statechart from an XState machine definition (nested states, transitions, simulation). Only works if the code already models a state machine — most repos don't",
+            "source": "https://github.com/statelyai/sketch",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://stately.ai/viz",
+        "https://xstate.js.org/"
+      ],
+      "verdict": "The only real answer to 'show me the state machines' — but it needs a statechart to exist. If your repo has none, you're really asking for a call/flow graph, which is a different tool. Cheap and instant when it applies."
+    },
+    {
+      "id": "structurizr",
+      "name": "Structurizr (C4 as code)",
+      "kind": "tool",
+      "homepage": "https://structurizr.com/",
+      "open_source": true,
+      "license": "Apache-2.0",
+      "cost": {
+        "setup_hours": 3,
+        "ai_setup_hours": 2,
+        "monthly_usd": 0,
+        "lockin": 2
+      },
+      "payoff": 6.5,
+      "aspects": {
+        "quality": 7,
+        "speed": 5,
+        "maintenance": 6
+      },
+      "signals": {
+        "adoption": {
+          "value": "the standard for C4 architecture diagrams defined as code",
+          "source": "https://structurizr.com/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "actively maintained; DSL + renderers",
+          "source": "https://github.com/structurizr",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "GitHub org releases",
+          "source": "https://github.com/structurizr",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Hand-maintained architecture diagrams (context/container/component) kept in version control; not parsed from the code, so it drifts unless you keep it honest",
+            "source": "https://repowise.dev/blog/comparisons/best-codebase-visualization-tools",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://structurizr.com/",
+        "https://repowise.dev/blog/comparisons/best-codebase-visualization-tools"
+      ],
+      "verdict": "Great for the diagram you show stakeholders and keep in git — but it's authored, not derived, so it can lie about the code. Dominated here: same effort as CodeCharta for a picture that goes stale."
+    },
+    {
+      "id": "sourcegraph",
+      "name": "Sourcegraph",
+      "kind": "platform",
+      "homepage": "https://sourcegraph.com/",
+      "open_source": false,
+      "license": "proprietary (self-host or cloud)",
+      "cost": {
+        "setup_hours": 4,
+        "ai_setup_hours": 1,
+        "monthly_usd": 500,
+        "lockin": 4
+      },
+      "payoff": 8,
+      "aspects": {
+        "quality": 8,
+        "speed": 6,
+        "maintenance": 6
+      },
+      "signals": {
+        "adoption": {
+          "value": "cross-repo code search + Code Insights; public search across 1M+ repos",
+          "source": "https://sourcegraph.com/pricing",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active; Deep Search + Code Finder via MCP, credit costs falling",
+          "source": "https://sourcegraph.com/blog/credit-pricing-update",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "pricing/blog updates",
+          "source": "https://sourcegraph.com/pricing",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Enterprise from a $16,000/yr minimum contract; Enterprise Starter $19/user/mo (≤500 devs, 50 GB indexed) — expensive unless you have many repos",
+            "source": "https://codeindex.ai/blog/sourcegraph-pricing",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://sourcegraph.com/pricing",
+        "https://codeindex.ai/blog/sourcegraph-pricing"
+      ],
+      "verdict": "Best-in-class when the question spans *many* repos ('where is this used everywhere?'), and Code Insights tracks metrics over time. For a single repo it's overkill and dominated — the $16k floor is the whole story."
+    }
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "payoff",
+    "chosen_by": "hand",
+    "confidence": null,
+    "note": "This is 'insight per unit of setup + money' — payoff is how much of the picture (time, structure, hotspots, state) a tool actually delivers."
+  },
+  "recommendation": {
+    "mode": "build",
+    "pick": "codecharta",
+    "why": "Run the free local tools yourself: CodeCharta gives metrics + history + dependencies in one local run (best insight per hour on the curve), then gource for the history story. Add CodeScene only if you need cross-team hotspots and will pay per author."
+  },
+  "added": "2026-12-03T20:15:09Z",
+  "updated": "2026-12-03T20:15:09Z"
+}

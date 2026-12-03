@@ -97,3 +97,7 @@ Do not edit or delete past lines.
   badge on the three freshest curves, prints added/updated in the curve head and on
   overlay cards; build.py now emits curves.json (newest-first index) for agents.
   Chose UTC-offset ISO timestamps over date-only so same-day additions still order.
+- 2026-12-03 new curve repo-visualization: 8 tools for seeing a repo's shape
+  (history/structure/hotspots/state machines). Frontier on cost vs payoff =
+  {github-insights, gource, codecharta, codescene}; verdict = run the free local
+  tools (CodeCharta), pay for CodeScene only for org-level hotspots.
