@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "need": "Get a custom backyard home / ADU designed, permitted, manufactured and installed without personally managing a dozen trades and a 12-month site build.",
+  "refresh_sources": [
+    "https://buildcover.com/",
+    "https://www.abodu.com/pricing",
+    "https://www.boxabl.com/learn-more/casita-studio",
+    "https://www.plantprefab.com/",
+    "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/"
+  ],
+  "last_verified": "2026-12",
+  "notes": "Curve seeded from Cover (@coverbuild, buildcover.com). This is the physical-build cousin of the software curves: same question — buy a system or coordinate a from-scratch build — on a different axis pair. Costs are one-time (monthly_usd is ~0 for all but operating your own factory). 'setup_hours' here means YOUR hours babysitting the project, not labour on site. speed = delivery speed (permit-to-keys), the thing prefab is sold on.",
+  "entries": [
+    {
+      "id": "cover",
+      "name": "Cover",
+      "kind": "platform",
+      "homepage": "https://buildcover.com/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 12, "ai_setup_hours": 10, "monthly_usd": 0, "lockin": 3 },
+      "payoff": 9,
+      "aspects": { "quality": 8.5, "speed": 9, "maintenance": 8 },
+      "signals": {
+        "adoption": {
+          "value": "LA prefab homebuilder; expanded from backyard ADUs into ground-up main homes in 2025",
+          "source": "https://x.com/coverbuild",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "actively installing; ships 'in weeks, not years'",
+          "source": "https://buildcover.com/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "company progress posted to X (@coverbuild)",
+          "source": "https://x.com/coverbuild",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "$60M Series B (2021); panelised light-gauge steel system, no drywall, install without a crane",
+            "source": "https://techcrunch.com/2021/10/28/cover-a-modular-home-builder-thats-modeled-in-ways-after-tesla-has-raised-a-60-million-series-b/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://buildcover.com/",
+        "https://x.com/coverbuild",
+        "https://techcrunch.com/2021/10/28/cover-a-modular-home-builder-thats-modeled-in-ways-after-tesla-has-raised-a-60-million-series-b/"
+      ],
+      "verdict": "Fixed price, architect-grade, installed in weeks — 'assembly, not construction'. The fastest path on this curve if you are in Southern California."
+    },
+    {
+      "id": "abodu",
+      "name": "Abodu",
+      "kind": "service",
+      "homepage": "https://www.abodu.com/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 8, "ai_setup_hours": 6, "monthly_usd": 0, "lockin": 2 },
+      "payoff": 8,
+      "aspects": { "quality": 7.5, "speed": 6, "maintenance": 7 },
+      "signals": {
+        "adoption": {
+          "value": "turnkey ADU provider across 90+ California cities",
+          "source": "https://www.abodu.com/pricing",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "operating under new ownership (acquired 2025)",
+          "source": "https://www.therenology.com/guides/adu/prefab/abodu",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "published fixed price list, updated per model",
+          "source": "https://www.abodu.com/fixed-pricing",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "$298,800–$498,800 all-in (385–1,195 sq ft); ~9–12 months incl. permitting, one-day crane set",
+            "source": "https://www.abodu.com/pricing",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.abodu.com/pricing",
+        "https://www.abodu.com/process"
+      ],
+      "verdict": "Cheapest way to make it someone else's problem end-to-end: they permit, foundation, crane and all. Slowest of the prefab options and the newest ownership is a thing to read the contract on."
+    },
+    {
+      "id": "boxabl",
+      "name": "Boxabl Casita",
+      "kind": "platform",
+      "homepage": "https://www.boxabl.com/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 24, "ai_setup_hours": 16, "monthly_usd": 0, "lockin": 3 },
+      "payoff": 7,
+      "aspects": { "quality": 6, "speed": 7, "maintenance": 6 },
+      "signals": {
+        "adoption": {
+          "value": "mass-produced folding steel unit; sold to consumers and developers ($139/sq ft to developers)",
+          "source": "https://www.boxabl.com/developers",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "factory production of a single standardised model",
+          "source": "https://www.boxabl.com/learn-more/casita-studio",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "model + developer pricing published",
+          "source": "https://www.boxabl.com/learn-more/casita-studio",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "$60,000 unit / ~$150,000 turnkey for a 361 sq ft studio; ~$270–$291/sq ft all-in in CA",
+            "source": "https://www.therenology.com/guides/adu/prefab/boxabl",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.boxabl.com/learn-more/casita-studio",
+        "https://www.therenology.com/guides/adu/prefab/boxabl"
+      ],
+      "verdict": "The cheapest per square foot, but it is a standardised box — you take on site work, permits and utilities yourself, which is exactly the coordination this need is trying to avoid."
+    },
+    {
+      "id": "plant-prefab",
+      "name": "Plant Prefab",
+      "kind": "platform",
+      "homepage": "https://www.plantprefab.com/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 60, "ai_setup_hours": 40, "monthly_usd": 0, "lockin": 3 },
+      "payoff": 8.5,
+      "aspects": { "quality": 9, "speed": 5, "maintenance": 8 },
+      "signals": {
+        "adoption": {
+          "value": "custom prefab from any architect; LEED Platinum homes; ADUs to multifamily",
+          "source": "https://theprefablist.com/blog/interview-with-plant-prefab-founder-steve-glenn",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "factory building under California Factory Built Housing certification",
+          "source": "https://plantprefab.com/models/ray-kappe-livinghome-3",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "model catalogue + hard-cost ranges published",
+          "source": "https://plantprefab.com/models/ray-kappe-livinghome-3",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "typical budgets $250–$350+/sq ft (excl. transport, install, site work); hard costs $500–$700+/sq ft on LivingHome models",
+            "source": "https://theprefablist.com/blog/interview-with-plant-prefab-founder-steve-glenn",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.plantprefab.com/",
+        "https://theprefablist.com/blog/interview-with-plant-prefab-founder-steve-glenn"
+      ],
+      "verdict": "Highest design quality on the curve — bespoke architect-grade and sustainable — but you still run design and site work, so it's the least 'hand it over' option among the prefab shops."
+    },
+    {
+      "id": "traditional-custom",
+      "name": "Traditional architect + general contractor",
+      "kind": "method",
+      "homepage": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
+      "open_source": false,
+      "license": "n/a — bespoke contract",
+      "cost": { "setup_hours": 220, "ai_setup_hours": 200, "monthly_usd": 0, "lockin": 4 },
+      "payoff": 7,
+      "aspects": { "quality": 9.5, "speed": 3, "maintenance": 5 },
+      "signals": {
+        "adoption": {
+          "value": "the default method — most custom homes are still built this way",
+          "source": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "n/a — each project is a one-off",
+          "source": "https://finhomecontracting.com/custom-home-building-timeline-phase-by-phase-2026",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a — no upstream to track",
+          "source": "https://finhomecontracting.com/custom-home-building-timeline-phase-by-phase-2026",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "contractor-built homes averaged 11.7 months permit-to-completion (2025 Census / NAHB); custom runs 10–18 months end-to-end",
+            "source": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
+        "https://finhomecontracting.com/custom-home-building-timeline-phase-by-phase-2026"
+      ],
+      "verdict": "Maximum freedom and the highest quality ceiling, bought with ~a year of your calendar, a dozen trades to chase, and the classic mid-project change-order drift. The thing prefab exists to replace."
+    },
+    {
+      "id": "owner-builder",
+      "name": "Owner-builder (be your own GC)",
+      "kind": "method",
+      "homepage": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
+      "open_source": false,
+      "license": "n/a — you carry the risk",
+      "cost": { "setup_hours": 650, "ai_setup_hours": 600, "monthly_usd": 0, "lockin": 5 },
+      "payoff": 6,
+      "aspects": { "quality": 7, "speed": 2, "maintenance": 4 },
+      "signals": {
+        "adoption": {
+          "value": "a minority route; trades off cash for enormous time and risk",
+          "source": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "n/a — your project",
+          "source": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a",
+          "source": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "owner-built homes averaged 14.3 months permit-to-completion (2025), the longest of any delivery method",
+            "source": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/"
+      ],
+      "verdict": "The pure 'build' option, and it is dominated: slowest delivery, all the risk, and the savings rarely beat what a prefab provider quotes."
+    },
+    {
+      "id": "build-panel-factory",
+      "name": "Build your own panelised factory",
+      "kind": "method",
+      "homepage": "https://apnews.com/article/modular-homes-homebuilders-new-home-construction-c28ade759b710fe8e0d06d3b4171adc5",
+      "open_source": false,
+      "license": "n/a — capex-heavy venture",
+      "cost": { "setup_hours": 4000, "ai_setup_hours": 3000, "monthly_usd": 5000, "lockin": 5 },
+      "payoff": 7,
+      "aspects": { "quality": 8, "speed": 2, "maintenance": 3 },
+      "signals": {
+        "adoption": {
+          "value": "n/a — you would be the vendor",
+          "source": "https://apnews.com/article/modular-homes-homebuilders-new-home-construction-c28ade759b710fe8e0d06d3b4171adc5",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "you own the line, the certification and the backlog",
+          "source": "https://www.businessinsider.com/problems-with-prefabricated-homes-why-lennar-bought-veev-2024-1",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a",
+          "source": "https://www.builderonline.com/money/m-a/lennar-acquires-failed-modular-construction-startup-veev_o/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Cautionary case: Veev raised ~$600M, hit a $1B valuation, then liquidated in Nov 2024 and sold its assets to Lennar",
+            "source": "https://www.businessinsider.com/problems-with-prefabricated-homes-why-lennar-bought-veev-2024-1",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://apnews.com/article/modular-homes-homebuilders-new-home-construction-c28ade759b710fe8e0d06d3b4171adc5",
+        "https://www.businessinsider.com/problems-with-prefabricated-homes-why-lennar-bought-veev-2024-1",
+        "https://www.builderonline.com/money/m-a/lennar-acquires-failed-modular-construction-startup-veev_o/"
+      ],
+      "verdict": "The 'build the whole system' trap, and it is dominated for one home: Veev is the proof — roughly $600M raised, a $1B peak, then liquidation. Leave this to the companies selling you a home."
+    }
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "speed",
+    "chosen_by": "hand",
+    "confidence": null,
+    "note": "Delivery speed is the entire premise of this curve ('built in weeks, not years'), so speed is the value axis over cost."
+  },
+  "recommendation": {
+    "mode": "buy",
+    "pick": "cover",
+    "why": "Buy a fixed-price, installed system home; building it yourself (owner-builder) or building the factory (the Veev route) is dominated."
+  }
+}

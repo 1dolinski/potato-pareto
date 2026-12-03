@@ -559,16 +559,26 @@ function renderChart() {
     svg.appendChild(mk('polyline', { points: pts.map(p => p.join(',')).join(' '), class: 'frontier' }));
   }
 
+  const placed = [];
+  const hits = (a, b) => !(a.r < b.l - 2 || b.r < a.l - 2 || a.b < b.t - 2 || b.b < a.t - 2);
   vis.forEach(d => {
     const g = mk('g', { class: 'pt' });
     g.appendChild(mk('circle', { cx: X(d), cy: Y(d), r: 8, class: 'dot ' + (front.has(d.id) ? 'front' : 'dom'), 'data-id': d.id }));
-    // label placement: flip left near the right edge, drop below near the top edge
+    // label placement: flip left near the right edge, drop below near the top edge,
+    // and nudge down when a label would collide with one already placed
     const nx = sx.norm(d.metrics[xKey]), ny = sy.norm(d.metrics[yKey]);
-    const flip = nx > 0.66, below = ny > 0.86;
-    const lab = mk('text', {
-      x: X(d) + (flip ? -13 : 13), y: Y(d) + (below ? 19 : -11), class: 'label',
-      'text-anchor': flip ? 'end' : 'start'
-    });
+    const flip = nx > 0.66, anchor = flip ? 'end' : 'start';
+    const w = Math.min(d.name.length, 34) * 6.6;
+    const lx = X(d) + (flip ? -13 : 13);
+    const boxAt = y => { const l = anchor === 'end' ? lx - w : lx; return { l: l, r: l + w, t: y - 11, b: y + 3 }; };
+    // try candidate offsets in order, keeping the label inside the plot and clear of others
+    let ly = Y(d) - 11, box = boxAt(ly);
+    for (const o of [-11, 19, -26, 34, -41, 49, -56, 64]) {
+      const cand = Y(d) + o, b = boxAt(cand);
+      if (cand > pad.t + 10 && cand < H - pad.b - 4 && !placed.some(p => hits(p, b))) { ly = cand; box = b; break; }
+    }
+    placed.push(box);
+    const lab = mk('text', { x: lx, y: ly, class: 'label', 'text-anchor': anchor });
     lab.textContent = d.name; g.appendChild(lab);
     g.addEventListener('mousemove', e => showTip(e, d, front.has(d.id)));
     g.addEventListener('mouseleave', hideTip);

@@ -70,3 +70,10 @@ Do not edit or delete past lines.
 - 2026-12-03 icons: the site had no favicon (live /favicon.ico 404'd), so added
   favicon.svg + PNG sizes + apple-touch-icon + site.webmanifest, rendered from
   scripts/icon_template.html by scripts/make_icons.sh (Chrome + sips resize).
+- 2026-12-03 new curve home-building: seeded from Cover (@coverbuild). 7 options
+  (Cover, Abodu, Boxabl, Plant Prefab, traditional architect+GC, owner-builder,
+  build-your-own panel factory). Frontier on cost vs speed = {Abodu, Cover};
+  verdict buy. Boxabl's kind had to be 'platform' — 'product' isn't in the enum.
+- 2026-12-03 chart label collisions: long labels ran into each other and onto the
+  axis ticks. Fixed by trying candidate label offsets (above/below/higher/…),
+  keeping each label inside the plot and clear of already-placed ones.
