@@ -15,6 +15,7 @@ The data schema carries its own `schema_version`.
 
 ### Added
 
+- **Open Graph + Twitter meta** on every page, backed by a 1200×630 **`og.png`** social card (generated from `scripts/og_template.html` via `scripts/make_og.sh`).
 - **Deployed**: <https://potato-pareto.vercel.app> (static, `vercel.json` clean URLs; Vercel Authentication disabled so it's public).
 - **Header verdict chip** — each curve now carries a `recommendation` (`build` or `buy` + the pick), shown in the header as *Use **BUY** Firecrawl*. Added to the data model, schema, and CONTRIBUTING.
 - **Category carousel** — the curve tabs are a single-row horizontal scroller, ordered most-recently-opened first (`localStorage`), so the list scales as curves are added; the active curve is first.

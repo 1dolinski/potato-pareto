@@ -140,6 +140,7 @@ in doubt, re-check there before trusting a row:
 potato-pareto/
 ├── README.md              ← you are here
 ├── index.html             ← browser: tab every curve, any two metrics on the axes
+├── og.png                 ← 1200×630 social card (og:image / twitter:image)
 ├── feedback/index.html    ← /feedback: agent instructions (open a PR, deploy)
 ├── llms.txt               ← agent quick-start (contract, metrics, curve index)
 ├── CHANGELOG.md           ← what changed per release
