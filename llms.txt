@@ -87,6 +87,8 @@ Each: need -> default axes (the pair the viewer opens on). `x` is always `cost`.
 - [scripts/choose_default_axes.py](scripts/choose_default_axes.py) — ask Jev for a
   curve's default axes.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — the rules (strict: every claim cites a source).
+- [feedback/index.html](feedback/index.html) — `/feedback`: how an agent opens a PR and deploys on Vercel.
+- [vercel.json](vercel.json) — static deploy config (clean URLs, `llms.txt` as `text/plain`).
 - [CHANGELOG.md](CHANGELOG.md) — what changed per release.
 - [builder-log.md](builder-log.md) — append-only log: what was chosen and what it beat.
 

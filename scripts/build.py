@@ -312,6 +312,7 @@ def render(curve, data):
 # One self-contained page (data embedded, so file:// works) that tabs through
 # every curve and draws its frontier. Generated from the same frontier.json.
 TEMPLATE_PATH = os.path.join(ROOT, "scripts", "site_template.html")
+FEEDBACK_TEMPLATE_PATH = os.path.join(ROOT, "scripts", "feedback_template.html")
 
 CURVE_TITLES = {
     "app-performance": "App performance",
@@ -456,6 +457,24 @@ def main():
                 f.write(site)
             print(f"  {'index.html':20} {len(parsed)} curves, "
                   f"{sum(len(c['items']) for c in site_payload(parsed)['curves'])} options")
+
+    # the static feedback page for agents (PR + deploy instructions)
+    if not errors and os.path.exists(FEEDBACK_TEMPLATE_PATH):
+        with open(FEEDBACK_TEMPLATE_PATH) as f:
+            fb = f.read()
+        fbt = os.path.join(ROOT, "feedback", "index.html")
+        os.makedirs(os.path.dirname(fbt), exist_ok=True)
+        old = None
+        if os.path.exists(fbt):
+            with open(fbt) as f:
+                old = f.read()
+        if check:
+            if old != fb:
+                stale.append("feedback/index.html")
+        else:
+            with open(fbt, "w") as f:
+                f.write(fb)
+            print(f"  {'feedback/index.html':20} agent feedback + deploy page")
 
     for w in warnings:
         print("WARN " + w)

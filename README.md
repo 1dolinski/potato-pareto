@@ -33,6 +33,9 @@ curl -s https://raw.githubusercontent.com/1dolinski/potato-pareto/main/schema/fr
 Raw base: `https://raw.githubusercontent.com/1dolinski/potato-pareto/main/`.
 (`llm.txt` also exists and points at `llms.txt`, for anyone who types it.)
 
+Found a wrong row or a missing curve? **[`/feedback`](feedback/index.html)** has
+the pull-request instructions and how to deploy on Vercel.
+
 ---
 
 ## Why this exists
@@ -136,15 +139,18 @@ in doubt, re-check there before trusting a row:
 ```
 potato-pareto/
 ├── README.md              ← you are here
-├── index.html             ← open in a browser: tab through every frontier
+├── index.html             ← browser: tab every curve, any two metrics on the axes
+├── feedback/index.html    ← /feedback: agent instructions (open a PR, deploy)
 ├── llms.txt               ← agent quick-start (contract, metrics, curve index)
 ├── CHANGELOG.md           ← what changed per release
 ├── CONTRIBUTING.md        ← the rules (read before any PR)
+├── vercel.json            ← clean URLs + text/plain headers for llms.txt
 ├── schema/
 │   └── frontier.schema.json   the shape every curve must validate against
 ├── scripts/
 │   ├── build.py           validate + render every curve (stdlib only)
 │   ├── site_template.html the page shell the visualizer is built from
+│   ├── feedback_template.html the /feedback page shell
 │   └── choose_default_axes.py  ask Jev for each curve's default value axis
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md

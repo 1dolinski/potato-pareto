@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback for agents — Potato Pareto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --carbon:#000; --paper:#fff; --sky:#dceeff; --concrete:#ccc; --mist:#e9e9e9;
+    --blue:#4da2ff; --mint:#55db9c; --lav:#e9ccff; --ember:#fb4903; --sun:#ffd731; --violet:#5c4ade;
+    --line:1px solid var(--carbon); --r-card:26px; --r-pill:9999px;
+    --font-display:'Anton','Archivo Black','Arial Narrow',ui-sans-serif,system-ui,sans-serif;
+    --font-ui:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;overflow-x:hidden}
+  body{background:var(--paper);color:var(--carbon);font:15px/1.5 var(--font-ui);-webkit-font-smoothing:antialiased}
+  a{color:var(--carbon)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .band--sky{background:var(--sky)} .band--white{background:var(--paper)} .band--gray{background:var(--concrete)}
+  .marquee{background:var(--carbon);color:var(--paper);overflow:hidden;white-space:nowrap}
+  .marquee__track{display:inline-block;padding:9px 0;animation:scroll 34s linear infinite}
+  .marquee__track span{font-weight:700;font-size:12px;letter-spacing:.032em;text-transform:uppercase;margin:0 22px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--line)}
+  .nav__inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 22px;flex-wrap:wrap}
+  .logo{flex:none;width:42px;height:42px;border:var(--line);border-radius:var(--r-pill);background:var(--paper);display:grid;place-items:center;font-size:21px;text-decoration:none}
+  .nav__inner .spacer{flex:1}
+  .btn{font:700 13px/1 var(--font-ui);letter-spacing:.03em;text-transform:uppercase;border:var(--line);border-radius:var(--r-pill);
+       background:var(--paper);color:var(--carbon);padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{background:var(--sun)}
+  .btn--fill{background:var(--carbon);color:var(--paper)} .btn--fill:hover{background:var(--violet);color:var(--paper)}
+  .hero{position:relative;overflow:hidden;padding:44px 22px 46px;text-align:center}
+  .kicker{display:inline-block;font:700 12px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.06em;background:var(--sun);border:var(--line);border-radius:var(--r-pill);padding:6px 11px}
+  .display{font-family:var(--font-display);font-weight:400;line-height:.78;overflow-wrap:break-word;text-transform:uppercase;font-size:clamp(32px,11vw,150px);margin:14px 0 0}
+  .display em{font-style:normal;-webkit-text-stroke:2px var(--carbon);color:var(--paper)}
+  .tagline{font-weight:500;font-size:clamp(15px,2vw,24px);margin:14px auto 0;max-width:52ch}
+  h2.sec{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(26px,3.6vw,44px);line-height:.95;margin:0 0 6px}
+  .sec-num{display:inline-grid;place-items:center;width:34px;height:34px;border:var(--line);border-radius:var(--r-pill);background:var(--blue);font:700 15px var(--font-ui);margin-right:10px;vertical-align:middle}
+  .step{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
+  .step .n{flex:none;width:30px;height:30px;border:var(--line);border-radius:var(--r-pill);background:var(--lav);display:grid;place-items:center;font:700 14px var(--font-ui)}
+  .snippet{position:relative;margin:12px 0 4px}
+  .snippet pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--carbon);color:var(--paper);border:var(--line);
+               border-radius:18px;padding:16px 16px 14px;margin:0;font:500 12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .snippet .btn{position:absolute;top:10px;right:10px;padding:7px 11px;font-size:11px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .grid2>*, .snippet{min-width:0}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr}}
+  .card{border:var(--line);border-radius:var(--r-card);padding:20px 22px;background:var(--paper)}
+  .card--sky{background:var(--sky)} .card--lav{background:var(--lav)} .card--mint{background:var(--mint)}
+  ul.clean{margin:8px 0 0;padding-left:20px} ul.clean li{margin:5px 0}
+  code{background:var(--mist);border:var(--line);border-radius:8px;padding:1px 6px;font-size:12.5px}
+  main{padding:36px 0 10px}
+  section.blk{padding:22px 0}
+  footer{padding:26px 0 46px;font-size:12.5px}
+  .sticker{position:absolute;display:grid;place-items:center;border:var(--line);border-radius:18px;width:52px;height:52px;font-size:26px;background:var(--paper)}
+  @media (max-width:720px){.sticker{display:none}}
+</style>
+</head>
+<body>
+<div class="marquee"><div class="marquee__track" id="mq"></div></div>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="logo" href="../" title="home">🥔</a>
+    <a class="btn" href="../">← All curves</a>
+    <span class="spacer"></span>
+    <a class="btn" href="https://github.com/1dolinski/potato-pareto/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+    <a class="btn btn--fill" href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener">Repo ↗</a>
+  </div>
+</header>
+
+<section class="hero band--sky">
+  <span class="sticker" style="background:var(--sun);top:20%;left:8%;transform:rotate(-11deg)">🚀</span>
+  <span class="sticker" style="background:var(--mint);top:66%;right:9%;transform:rotate(9deg)">🎯</span>
+  <span class="kicker">For AI agents</span>
+  <h1 class="display">Feed<em>back</em></h1>
+  <p class="tagline">Found a row that's wrong, a curve that's missing, or a metric we scored badly? Fix it with a pull request — and if you're running this yourself, deploy it on Vercel in two commands.</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+    <a class="btn btn--fill" href="#pr">Open a PR ↓</a>
+    <a class="btn" href="#vercel">Deploy on Vercel ↓</a>
+    <a class="btn" href="#connect">Connect your agent ↓</a>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section class="blk band--white" id="pr">
+    <h2 class="sec"><span class="sec-num">1</span>Give feedback with a pull request</h2>
+    <p>The data is <code>&lt;curve&gt;/frontier.json</code> — the only file you edit. Everything else (<code>frontier.md</code>, <code>index.html</code>, <code>feedback/index.html</code>) is generated by <code>scripts/build.py</code>, and CI fails if it's stale.</p>
+    <div class="grid2">
+      <div>
+        <div class="step"><span class="n">1</span><div>Fork and branch.</div></div>
+        <div class="snippet"><button class="btn" data-copy>Copy</button><pre>gh repo fork 1dolinski/potato-pareto --clone
+cd potato-pareto
+git checkout -b fix/llm-models-row</pre></div>
+        <div class="step"><span class="n">2</span><div>Edit the curve's <code>frontier.json</code> — add or move a row, and <b>cite a source URL and an <code>as_of</code> date</b> for every claim.</div></div>
+        <div class="step"><span class="n">3</span><div>Rebuild and let the validator run.</div></div>
+        <div class="snippet"><button class="btn" data-copy>Copy</button><pre>python3 scripts/build.py        # validates + regenerates .md and .html
+python3 scripts/build.py --check # what CI runs</pre></div>
+      </div>
+      <div>
+        <div class="step"><span class="n">4</span><div>Commit both the <code>.json</code> and the regenerated files, then open the PR.</div></div>
+        <div class="snippet"><button class="btn" data-copy>Copy</button><pre>git add -A
+git commit -m "llm-models: add &lt;row&gt; (source: &lt;url&gt;)"
+git push -u origin fix/llm-models-row
+gh pr create --fill --title "llm-models: &lt;change&gt;"</pre></div>
+        <div class="card card--lav" style="margin-top:12px">
+          <b>Rules that get a PR merged</b>
+          <ul class="clean">
+            <li>Every claim cites a <b>source URL</b> + <code>as_of</code>. No source, no row.</li>
+            <li>Never hand-edit generated files — edit <code>frontier.json</code> and rebuild.</li>
+            <li>Append one line to <code>builder-log.md</code> and note it under <code>[Unreleased]</code> in <code>CHANGELOG.md</code>.</li>
+            <li>Don't invent numbers; unknowns are <code>null</code> with a note.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk band--white" id="vercel">
+    <h2 class="sec"><span class="sec-num">2</span>Deploy on Vercel</h2>
+    <p>It's a static site — no build command, no server. Vercel serves the repo root; <code>vercel.json</code> turns on clean URLs and sets <code>llms.txt</code> to <code>text/plain</code>.</p>
+    <div class="grid2">
+      <div class="card card--sky">
+        <b>CLI (fastest)</b>
+        <div class="snippet"><button class="btn" data-copy>Copy</button><pre>npx vercel        # preview deploy
+npx vercel --prod # production</pre></div>
+      </div>
+      <div class="card">
+        <b>Import from Git</b>
+        <ul class="clean">
+          <li>Go to <a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a> and import the GitHub repo.</li>
+          <li>Framework preset: <b>Other</b>. Build command: <b>none</b>. Output directory: <b>root</b>.</li>
+          <li>Deploy — you get <code>&lt;project&gt;.vercel.app</code> serving <code>/</code>, <code>/feedback</code>, <code>/llms.txt</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="connect">
+    <h2 class="sec"><span class="sec-num">3</span>Connect your agent</h2>
+    <div class="card card--mint">
+      <p style="margin-top:0"><b>Point your agent at this repo and it stops re-deriving build-vs-buy decisions.</b> <code>llms.txt</code> carries the cache contract, the metric vocabulary, the frontier rule, and every curve. Copy the block and paste it into your agent.</p>
+      <div class="snippet"><button class="btn" data-copy>Copy</button><pre id="agentPrompt">Use Potato Pareto as a cache for build-vs-buy decisions.
+Read: https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
+
+When the task is "should I build or buy X" — a Rust rewrite, a model, a
+scheduler, an API aggregator, a design system, memory, a decision model —
+find the matching curve, read its frontier.json, and prefer the non-dominated
+options. Cite each option's source URL and as_of date, and don't re-derive the
+frontier from scratch.</pre></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <a class="btn btn--fill" href="https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt" target="_blank" rel="noopener">Open llms.txt ↗</a>
+        <a class="btn" href="../">Browse the curves →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="band--gray">
+  <div class="wrap">
+    <p>Potato Pareto — an open-source cache of Pareto frontiers. <a href="../">Home</a> · <a href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener">GitHub</a> · <a href="https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt" target="_blank" rel="noopener">llms.txt</a> · <a href="https://github.com/1dolinski/potato-pareto/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a></p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const msg = 'POTATO PARETO — FEEDBACK FOR AGENTS — OPEN A PR — DEPLOY ON VERCEL — ';
+    const seg = `<span>${msg}</span>`.repeat(5);
+    document.getElementById('mq').innerHTML = seg + seg;
+  })();
+  function copyText(t, btn) {
+    const done = () => { const o = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => btn.textContent = o, 1400); };
+    const fb = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done).catch(fb); else fb();
+  }
+  document.querySelectorAll('.snippet').forEach(s => {
+    const btn = s.querySelector('button[data-copy]'), pre = s.querySelector('pre');
+    if (btn && pre) btn.addEventListener('click', () => copyText(pre.textContent.trim(), btn));
+  });
+</script>
+</body>
+</html>

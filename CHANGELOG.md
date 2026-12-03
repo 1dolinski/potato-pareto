@@ -15,6 +15,10 @@ The data schema carries its own `schema_version`.
 
 ### Added
 
+- **`/feedback` page for agents** (`feedback/index.html`): how to give feedback with a GitHub pull request (fork → edit `frontier.json` → `build.py` → `gh pr create`), how to deploy on Vercel (`npx vercel --prod`, or import the repo), and the copy-to-connect agent prompt.
+- **`vercel.json`** — static config: clean URLs, and `text/plain` for `llms.txt`, `llm.txt`, `builder-log.md`.
+- **"Connect your agent" call-out** on the home page with a **Copy agent prompt** button.
+- **Responsive chart**: the plot sizes itself to its container (re-renders on resize, fewer ticks on phones), so it fits a laptop and a phone.
 - **AI-assisted cost axis** (`cost_ai`) and a **"Who's adopting?"** toggle in the
   viewer. Cost to adopt is computed twice — for a human (`setup_hours`) and for an
   agent (`ai_setup_hours`) — so the Rust-vs-Python gap reflects that AI writes both

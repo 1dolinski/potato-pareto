@@ -43,3 +43,11 @@ Do not edit or delete past lines.
 - 2026-12-03 chart labels: flip inside near the right/top edges and more plot
   padding, so no point label is clipped; caught by rendering app-performance and
   llm-models and seeing edge labels run under the card.
+- 2026-12-03 responsive + /feedback: chart now sizes to its container (re-renders
+  on resize, fewer ticks on phones) so it fits a laptop and a phone; added a
+  /feedback page for agents (open a PR, deploy on Vercel), a vercel.json, and a
+  big "connect your agent" call-out with a copy button.
+- 2026-12-03 mobile overflow: grid children got min-width:0 (a table's
+  min-width:440px was forcing the whole page wider than the viewport). Note:
+  headless Chrome clamps its window to ~500px, so 390px screenshots were the page
+  cropped, not real overflow — measured scrollWidth vs innerWidth instead.

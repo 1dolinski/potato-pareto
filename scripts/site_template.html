@@ -18,7 +18,7 @@
     --font-ui:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   }
   *{box-sizing:border-box}
-  html,body{margin:0}
+  html,body{margin:0;overflow-x:hidden}
   body{background:var(--paper);color:var(--carbon);font:15px/1.45 var(--font-ui);-webkit-font-smoothing:antialiased}
   a{color:var(--carbon)}
   .wrap{max-width:1440px;margin:0 auto;padding:0 22px}
@@ -46,8 +46,8 @@
 
   /* ---- hero ---- */
   .hero{position:relative;overflow:hidden;padding:44px 22px 62px;text-align:center}
-  .display{font-family:var(--font-display);font-weight:400;line-height:.76;letter-spacing:-.005em;
-           font-size:clamp(56px,13.5vw,230px);margin:0;text-transform:uppercase}
+  .display{font-family:var(--font-display);font-weight:400;line-height:.78;letter-spacing:-.005em;overflow-wrap:break-word;
+           font-size:clamp(34px,12.5vw,170px);margin:0;text-transform:uppercase}
   .display em{font-style:normal;-webkit-text-stroke:2px var(--carbon);color:var(--paper)}
   .tagline{font-weight:500;font-size:clamp(15px,2.2vw,27px);line-height:1.25;margin:16px auto 0;max-width:44ch}
   .hero__cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
@@ -139,6 +139,26 @@
   footer{padding:26px 0 46px;font-size:12.5px;color:#111}
   footer .wrap p{max-width:100ch}
   code{background:var(--mist);border:var(--line);border-radius:8px;padding:1px 6px;font-size:12px}
+
+  /* ---- connect / call-out ---- */
+  .connect{border-bottom:var(--line)}
+  .connect__inner{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:34px 22px;align-items:center}
+  @media (max-width:860px){.connect__inner{grid-template-columns:1fr}}
+  .connect__kicker{display:inline-block;font:700 12px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.06em;
+                   background:var(--sun);border:var(--line);border-radius:var(--r-pill);padding:6px 11px}
+  .connect__title{font-family:var(--font-display);font-weight:400;text-transform:uppercase;line-height:.88;
+                  font-size:clamp(32px,5vw,68px);margin:14px 0 10px}
+  .connect__sub{font-size:15px;max-width:48ch;margin:0 0 16px}
+  .connect__actions{display:flex;gap:10px;flex-wrap:wrap}
+  .connect__copy pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--carbon);color:var(--paper);
+                     border:var(--line);border-radius:20px;padding:16px;margin:0 0 12px;
+                     font:500 12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:230px;overflow:auto}
+
+  /* ---- mobile tables ---- */
+  .viz>*, .tables>*, .tbl-col, .chart-wrap{min-width:0}
+  @media (max-width:860px){ .tbl-wrap{overflow-x:auto} table{min-width:440px} }
+  @media (max-width:760px){ .tabs{flex-basis:100%} }
+  @media (max-width:520px){ .wrap{padding:0 14px} .nav__inner{padding:10px 14px} }
 </style>
 </head>
 <body>
@@ -148,6 +168,7 @@
   <div class="nav__inner">
     <a class="logo" href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener" title="repo">🥔</a>
     <nav id="tabs" class="tabs"></nav>
+    <a class="btn" href="./feedback/">Feedback</a>
     <a class="btn btn--fill" href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener">Repo ↗</a>
   </div>
 </header>
@@ -162,6 +183,31 @@
   <div class="hero__cta">
     <a class="btn" href="https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt" target="_blank" rel="noopener">For agents: llms.txt</a>
     <a class="btn" href="#app-performance">Jump in ↓</a>
+  </div>
+</section>
+
+<section class="connect band band--white">
+  <div class="wrap connect__inner">
+    <div>
+      <span class="connect__kicker">For AI agents</span>
+      <h2 class="connect__title">Connect your agent<br>in one line</h2>
+      <p class="connect__sub">Point your agent at <code>llms.txt</code> — it gets the cache contract, the metric vocabulary, the frontier rule, and every curve. Or copy the block on the right and paste it straight in.</p>
+      <div class="connect__actions">
+        <a class="btn btn--fill" href="https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt" target="_blank" rel="noopener">Open llms.txt ↗</a>
+        <a class="btn" href="./feedback/">Feedback &amp; contribute →</a>
+      </div>
+    </div>
+    <div class="connect__copy">
+<pre id="agentPrompt">Use Potato Pareto as a cache for build-vs-buy decisions.
+Read: https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
+
+When the task is "should I build or buy X" — a Rust rewrite, a model, a
+scheduler, an API aggregator, a design system, memory, a decision model —
+find the matching curve, read its frontier.json, and prefer the non-dominated
+options. Cite each option's source URL and as_of date, and don't re-derive the
+frontier from scratch.</pre>
+      <button class="btn btn--fill" id="copyPrompt">Copy agent prompt</button>
+    </div>
   </div>
 </section>
 
@@ -218,6 +264,7 @@
     <p>Each point is scored on a set of metrics; put any two on the axes. The frontier is the non-dominated set for the chosen pair — everything else is beaten by something cheaper-and-better or higher-and-higher. Points are drawn dashed to the option that beats them.</p>
     <p><b>cost to adopt</b>: <code>x = 2.0·ln(1+h/8) + 1.5·ln(1+usd/50) + 0.5·(lockin−1)</code>. Two ways to pay it: <b>human</b> (your hours to learn it) or <b>AI-assisted</b> (an agent's hours to write it) — same formula, but AI collapses the learning half, so Rust stops costing ~30× Python. <b>quality/speed/maintenance</b> authored 0–10 (higher better); <b>blended</b> = 0.4·quality + 0.2·speed + 0.2·maintenance + 0.2·cheapness.</p>
     <p>Generated from each curve's <code>frontier.json</code> by <code>scripts/build.py</code>. Numbers are snapshots with an <code>as_of</code> date; the ordering is the claim, not the digits.</p>
+    <p><a href="./feedback/">Feedback &amp; contribute (for agents) →</a> · <a href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener">GitHub</a> · <a href="https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt" target="_blank" rel="noopener">llms.txt</a></p>
   </div>
 </footer>
 
@@ -231,6 +278,17 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp
 const fmtn = (v, d = 1) => Number(Number(v).toFixed(d)).toString();
 const mdir = k => METRICS[k].dir;
 const mlabel = k => METRICS[k].label;
+
+function copyText(t, btn) {
+  const done = () => { const o = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => btn.textContent = o, 1400); };
+  const fallback = () => {
+    const ta = document.createElement('textarea'); ta.value = t;
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done).catch(fallback);
+  else fallback();
+}
 
 let cur = 0, xKey = 'cost', yKey = 'payoff', filter = 'all';
 
@@ -343,17 +401,26 @@ function axisScale(items, k) {
   return { lo, hi, norm: v => (v - lo) / (hi - lo), valueAt: t => lo + t * (hi - lo) };
 }
 
+function chartBox() {
+  const el = document.querySelector('.chart-wrap');
+  const w = Math.max(288, Math.round((el ? el.clientWidth : 720) - 20));
+  const h = Math.round(Math.min(520, Math.max(300, w * 0.62)));
+  return { w, h };
+}
+
 function renderChart() {
   const svg = $('#chart'); svg.innerHTML = '';
   const items = itemsOf(), vis = visible();
   const { dom, front } = analyze(items, xKey, yKey);
-  const W = 760, H = 470, pad = { l: 62, r: 46, t: 34, b: 58 };
+  const { w: W, h: H } = chartBox();
+  const small = W < 520;
+  const pad = { l: small ? 42 : 58, r: small ? 28 : 44, t: 30, b: small ? 46 : 54 };
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const sx = axisScale(items, xKey), sy = axisScale(items, yKey);
   const X = it => pad.l + sx.norm(it.metrics[xKey]) * (W - pad.l - pad.r);
   const Y = it => H - pad.b - sy.norm(it.metrics[yKey]) * (H - pad.t - pad.b);
 
-  for (let t = 0; t <= 1.0001; t += 0.2) {
+  for (let t = 0, step = small ? 0.25 : 0.2; t <= 1.0001; t += step) {
     const yv = sy.valueAt(t);
     svg.appendChild(mk('line', { x1: pad.l, x2: W - pad.r, y1: H - pad.b - t * (H - pad.t - pad.b), y2: H - pad.b - t * (H - pad.t - pad.b), class: 'grid' }));
     const ty = mk('text', { x: pad.l - 10, y: H - pad.b - t * (H - pad.t - pad.b) + 4, class: 'tick', 'text-anchor': 'end' });
@@ -511,6 +578,11 @@ function boot() {
   });
 }
 boot();
+let __rz; window.addEventListener('resize', () => { clearTimeout(__rz); __rz = setTimeout(renderChart, 150); });
+(function () {
+  const b = document.getElementById('copyPrompt'), p = document.getElementById('agentPrompt');
+  if (b && p) b.addEventListener('click', () => copyText(p.textContent.trim(), b));
+})();
 </script>
 </body>
 </html>
