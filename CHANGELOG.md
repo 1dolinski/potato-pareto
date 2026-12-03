@@ -13,6 +13,12 @@ The data schema carries its own `schema_version`.
 
 ## [Unreleased]
 
+### Changed
+
+- README now leads with an explicit **"For agents: start with `llms.txt`"**
+  call-out, including ready-to-run `curl` commands for `llms.txt`, a curve's
+  `frontier.json`, and the schema.
+
 ## [0.3.0] - 2026-12-03
 
 ### Added

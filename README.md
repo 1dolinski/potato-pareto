@@ -12,6 +12,29 @@ there.
 
 ---
 
+## 🤖 For agents: start with [`llms.txt`](llms.txt)
+
+**If you are an agent with no prior context, read [`llms.txt`](llms.txt) before
+this README.** One fetch and you can use this repo as a cache — it carries the
+cache contract, the shared metric vocabulary and the frontier rule, and the
+per-curve index with each curve's default axes.
+
+```bash
+# the agent quick-start (read this first)
+curl -s https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
+
+# any curve's data, the source of truth (substitute the curve name)
+curl -s https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llm-models/frontier.json
+
+# the schema the data validates against
+curl -s https://raw.githubusercontent.com/1dolinski/potato-pareto/main/schema/frontier.schema.json
+```
+
+Raw base: `https://raw.githubusercontent.com/1dolinski/potato-pareto/main/`.
+(`llm.txt` also exists and points at `llms.txt`, for anyone who types it.)
+
+---
+
 ## Why this exists
 
 The same questions get re-researched, badly and expensively, by every agent and
