@@ -314,5 +314,7 @@
     "mode": "buy",
     "pick": "firecrawl",
     "why": "Buy the scraper; self-built crawlers rot as sites change."
-  }
+  },
+  "added": "2026-12-03T12:59:07-05:00",
+  "updated": "2026-12-03T13:37:05-05:00"
 }

@@ -8,6 +8,8 @@ _Default view on the [site](../index.html): **cost vs quality** (chosen by Jev).
 
 **Verdict: BUY** — use `postiz`. Adopt (self-host) Postiz; don't build a scheduler and don't pay per seat.
 
+_added 2026-12-03 · updated 2026-12-03_
+
 Axes: **x = cost to adopt** (lower is better, left of a row is cheaper), **y = payoff** (higher is better). The frontier is the non-dominated set.
 
 ## On the frontier

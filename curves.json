@@ -1,0 +1,135 @@
+{
+  "count": 13,
+  "curves": [
+    {
+      "id": "sha256-risk",
+      "title": "SHA-256 risk",
+      "need": "Work out who gets hurt if SHA-256 is broken by a real cryptanalytic advance, and what each layer's migration costs — so the cheap high-blast-radius fixes get done first.",
+      "added": "2026-12-03T14:26:02-05:00",
+      "updated": "2026-12-03T14:26:02-05:00",
+      "last_verified": "2026-12",
+      "options": 6,
+      "on_frontier": 2
+    },
+    {
+      "id": "elf-on-the-shelf",
+      "title": "Elf on the Shelf",
+      "need": "Deliver 24 nights of Elf on the Shelf magic without burning out — pick the idea style that gives the most kid delight per minute of your evening.",
+      "added": "2026-12-03T14:26:02-05:00",
+      "updated": "2026-12-03T14:26:02-05:00",
+      "last_verified": "2026-12",
+      "options": 7,
+      "on_frontier": 4
+    },
+    {
+      "id": "health-screening",
+      "title": "Health screening",
+      "need": "Screen a healthy, symptom-free adult for hidden disease — whole-body, without a referral — and know whether a paid full-body scan actually buys better outcomes than guideline-based screening.",
+      "added": "2026-12-03T14:14:45-05:00",
+      "updated": "2026-12-03T14:14:45-05:00",
+      "last_verified": "2026-12",
+      "options": 6,
+      "on_frontier": 4
+    },
+    {
+      "id": "home-building",
+      "title": "Home building",
+      "need": "Get a custom backyard home / ADU designed, permitted, manufactured and installed without personally managing a dozen trades and a 12-month site build.",
+      "added": "2026-12-03T14:01:56-05:00",
+      "updated": "2026-12-03T14:01:56-05:00",
+      "last_verified": "2026-12",
+      "options": 7,
+      "on_frontier": 2
+    },
+    {
+      "id": "web-data",
+      "title": "Web data",
+      "need": "Turn web pages into clean, structured data an agent can actually use.",
+      "added": "2026-12-03T12:59:07-05:00",
+      "updated": "2026-12-03T13:37:05-05:00",
+      "last_verified": "2026-12",
+      "options": 6,
+      "on_frontier": 3
+    },
+    {
+      "id": "social-publishing",
+      "title": "Social publishing",
+      "need": "Publish and schedule posts across social accounts without a per-seat tax.",
+      "added": "2026-12-03T12:59:07-05:00",
+      "updated": "2026-12-03T13:37:05-05:00",
+      "last_verified": "2026-12",
+      "options": 5,
+      "on_frontier": 3
+    },
+    {
+      "id": "memory-context",
+      "title": "Memory & context",
+      "need": "Give an agent durable, shareable memory of a project instead of starting cold every session.",
+      "added": "2026-12-03T12:59:07-05:00",
+      "updated": "2026-12-03T13:37:05-05:00",
+      "last_verified": "2026-12",
+      "options": 5,
+      "on_frontier": 2
+    },
+    {
+      "id": "media-generation",
+      "title": "Media generation",
+      "need": "Produce images and video for a product without hiring an artist or running a GPU farm.",
+      "added": "2026-12-03T12:59:07-05:00",
+      "updated": "2026-12-03T13:37:05-05:00",
+      "last_verified": "2026-12",
+      "options": 5,
+      "on_frontier": 4
+    },
+    {
+      "id": "llm-models",
+      "title": "LLM models",
+      "need": "Pick the model that gives the most capability per dollar for an agent workload.",
+      "added": "2026-12-03T12:59:07-05:00",
+      "updated": "2026-12-03T13:37:05-05:00",
+      "last_verified": "2026-12",
+      "options": 5,
+      "on_frontier": 3
+    },
+    {
+      "id": "design-systems",
+      "title": "Design systems",
+      "need": "Ship a coherent, good-looking UI without designing one from scratch.",
+      "added": "2026-12-03T12:59:07-05:00",
+      "updated": "2026-12-03T13:37:05-05:00",
+      "last_verified": "2026-12",
+      "options": 5,
+      "on_frontier": 2
+    },
+    {
+      "id": "decision-models",
+      "title": "Decision models",
+      "need": "Make a repeatable judgment call (score, classify, route, extract) instead of a raw LLM prompt.",
+      "added": "2026-12-03T12:59:07-05:00",
+      "updated": "2026-12-03T13:37:05-05:00",
+      "last_verified": "2026-12",
+      "options": 4,
+      "on_frontier": 3
+    },
+    {
+      "id": "app-performance",
+      "title": "App performance",
+      "need": "Make a small service or CLI fast enough that raw speed stops being the bottleneck.",
+      "added": "2026-12-03T12:59:07-05:00",
+      "updated": "2026-12-03T13:37:05-05:00",
+      "last_verified": "2026-12",
+      "options": 6,
+      "on_frontier": 4
+    },
+    {
+      "id": "api-aggregation",
+      "title": "API aggregation",
+      "need": "Reach many providers through one API, key and bill instead of integrating each one.",
+      "added": "2026-12-03T12:59:07-05:00",
+      "updated": "2026-12-03T13:37:05-05:00",
+      "last_verified": "2026-12",
+      "options": 4,
+      "on_frontier": 2
+    }
+  ]
+}

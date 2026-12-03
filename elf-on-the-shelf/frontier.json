@@ -17,9 +17,18 @@
       "homepage": "https://www.mumsmakelists.com/elf-on-the-shelf-ideas",
       "open_source": true,
       "license": "free — household objects",
-      "cost": { "setup_hours": 0.8, "ai_setup_hours": 0.8, "monthly_usd": 0, "lockin": 1 },
+      "cost": {
+        "setup_hours": 0.8,
+        "ai_setup_hours": 0.8,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
       "payoff": 8,
-      "aspects": { "quality": 7.5, "speed": 10, "maintenance": 9 },
+      "aspects": {
+        "quality": 7.5,
+        "speed": 10,
+        "maintenance": 9
+      },
       "signals": {
         "adoption": {
           "value": "the most-recommended category — every idea list leads with it (fridge, cereal box, mug, shoe, curtain rod)",
@@ -57,9 +66,18 @@
       "homepage": "https://betteroo.ai/guides/elf-on-the-shelf-ideas",
       "open_source": true,
       "license": "free — household objects",
-      "cost": { "setup_hours": 1.6, "ai_setup_hours": 1.6, "monthly_usd": 5, "lockin": 1 },
+      "cost": {
+        "setup_hours": 1.6,
+        "ai_setup_hours": 1.6,
+        "monthly_usd": 5,
+        "lockin": 1
+      },
       "payoff": 8.5,
-      "aspects": { "quality": 8, "speed": 9, "maintenance": 8 },
+      "aspects": {
+        "quality": 8,
+        "speed": 9,
+        "maintenance": 8
+      },
       "signals": {
         "adoption": {
           "value": "huge category; 'clean mischief' explicitly separated from glitter/cleanup",
@@ -97,9 +115,18 @@
       "homepage": "https://nametastic.com/elf-on-the-shelf-ideas",
       "open_source": true,
       "license": "free",
-      "cost": { "setup_hours": 2, "ai_setup_hours": 2, "monthly_usd": 5, "lockin": 1 },
+      "cost": {
+        "setup_hours": 2,
+        "ai_setup_hours": 2,
+        "monthly_usd": 5,
+        "lockin": 1
+      },
       "payoff": 8,
-      "aspects": { "quality": 8.5, "speed": 9, "maintenance": 9 },
+      "aspects": {
+        "quality": 8.5,
+        "speed": 9,
+        "maintenance": 9
+      },
       "signals": {
         "adoption": {
           "value": "growing category ('kindness list', 'compliment jar', toy-donation box, thank-you cards)",
@@ -137,9 +164,18 @@
       "homepage": "https://goodhousekeeping.com/holidays/christmas-ideas/a74507683/elf-on-the-shelf-ideas-easy",
       "open_source": true,
       "license": "free (ingredients)",
-      "cost": { "setup_hours": 3.2, "ai_setup_hours": 3.2, "monthly_usd": 20, "lockin": 1 },
+      "cost": {
+        "setup_hours": 3.2,
+        "ai_setup_hours": 3.2,
+        "monthly_usd": 20,
+        "lockin": 1
+      },
       "payoff": 7.5,
-      "aspects": { "quality": 8, "speed": 7, "maintenance": 5 },
+      "aspects": {
+        "quality": 8,
+        "speed": 7,
+        "maintenance": 5
+      },
       "signals": {
         "adoption": {
           "value": "very popular — marshmallow bath, elf pancake breakfast, cocoa scenes",
@@ -177,9 +213,18 @@
       "homepage": "https://elfontheshelf.com/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 0.4, "ai_setup_hours": 0.4, "monthly_usd": 50, "lockin": 2 },
+      "cost": {
+        "setup_hours": 0.4,
+        "ai_setup_hours": 0.4,
+        "monthly_usd": 50,
+        "lockin": 2
+      },
       "payoff": 7,
-      "aspects": { "quality": 7.5, "speed": 10, "maintenance": 9 },
+      "aspects": {
+        "quality": 7.5,
+        "speed": 10,
+        "maintenance": 9
+      },
       "signals": {
         "adoption": {
           "value": "the official brand: bundles, props (Polar Props, Claus Couture), printables, 24-idea kit",
@@ -217,9 +262,18 @@
       "homepage": "https://newywithkids.com.au/elf-on-the-shelf-family/",
       "open_source": true,
       "license": "free (time-expensive)",
-      "cost": { "setup_hours": 12, "ai_setup_hours": 12, "monthly_usd": 40, "lockin": 2 },
+      "cost": {
+        "setup_hours": 12,
+        "ai_setup_hours": 12,
+        "monthly_usd": 40,
+        "lockin": 2
+      },
       "payoff": 9,
-      "aspects": { "quality": 9, "speed": 3, "maintenance": 4 },
+      "aspects": {
+        "quality": 9,
+        "speed": 3,
+        "maintenance": 4
+      },
       "signals": {
         "adoption": {
           "value": "the viral/Pinterest end — ziplines, mini tents, snow scenes, hot-air-balloon rides",
@@ -257,9 +311,18 @@
       "homepage": "https://newywithkids.com.au/elf-on-the-shelf-family/",
       "open_source": true,
       "license": "n/a",
-      "cost": { "setup_hours": 0, "ai_setup_hours": 0, "monthly_usd": 0, "lockin": 1 },
+      "cost": {
+        "setup_hours": 0,
+        "ai_setup_hours": 0,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
       "payoff": 0,
-      "aspects": { "quality": 0, "speed": 10, "maintenance": 10 },
+      "aspects": {
+        "quality": 0,
+        "speed": 10,
+        "maintenance": 10
+      },
       "signals": {
         "adoption": {
           "value": "the honest baseline — plenty of families skip it, and it's a fair choice",
@@ -301,5 +364,7 @@
     "mode": "build",
     "pick": "quick-props",
     "why": "Most nights want a 2-minute prop, not a diorama — build it yourself from things you already own, mix in clean mischief, and save one big elaborate build for the night worth photographing."
-  }
+  },
+  "added": "2026-12-03T14:26:02-05:00",
+  "updated": "2026-12-03T14:26:02-05:00"
 }

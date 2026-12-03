@@ -21,6 +21,7 @@ SKIP_DIRS = {".github", "schema", "scripts", ".git", "node_modules"}
 KINDS = {"language", "tool", "model", "service", "platform", "framework", "method"}
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 YM_RE = re.compile(r"^[0-9]{4}-[0-9]{2}$")
+ISO_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}(:[0-9]{2})?(Z|[+-][0-9]{2}:[0-9]{2})?)?$")
 URL_RE = re.compile(r"^https?://\S+$")
 
 errors = []
@@ -158,6 +159,10 @@ def validate_curve(curve, data):
         err(curve, "schema_version must be 1")
     if not YM_RE.match(str(data.get("last_verified", ""))):
         err(curve, "last_verified must be YYYY-MM")
+    for k in ("added", "updated"):
+        v = data.get(k)
+        if v is not None and not ISO_RE.match(str(v)):
+            err(curve, f"{k} must be an ISO 8601 date or date-time")
     da = data.get("default_axes")
     if da is not None:
         if not isinstance(da, dict) or da.get("x") not in METRICS or da.get("y") not in METRICS:
@@ -255,6 +260,14 @@ def render(curve, data):
         L.append(f"**Verdict: {rec.get('mode', '').upper()}** — use "
                  f"`{rec.get('pick', '')}`. {rec.get('why', '')}")
         L.append("")
+    meta = []
+    if data.get("added"):
+        meta.append(f"added {str(data['added'])[:10]}")
+    if data.get("updated"):
+        meta.append(f"updated {str(data['updated'])[:10]}")
+    if meta:
+        L.append("_" + " · ".join(meta) + "_")
+        L.append("")
     L.append("Axes: **x = cost to adopt** (lower is better, left of a row is cheaper), "
              "**y = payoff** (higher is better). The frontier is the non-dominated set.")
     L.append("")
@@ -336,6 +349,10 @@ CURVE_TITLES = {
     "design-systems": "Design systems",
     "memory-context": "Memory & context",
     "decision-models": "Decision models",
+    "home-building": "Home building",
+    "health-screening": "Health screening",
+    "sha256-risk": "SHA-256 risk",
+    "elf-on-the-shelf": "Elf on the Shelf",
 }
 
 
@@ -392,6 +409,8 @@ def site_payload(parsed):
             "notes": data.get("notes", ""),
             "refresh_sources": data["refresh_sources"],
             "last_verified": data["last_verified"],
+            "added": data.get("added"),
+            "updated": data.get("updated"),
             "default_axes": data.get("default_axes", {"x": "cost", "y": "payoff"}),
             "recommendation": data.get("recommendation"),
             "items": items,
@@ -470,6 +489,36 @@ def main():
                 f.write(site)
             print(f"  {'index.html':20} {len(parsed)} curves, "
                   f"{sum(len(c['items']) for c in site_payload(parsed)['curves'])} options")
+
+    # machine-readable index, newest first — so agents and the site can see what's new
+    if not errors and parsed:
+        idx = []
+        for name, data in parsed.items():
+            pos, front, doms, ties = analyse(data["entries"])
+            idx.append({
+                "id": name,
+                "title": CURVE_TITLES.get(name, name.replace("-", " ").title()),
+                "need": data["need"],
+                "added": data.get("added"),
+                "updated": data.get("updated"),
+                "last_verified": data["last_verified"],
+                "options": len(data["entries"]),
+                "on_frontier": len(front),
+            })
+        idx.sort(key=lambda c: (c.get("added") or "", c["id"]), reverse=True)
+        out = json.dumps({"count": len(idx), "curves": idx}, ensure_ascii=False, indent=2) + "\n"
+        target = os.path.join(ROOT, "curves.json")
+        old = None
+        if os.path.exists(target):
+            with open(target) as f:
+                old = f.read()
+        if check:
+            if old != out:
+                stale.append("curves.json")
+        else:
+            with open(target, "w") as f:
+                f.write(out)
+            print(f"  {'curves.json':20} {len(idx)} curves, newest first")
 
     # the static feedback page for agents (PR + deploy instructions)
     if not errors and os.path.exists(FEEDBACK_TEMPLATE_PATH):

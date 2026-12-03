@@ -88,6 +88,11 @@
   .tab{font:700 12px/1 var(--font-ui);letter-spacing:.03em;text-transform:uppercase;border:var(--line);
        border-radius:var(--r-pill);background:var(--paper);color:var(--carbon);padding:9px 13px;cursor:pointer}
   .tab:hover{background:var(--lav)}
+  .tab__new{margin-left:6px;font:700 9px var(--font-ui);text-transform:uppercase;letter-spacing:.06em;
+            background:var(--ember);color:#fff;border-radius:999px;padding:2px 5px;vertical-align:1px}
+  .dated{margin:8px 0 0;font:600 12.5px var(--font-ui);color:#444}
+  .dated b{color:var(--carbon)}
+  .ccard__d{font:600 11.5px var(--font-ui);color:#555;text-transform:uppercase;letter-spacing:.04em}
   .tab.active{background:var(--carbon);color:var(--paper)}
 
   /* ---- hero ---- */
@@ -230,7 +235,7 @@
     <div class="overlay__head">
       <h3>All categories</h3>
       <button class="btn" id="overlayClose" type="button">Close ✕</button>
-      <p class="overlay__sub">Every curve ends in a verdict — <b>buy</b>/adopt an existing option, or <b>build</b> it yourself. Pick a category to open it.</p>
+      <p class="overlay__sub">Every curve ends in a verdict — <b>buy</b>/adopt an existing option, or <b>build</b> it yourself. Newest first; <b>new</b> marks the latest additions.</p>
     </div>
     <div class="overlay__grid" id="overlayGrid"></div>
   </div>
@@ -311,6 +316,7 @@ and open a PR adding one (see /feedback) — don't invent a comparison.</pre>
       <p id="curve-notes" class="notes"></p>
       <p class="meta"><span id="last-verified"></span> · <a id="refresh" target="_blank" rel="noopener">refresh sources →</a></p>
       <p class="rec" id="curve-rec"></p>
+      <p class="dated" id="curve-dates"></p>
     </section>
 
     <section class="controls card">
@@ -371,6 +377,25 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp
 const fmtn = (v, d = 1) => Number(Number(v).toFixed(d)).toString();
 const mdir = k => METRICS[k].dir;
 const mlabel = k => METRICS[k].label;
+
+/* --- freshness: added / updated stamps, 'new' badges, relative time --- */
+const NOW = Date.now();
+function daysAgo(s) { const d = new Date(s); return isNaN(d) ? null : (NOW - d.getTime()) / 86400000; }
+function isNew(s, days) { const a = daysAgo(s); return a != null && a >= 0 && a <= (days || 14); }
+function rel(s) {
+  const a = daysAgo(s); if (a == null) return '';
+  if (a < 1) return 'today'; if (a < 2) return 'yesterday';
+  if (a < 30) return Math.floor(a) + ' days ago';
+  if (a < 365) return Math.floor(a / 30) + ' months ago';
+  return Math.floor(a / 365) + ' years ago';
+}
+function fmtDate(s) { const d = new Date(s); return isNaN(d) ? String(s || '').slice(0, 10)
+  : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
+// the freshest few curves (recently added) get a 'new' badge
+const NEW_IDS = new Set(CURVES.slice()
+  .filter(c => c.added && isNew(c.added))
+  .sort((a, b) => (b.added || '').localeCompare(a.added || ''))
+  .slice(0, 3).map(c => c.id));
 
 function copyText(t, btn) {
   const done = () => { const o = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => btn.textContent = o, 1400); };
@@ -449,7 +474,7 @@ function renderTabs() {
     const i = CURVES.findIndex(c => c.id === id);
     const b = document.createElement('button');
     b.className = 'tab' + (i === cur ? ' active' : '');
-    b.textContent = CURVES[i].title;
+    b.innerHTML = esc(CURVES[i].title) + (NEW_IDS.has(id) ? ' <span class="tab__new">new</span>' : '');
     b.addEventListener('click', () => setCurve(i));
     nav.appendChild(b);
   });
@@ -512,21 +537,29 @@ function renderHead() {
       esc(pick ? pick.name : rec.pick) + '</a>. ' + esc(rec.why || '');
     rl.style.display = '';
   } else { rl.style.display = 'none'; }
+  const bits = [];
+  if (c.added) bits.push('Added <b>' + fmtDate(c.added) + '</b> (' + rel(c.added) + ')');
+  if (c.updated && c.updated !== c.added) bits.push('updated ' + rel(c.updated));
+  if (c.last_verified) bits.push('verified ' + esc(c.last_verified));
+  $('#curve-dates').innerHTML = bits.join(' · ');
 }
 
 /* ---------- all-categories overlay ---------- */
 function renderOverlay() {
   const g = $('#overlayGrid'); g.innerHTML = '';
-  CURVES.forEach((c, i) => {
+  CURVES.slice().sort((a, b) => (b.added || '').localeCompare(a.added || '')).forEach(c => {
+    const i = CURVES.indexOf(c);
     const rec = c.recommendation || {};
     const pick = c.items.find(it => it.id === rec.pick);
     const b = document.createElement('button');
     b.className = 'ccard'; b.type = 'button';
-    b.innerHTML = '<span class="ccard__t">' + esc(c.title) + '</span>' +
+    b.innerHTML = '<span class="ccard__t">' + esc(c.title) +
+        (NEW_IDS.has(c.id) ? ' <span class="tab__new">new</span>' : '') + '</span>' +
       '<span class="ccard__n">' + esc(c.need) + '</span>' +
       '<span class="ccard__v">' + (rec.mode
         ? '<span class="rec__b rec__b--' + rec.mode + '">' + rec.mode + '</span> ' + esc(pick ? pick.name : rec.pick)
-        : '—') + '</span>';
+        : '—') + '</span>' +
+      (c.added ? '<span class="ccard__d">added ' + rel(c.added) + '</span>' : '');
     b.addEventListener('click', () => { setCurve(i); closeOverlay(); });
     g.appendChild(b);
   });

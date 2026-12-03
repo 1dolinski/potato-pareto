@@ -8,6 +8,8 @@ _Default view on the [site](../index.html): **cost vs maintenance** (chosen by J
 
 **Verdict: BUY** — use `firecrawl`. Buy the scraper; self-built crawlers rot as sites change.
 
+_added 2026-12-03 · updated 2026-12-03_
+
 Axes: **x = cost to adopt** (lower is better, left of a row is cheaper), **y = payoff** (higher is better). The frontier is the non-dominated set.
 
 ## On the frontier

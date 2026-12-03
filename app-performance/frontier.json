@@ -315,5 +315,7 @@
     "mode": "build",
     "pick": "go",
     "why": "Rewrite the hot path — Go is the cheapest big win (Rust when the profile demands it) rather than buying a perf product."
-  }
+  },
+  "added": "2026-12-03T12:59:07-05:00",
+  "updated": "2026-12-03T13:37:05-05:00"
 }

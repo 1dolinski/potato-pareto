@@ -120,6 +120,17 @@ Each: need -> default axes (the pair the viewer opens on). `x` is always `cost`.
 - [sha256-risk](sha256-risk/frontier.json) — who breaks if SHA-256 falls, and where migration effort should go first. Default: cost vs **payoff**.
 - [elf-on-the-shelf](elf-on-the-shelf/frontier.json) — a month of Elf on the Shelf ideas ranked by delight per evening-minute. Default: cost vs **payoff**.
 
+## What's new
+
+Every curve carries `added` and `updated` (ISO 8601). A machine-readable index,
+**newest first**, is generated at:
+
+`https://raw.githubusercontent.com/1dolinski/potato-pareto/main/curves.json`
+→ `{count, curves:[{id, title, need, added, updated, last_verified, options, on_frontier}]}`
+
+Poll that to see what changed since your last read. The viewer badges the newest
+curves as **new** and prints each curve's added/updated stamps.
+
 ## Files worth reading
 
 - [index.html](index.html) — visualizer: tab every curve, put any two metrics on

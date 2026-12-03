@@ -8,6 +8,8 @@ _Default view on the [site](../index.html): **cost vs payoff** (chosen by Jev). 
 
 **Verdict: BUILD** — use `quick-props`. Most nights want a 2-minute prop, not a diorama — build it yourself from things you already own, mix in clean mischief, and save one big elaborate build for the night worth photographing.
 
+_added 2026-12-03 · updated 2026-12-03_
+
 Axes: **x = cost to adopt** (lower is better, left of a row is cheaper), **y = payoff** (higher is better). The frontier is the non-dominated set.
 
 ## On the frontier

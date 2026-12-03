@@ -18,9 +18,18 @@
       "homepage": "https://buildcover.com/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 12, "ai_setup_hours": 10, "monthly_usd": 0, "lockin": 3 },
+      "cost": {
+        "setup_hours": 12,
+        "ai_setup_hours": 10,
+        "monthly_usd": 0,
+        "lockin": 3
+      },
       "payoff": 9,
-      "aspects": { "quality": 8.5, "speed": 9, "maintenance": 8 },
+      "aspects": {
+        "quality": 8.5,
+        "speed": 9,
+        "maintenance": 8
+      },
       "signals": {
         "adoption": {
           "value": "LA prefab homebuilder; expanded from backyard ADUs into ground-up main homes in 2025",
@@ -59,9 +68,18 @@
       "homepage": "https://www.abodu.com/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 8, "ai_setup_hours": 6, "monthly_usd": 0, "lockin": 2 },
+      "cost": {
+        "setup_hours": 8,
+        "ai_setup_hours": 6,
+        "monthly_usd": 0,
+        "lockin": 2
+      },
       "payoff": 8,
-      "aspects": { "quality": 7.5, "speed": 6, "maintenance": 7 },
+      "aspects": {
+        "quality": 7.5,
+        "speed": 6,
+        "maintenance": 7
+      },
       "signals": {
         "adoption": {
           "value": "turnkey ADU provider across 90+ California cities",
@@ -99,9 +117,18 @@
       "homepage": "https://www.boxabl.com/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 24, "ai_setup_hours": 16, "monthly_usd": 0, "lockin": 3 },
+      "cost": {
+        "setup_hours": 24,
+        "ai_setup_hours": 16,
+        "monthly_usd": 0,
+        "lockin": 3
+      },
       "payoff": 7,
-      "aspects": { "quality": 6, "speed": 7, "maintenance": 6 },
+      "aspects": {
+        "quality": 6,
+        "speed": 7,
+        "maintenance": 6
+      },
       "signals": {
         "adoption": {
           "value": "mass-produced folding steel unit; sold to consumers and developers ($139/sq ft to developers)",
@@ -139,9 +166,18 @@
       "homepage": "https://www.plantprefab.com/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 60, "ai_setup_hours": 40, "monthly_usd": 0, "lockin": 3 },
+      "cost": {
+        "setup_hours": 60,
+        "ai_setup_hours": 40,
+        "monthly_usd": 0,
+        "lockin": 3
+      },
       "payoff": 8.5,
-      "aspects": { "quality": 9, "speed": 5, "maintenance": 8 },
+      "aspects": {
+        "quality": 9,
+        "speed": 5,
+        "maintenance": 8
+      },
       "signals": {
         "adoption": {
           "value": "custom prefab from any architect; LEED Platinum homes; ADUs to multifamily",
@@ -179,9 +215,18 @@
       "homepage": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
       "open_source": false,
       "license": "n/a — bespoke contract",
-      "cost": { "setup_hours": 220, "ai_setup_hours": 200, "monthly_usd": 0, "lockin": 4 },
+      "cost": {
+        "setup_hours": 220,
+        "ai_setup_hours": 200,
+        "monthly_usd": 0,
+        "lockin": 4
+      },
       "payoff": 7,
-      "aspects": { "quality": 9.5, "speed": 3, "maintenance": 5 },
+      "aspects": {
+        "quality": 9.5,
+        "speed": 3,
+        "maintenance": 5
+      },
       "signals": {
         "adoption": {
           "value": "the default method — most custom homes are still built this way",
@@ -219,9 +264,18 @@
       "homepage": "https://eyeonhousing.org/2026/09/single-family-home-construction-time-declines-in-2025/",
       "open_source": false,
       "license": "n/a — you carry the risk",
-      "cost": { "setup_hours": 650, "ai_setup_hours": 600, "monthly_usd": 0, "lockin": 5 },
+      "cost": {
+        "setup_hours": 650,
+        "ai_setup_hours": 600,
+        "monthly_usd": 0,
+        "lockin": 5
+      },
       "payoff": 6,
-      "aspects": { "quality": 7, "speed": 2, "maintenance": 4 },
+      "aspects": {
+        "quality": 7,
+        "speed": 2,
+        "maintenance": 4
+      },
       "signals": {
         "adoption": {
           "value": "a minority route; trades off cash for enormous time and risk",
@@ -258,9 +312,18 @@
       "homepage": "https://apnews.com/article/modular-homes-homebuilders-new-home-construction-c28ade759b710fe8e0d06d3b4171adc5",
       "open_source": false,
       "license": "n/a — capex-heavy venture",
-      "cost": { "setup_hours": 4000, "ai_setup_hours": 3000, "monthly_usd": 5000, "lockin": 5 },
+      "cost": {
+        "setup_hours": 4000,
+        "ai_setup_hours": 3000,
+        "monthly_usd": 5000,
+        "lockin": 5
+      },
       "payoff": 7,
-      "aspects": { "quality": 8, "speed": 2, "maintenance": 3 },
+      "aspects": {
+        "quality": 8,
+        "speed": 2,
+        "maintenance": 3
+      },
       "signals": {
         "adoption": {
           "value": "n/a — you would be the vendor",
@@ -304,5 +367,7 @@
     "mode": "buy",
     "pick": "cover",
     "why": "Buy a fixed-price, installed system home; building it yourself (owner-builder) or building the factory (the Veev route) is dominated."
-  }
+  },
+  "added": "2026-12-03T14:01:56-05:00",
+  "updated": "2026-12-03T14:01:56-05:00"
 }

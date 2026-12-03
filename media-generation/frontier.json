@@ -263,5 +263,7 @@
     "mode": "buy",
     "pick": "higgsfield",
     "why": "Buy the multi-model platform; don't run GPUs until volume says so."
-  }
+  },
+  "added": "2026-12-03T12:59:07-05:00",
+  "updated": "2026-12-03T13:37:05-05:00"
 }

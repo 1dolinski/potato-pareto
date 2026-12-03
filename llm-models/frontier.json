@@ -269,5 +269,7 @@
     "mode": "buy",
     "pick": "open-weights-api",
     "why": "Rent a near-frontier open-weights API; self-hosting stays dominated until volume is high."
-  }
+  },
+  "added": "2026-12-03T12:59:07-05:00",
+  "updated": "2026-12-03T13:37:05-05:00"
 }

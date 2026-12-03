@@ -8,6 +8,8 @@ _Default view on the [site](../index.html): **cost vs payoff** (chosen by Jev). 
 
 **Verdict: BUY** — use `supply-chain`. Adopt standardised hashes (SHA-3/SHA-384, BLAKE3) and signed provenance for your software supply chain first — cheapest fix, biggest blast radius retired. Don't roll your own hash; and remember the real quantum threat is RSA/ECC (Shor's), not SHA-256.
 
+_added 2026-12-03 · updated 2026-12-03_
+
 Axes: **x = cost to adopt** (lower is better, left of a row is cheaper), **y = payoff** (higher is better). The frontier is the non-dominated set.
 
 ## On the frontier

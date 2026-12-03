@@ -262,5 +262,7 @@
     "mode": "buy",
     "pick": "postiz",
     "why": "Adopt (self-host) Postiz; don't build a scheduler and don't pay per seat."
-  }
+  },
+  "added": "2026-12-03T12:59:07-05:00",
+  "updated": "2026-12-03T13:37:05-05:00"
 }

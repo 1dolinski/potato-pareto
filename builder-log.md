@@ -92,3 +92,8 @@ Do not edit or delete past lines.
   home-page connect block and on /feedback (copy copies the active one), with both
   also in llms.txt. The general prompt explicitly says "any build-vs-buy call,
   not just software".
+- 2026-12-03 freshness: added `added`/`updated` (ISO 8601, seeded from git commit
+  times) to every curve; schema + build validate them; the viewer shows a 'new'
+  badge on the three freshest curves, prints added/updated in the curve head and on
+  overlay cards; build.py now emits curves.json (newest-first index) for agents.
+  Chose UTC-offset ISO timestamps over date-only so same-day additions still order.

@@ -17,9 +17,18 @@
       "homepage": "https://prenuvo.com/",
       "open_source": false,
       "license": "proprietary (self-pay)",
-      "cost": { "setup_hours": 3, "ai_setup_hours": 2.5, "monthly_usd": 0, "lockin": 1 },
+      "cost": {
+        "setup_hours": 3,
+        "ai_setup_hours": 2.5,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
       "payoff": 8.5,
-      "aspects": { "quality": 8.5, "speed": 8, "maintenance": 8 },
+      "aspects": {
+        "quality": 8.5,
+        "speed": 8,
+        "maintenance": 8
+      },
       "signals": {
         "adoption": {
           "value": "200,000+ patients; ~24–28 sites incl. London, Melbourne, Vancouver",
@@ -57,9 +66,18 @@
       "homepage": "https://www.functionhealth.com/",
       "open_source": false,
       "license": "proprietary (self-pay)",
-      "cost": { "setup_hours": 2, "ai_setup_hours": 1.5, "monthly_usd": 0, "lockin": 1 },
+      "cost": {
+        "setup_hours": 2,
+        "ai_setup_hours": 1.5,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
       "payoff": 7,
-      "aspects": { "quality": 6.5, "speed": 9, "maintenance": 8 },
+      "aspects": {
+        "quality": 6.5,
+        "speed": 9,
+        "maintenance": 8
+      },
       "signals": {
         "adoption": {
           "value": "~100 US sites at launch under Function (acquired Ezra May 2025)",
@@ -97,9 +115,18 @@
       "homepage": "https://www.simonmed.com/services/simonone",
       "open_source": false,
       "license": "proprietary (self-pay)",
-      "cost": { "setup_hours": 2.5, "ai_setup_hours": 2, "monthly_usd": 0, "lockin": 1 },
+      "cost": {
+        "setup_hours": 2.5,
+        "ai_setup_hours": 2,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
       "payoff": 7.5,
-      "aspects": { "quality": 7.5, "speed": 8, "maintenance": 8 },
+      "aspects": {
+        "quality": 7.5,
+        "speed": 8,
+        "maintenance": 8
+      },
       "signals": {
         "adoption": {
           "value": "national radiology group; scans 100+ body structures; no doctor's order required",
@@ -137,9 +164,18 @@
       "homepage": "https://q.bio/",
       "open_source": false,
       "license": "proprietary (self-pay)",
-      "cost": { "setup_hours": 8, "ai_setup_hours": 6, "monthly_usd": 291, "lockin": 2 },
+      "cost": {
+        "setup_hours": 8,
+        "ai_setup_hours": 6,
+        "monthly_usd": 291,
+        "lockin": 2
+      },
       "payoff": 9,
-      "aspects": { "quality": 9.5, "speed": 5, "maintenance": 6 },
+      "aspects": {
+        "quality": 9.5,
+        "speed": 5,
+        "maintenance": 6
+      },
       "signals": {
         "adoption": {
           "value": "single clinic (Redwood City, CA); consolidated into one product, the Q Exam",
@@ -177,9 +213,18 @@
       "homepage": "https://www.rsna.org/news/2026/july/whole-body-mri",
       "open_source": false,
       "license": "n/a — standard of care (usually insurance-covered)",
-      "cost": { "setup_hours": 6, "ai_setup_hours": 4, "monthly_usd": 0, "lockin": 1 },
+      "cost": {
+        "setup_hours": 6,
+        "ai_setup_hours": 4,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
       "payoff": 8,
-      "aspects": { "quality": 7, "speed": 4, "maintenance": 5 },
+      "aspects": {
+        "quality": 7,
+        "speed": 4,
+        "maintenance": 5
+      },
       "signals": {
         "adoption": {
           "value": "the evidence-based default for asymptomatic adults (age/risk-based targeted screening)",
@@ -218,9 +263,18 @@
       "homepage": "https://mitohealth.com/guide/full-body-mri-cost",
       "open_source": false,
       "license": "proprietary (self-pay)",
-      "cost": { "setup_hours": 6, "ai_setup_hours": 4, "monthly_usd": 667, "lockin": 3 },
+      "cost": {
+        "setup_hours": 6,
+        "ai_setup_hours": 4,
+        "monthly_usd": 667,
+        "lockin": 3
+      },
       "payoff": 7.5,
-      "aspects": { "quality": 8.5, "speed": 6, "maintenance": 5 },
+      "aspects": {
+        "quality": 8.5,
+        "speed": 6,
+        "maintenance": 5
+      },
       "signals": {
         "adoption": {
           "value": "growing 'longevity clinic' category bundling WB-MRI into annual memberships",
@@ -262,5 +316,7 @@
     "mode": "buy",
     "pick": "prenuvo",
     "why": "If you're going to pay for a whole-body screen, buy the broadest, most-adopted one (Prenuvo). But read the guideline-screening verdict first: the evidence for whole-body MRI in asymptomatic people is unproven, so the cheapest proven option may be the right buy."
-  }
+  },
+  "added": "2026-12-03T14:14:45-05:00",
+  "updated": "2026-12-03T14:14:45-05:00"
 }

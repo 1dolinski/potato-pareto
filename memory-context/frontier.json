@@ -265,5 +265,7 @@
     "mode": "buy",
     "pick": "icm",
     "why": "Use a context box (ICM / GBrain); don't hand-roll a vector store."
-  }
+  },
+  "added": "2026-12-03T12:59:07-05:00",
+  "updated": "2026-12-03T13:37:05-05:00"
 }

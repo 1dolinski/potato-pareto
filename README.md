@@ -144,6 +144,7 @@ in doubt, re-check there before trusting a row:
 potato-pareto/
 ├── README.md              ← you are here
 ├── index.html             ← browser: tab every curve, any two metrics on the axes
+├── curves.json            ← machine-readable index of curves, newest first (added/updated)
 ├── og.png                 ← 1200×630 social card (og:image / twitter:image)
 ├── favicon.svg · favicon-32.png · apple-touch-icon.png · icon-192.png · icon-512.png
 │                          ← tab + app icons (scripts/make_icons.sh)
