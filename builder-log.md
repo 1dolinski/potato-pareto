@@ -82,3 +82,8 @@ Do not edit or delete past lines.
   Frontier on cost vs quality = {Ezra, SimonMed, Prenuvo, Q Bio}. Deliberately
   records the ACR/RSNA position that WB-MRI screening in the asymptomatic is
   unproven, so the curve is not read as a recommendation to scan.
+- 2026-12-03 two more curves: sha256-risk (6 layers; frontier {supply-chain,
+  bitcoin-pow}; notes the honest point that SHA-256 is not quantum-broken and the
+  real threat is Shor's on RSA/ECC) and elf-on-the-shelf (7 styles; frontier
+  {opt-out, quick-props, funny-mischief, elaborate-scene}) — the second is a
+  non-technical curve to show the schema generalises beyond software.

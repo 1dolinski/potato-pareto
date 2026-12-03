@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "need": "Deliver 24 nights of Elf on the Shelf magic without burning out — pick the idea style that gives the most kid delight per minute of your evening.",
+  "refresh_sources": [
+    "https://elfontheshelf.com/category/ideas-scout-elves/",
+    "https://www.mumsmakelists.com/elf-on-the-shelf-ideas",
+    "https://nametastic.com/elf-on-the-shelf-ideas",
+    "https://www.cpsc.gov/"
+  ],
+  "last_verified": "2026-12",
+  "notes": "A deliberately un-technical curve to prove the format generalises: same contract (need, options, evidence, frontier), different domain. 'cost' here is YOUR evening minutes across ~24 nights plus prop spend; 'payoff' is kid delight. Zero-prop setups beat elaborate builds on delight-per-effort — the elaborate scene sits on the frontier only because its payoff ceiling is higher, not because it's worth it most nights. Safety is not a scoring axis but it is a hard constraint: CPSC says keep small parts from under-3s, and the AAP lists marshmallows/hard candy/popcorn/nuts/whole grapes as choking hazards under ~4 — several 'food' ideas are unsafe for toddlers.",
+  "entries": [
+    {
+      "id": "quick-props",
+      "name": "Quick prop setups (2-minute)",
+      "kind": "method",
+      "homepage": "https://www.mumsmakelists.com/elf-on-the-shelf-ideas",
+      "open_source": true,
+      "license": "free — household objects",
+      "cost": { "setup_hours": 0.8, "ai_setup_hours": 0.8, "monthly_usd": 0, "lockin": 1 },
+      "payoff": 8,
+      "aspects": { "quality": 7.5, "speed": 10, "maintenance": 9 },
+      "signals": {
+        "adoption": {
+          "value": "the most-recommended category — every idea list leads with it (fridge, cereal box, mug, shoe, curtain rod)",
+          "source": "https://www.mumsmakelists.com/elf-on-the-shelf-ideas",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "reusable nightly; no prep beyond the house",
+          "source": "https://nametastic.com/elf-on-the-shelf-ideas",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a — you own the idea bank",
+          "source": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "~1–2 min setup each; 'some of the funniest ideas take less than a minute'",
+            "source": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.mumsmakelists.com/elf-on-the-shelf-ideas",
+        "https://newywithkids.com.au/elf-on-the-shelf-family/"
+      ],
+      "verdict": "The workhorse: a sock sleeping bag, elf in the cereal box, sitting in a mug. Near-zero cost, near-zero time, and the daily discovery is most of the magic. Default to this for 80% of nights."
+    },
+    {
+      "id": "funny-mischief",
+      "name": "Funny mischief (no-mess)",
+      "kind": "method",
+      "homepage": "https://betteroo.ai/guides/elf-on-the-shelf-ideas",
+      "open_source": true,
+      "license": "free — household objects",
+      "cost": { "setup_hours": 1.6, "ai_setup_hours": 1.6, "monthly_usd": 5, "lockin": 1 },
+      "payoff": 8.5,
+      "aspects": { "quality": 8, "speed": 9, "maintenance": 8 },
+      "signals": {
+        "adoption": {
+          "value": "huge category; 'clean mischief' explicitly separated from glitter/cleanup",
+          "source": "https://betteroo.ai/guides/elf-on-the-shelf-ideas",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "reusable; ~4 min setup, ~1 min cleanup",
+          "source": "https://betteroo.ai/guides/elf-on-the-shelf-ideas",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a",
+          "source": "https://goodhousekeeping.com/holidays/christmas-ideas/a74507683/elf-on-the-shelf-ideas-easy",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Toilet-paper snowman, paper eyes on family photos, elf riding a toy truck — funny without the mess",
+            "source": "https://betteroo.ai/guides/elf-on-the-shelf-ideas",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://betteroo.ai/guides/elf-on-the-shelf-ideas",
+        "https://goodhousekeeping.com/holidays/christmas-ideas/a74507683/elf-on-the-shelf-ideas-easy"
+      ],
+      "verdict": "The best delight-per-effort on the curve: schemes and sight-gags ('caught red-handed with the chocolate') land harder than elaborate dioramas and take minutes. Keep it clean — no glitter, no flour if you value your carpet."
+    },
+    {
+      "id": "kind-positive",
+      "name": "Kindness / positive-reinforcement elf",
+      "kind": "method",
+      "homepage": "https://nametastic.com/elf-on-the-shelf-ideas",
+      "open_source": true,
+      "license": "free",
+      "cost": { "setup_hours": 2, "ai_setup_hours": 2, "monthly_usd": 5, "lockin": 1 },
+      "payoff": 8,
+      "aspects": { "quality": 8.5, "speed": 9, "maintenance": 9 },
+      "signals": {
+        "adoption": {
+          "value": "growing category ('kindness list', 'compliment jar', toy-donation box, thank-you cards)",
+          "source": "https://nametastic.com/elf-on-the-shelf-ideas",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "pairs with a family activity the same day",
+          "source": "https://www.mumsmakelists.com/elf-on-the-shelf-ideas",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a",
+          "source": "https://elfontheshelf.com/blog/printable-elfontheshelf-ideas/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Reframes the elf from surveillance to nudging good deeds — higher payoff for older kids who are starting to question the premise",
+            "source": "https://nametastic.com/elf-on-the-shelf-ideas",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://nametastic.com/elf-on-the-shelf-ideas",
+        "https://elfontheshelf.com/blog/printable-elfontheshelf-ideas/"
+      ],
+      "verdict": "Cheap in time, high in message: kindness notes, a food-drive box, a compliment jar. Best mix-in for ages 7+ who are outgrowing the naughty-elf gag — and it quietly does something good."
+    },
+    {
+      "id": "food-recipes",
+      "name": "Food & recipe scenes",
+      "kind": "method",
+      "homepage": "https://goodhousekeeping.com/holidays/christmas-ideas/a74507683/elf-on-the-shelf-ideas-easy",
+      "open_source": true,
+      "license": "free (ingredients)",
+      "cost": { "setup_hours": 3.2, "ai_setup_hours": 3.2, "monthly_usd": 20, "lockin": 1 },
+      "payoff": 7.5,
+      "aspects": { "quality": 8, "speed": 7, "maintenance": 5 },
+      "signals": {
+        "adoption": {
+          "value": "very popular — marshmallow bath, elf pancake breakfast, cocoa scenes",
+          "source": "https://goodhousekeeping.com/holidays/christmas-ideas/a74507683/elf-on-the-shelf-ideas-easy",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "seasonal; messy cleanup",
+          "source": "https://nametastic.com/elf-on-the-shelf-ideas",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a",
+          "source": "https://betteroo.ai/guides/elf-on-the-shelf-ideas",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Safety constraint: AAP lists marshmallows, hard/sticky candy, popcorn, nuts and whole grapes as choking hazards until ~4",
+            "source": "https://betteroo.ai/guides/elf-on-the-shelf-ideas",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://goodhousekeeping.com/holidays/christmas-ideas/a74507683/elf-on-the-shelf-ideas-easy",
+        "https://betteroo.ai/guides/elf-on-the-shelf-ideas"
+      ],
+      "verdict": "High charm, higher cleanup, real safety limits: keep it out of reach of under-4s entirely. Dominated by quicker clean gags unless the food *is* the activity (a family pancake morning)."
+    },
+    {
+      "id": "official-kit",
+      "name": "Official kit / bought props",
+      "kind": "platform",
+      "homepage": "https://elfontheshelf.com/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 0.4, "ai_setup_hours": 0.4, "monthly_usd": 50, "lockin": 2 },
+      "payoff": 7,
+      "aspects": { "quality": 7.5, "speed": 10, "maintenance": 9 },
+      "signals": {
+        "adoption": {
+          "value": "the official brand: bundles, props (Polar Props, Claus Couture), printables, 24-idea kit",
+          "source": "https://elfontheshelf.com/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "20th-anniversary year; new official idea sets",
+          "source": "https://elfontheshelf.com/blog/twenty-official-elf-ideas/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "new official ideas + free printables each season",
+          "source": "https://elfontheshelf.com/blog/printable-elfontheshelf-ideas/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "24 ideas per kit; free printable how-tos with notes, signs and decorations",
+            "source": "https://elfontheshelf.com/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://elfontheshelf.com/",
+        "https://elfontheshelf.com/blog/twenty-official-elf-ideas/"
+      ],
+      "verdict": "Lowest time, highest cash: buy the props/kit or grab the free official printables. The free printables are the sleeper — same ready-made scenes, printer cost only."
+    },
+    {
+      "id": "elaborate-scene",
+      "name": "Elaborate scenes / big builds",
+      "kind": "method",
+      "homepage": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+      "open_source": true,
+      "license": "free (time-expensive)",
+      "cost": { "setup_hours": 12, "ai_setup_hours": 12, "monthly_usd": 40, "lockin": 2 },
+      "payoff": 9,
+      "aspects": { "quality": 9, "speed": 3, "maintenance": 4 },
+      "signals": {
+        "adoption": {
+          "value": "the viral/Pinterest end — ziplines, mini tents, snow scenes, hot-air-balloon rides",
+          "source": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "occasional; ~20–40 min builds",
+          "source": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a",
+          "source": "https://nametastic.com/elf-on-the-shelf-ideas",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Parents' own advice: 'you don't need an elaborate scene every night — some of the funniest take under a minute'",
+            "source": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://newywithkids.com.au/elf-on-the-shelf-family/",
+        "https://nametastic.com/elf-on-the-shelf-ideas"
+      ],
+      "verdict": "Highest ceiling, worst per-night return: it's on the frontier only because the best big build beats everything once. Do one or two a season, photograph them, and don't let December become a craft deadline."
+    },
+    {
+      "id": "opt-out",
+      "name": "Opt out entirely",
+      "kind": "method",
+      "homepage": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+      "open_source": true,
+      "license": "n/a",
+      "cost": { "setup_hours": 0, "ai_setup_hours": 0, "monthly_usd": 0, "lockin": 1 },
+      "payoff": 0,
+      "aspects": { "quality": 0, "speed": 10, "maintenance": 10 },
+      "signals": {
+        "adoption": {
+          "value": "the honest baseline — plenty of families skip it, and it's a fair choice",
+          "source": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "n/a",
+          "source": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a",
+          "source": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Zero cost, zero delight — the reference point every other option is measured against",
+            "source": "https://newywithkids.com.au/elf-on-the-shelf-family/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://newywithkids.com.au/elf-on-the-shelf-family/"
+      ],
+      "verdict": "Free, and on the frontier by definition — it retires all the effort and all the joy. Included so the chart is honest about the baseline the other options are buying."
+    }
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "payoff",
+    "chosen_by": "hand",
+    "confidence": null,
+    "note": "Delight per unit of parental effort is the whole question, so payoff (kid delight) is the value axis over cost (your evening minutes)."
+  },
+  "recommendation": {
+    "mode": "build",
+    "pick": "quick-props",
+    "why": "Most nights want a 2-minute prop, not a diorama — build it yourself from things you already own, mix in clean mischief, and save one big elaborate build for the night worth photographing."
+  }
+}

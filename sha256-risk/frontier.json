@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "need": "Work out who gets hurt if SHA-256 is broken by a real cryptanalytic advance, and what each layer's migration costs — so the cheap high-blast-radius fixes get done first.",
+  "refresh_sources": [
+    "https://csrc.nist.gov/pubs/fips/205/final",
+    "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "https://www.europol.europa.eu/cms/sites/default/files/documents/Harvest-now-decrypt-later.pdf",
+    "https://encryptionconsulting.com/sha-256-and-quantum-safety",
+    "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/"
+  ],
+  "last_verified": "2026-12",
+  "notes": "Read this before the chart. (1) SHA-256 is NOT broken today, and quantum alone does NOT break it: Grover's algorithm only halves preimage resistance to ~128 bits, which is still considered safe. The algorithms quantum actually breaks are RSA and ECC (Shor's), and the migration to fix those is the same crypto-agility work listed here — so treat this curve as 'what is the blast radius of my hash dependency', which is the useful question whether or not the hash ever falls. (2) An entry's 'cost' is the engineering effort to migrate that layer to SHA-3/SHA-384/BLAKE3 or hash-based PQC; 'payoff' is the blast radius retired (how bad it is if you don't). The frontier is therefore 'where to start', not 'what to fear'. Blast-radius and effort numbers are order-of-magnitude estimates, not measured.",
+  "entries": [
+    {
+      "id": "supply-chain",
+      "name": "Software supply chain (Git, npm, container digests)",
+      "kind": "method",
+      "homepage": "https://csrc.nist.gov/pubs/fips/205/final",
+      "open_source": true,
+      "license": "n/a — standardised hashes (SHA-3, BLAKE3)",
+      "cost": { "setup_hours": 80, "ai_setup_hours": 40, "monthly_usd": 0, "lockin": 3 },
+      "payoff": 9,
+      "aspects": { "quality": 8, "speed": 7, "maintenance": 6 },
+      "signals": {
+        "adoption": {
+          "value": "every package manager and container registry pins artifacts by hash (npm sha512, OCI digests sha256); Git uses SHA-1/SHA-256",
+          "source": "https://csrc.nist.gov/pubs/fips/205/final",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active: textual hashes are migrating to SHA-3/BLAKE3 already",
+          "source": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "NIST lists SHA-384/SHA-512 as preferred for new systems",
+          "source": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "A hash break lets an attacker forge a commit, package or image that still verifies — the cheapest place to cause broad, silent compromise",
+            "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://csrc.nist.gov/pubs/fips/205/final",
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/"
+      ],
+      "verdict": "The cheapest high-impact fix on the curve, and it's on the frontier: rehash everything you pin (commits, packages, images) to SHA-3/BLAKE3 and turn on signed provenance. Do this first — it retires more blast radius per engineering hour than anything else here."
+    },
+    {
+      "id": "tls-pki",
+      "name": "TLS / PKI (certificate authorities, browsers)",
+      "kind": "platform",
+      "homepage": "https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data",
+      "open_source": false,
+      "license": "n/a — standardised (CA/B Forum, IETF)",
+      "cost": { "setup_hours": 400, "ai_setup_hours": 250, "monthly_usd": 0, "lockin": 4 },
+      "payoff": 8,
+      "aspects": { "quality": 7, "speed": 5, "maintenance": 5 },
+      "signals": {
+        "adoption": {
+          "value": "TLS 1.3 cipher suites are named ..._SHA256; CSPs and internal CAs all sign with SHA-256",
+          "source": "https://www.europol.europa.eu/cms/sites/default/files/documents/Harvest-now-decrypt-later.pdf",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "regulators pushing TLS 1.3 + hybrid PQC key exchange; US agencies required to support TLS 1.3 by 2030",
+          "source": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "NCSC continues to recommend ECDSA/RSA + SHA-256, moving to PQC auth when standardised",
+          "source": "https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "A SHA-256 break undermines certificate-transparency and signature integrity; the fix rides the same PQC migration as RSA/ECC",
+            "source": "https://www.europol.europa.eu/cms/sites/default/files/documents/Harvest-now-decrypt-later.pdf",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data",
+        "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+      ],
+      "verdict": "High impact, medium cost — but the work is already mandated (PQC key exchange, TLS 1.3), so it is a real migration, not a hypothetical one. Dominated by the supply chain only because it costs more and retires a little less."
+    },
+    {
+      "id": "payments-banking",
+      "name": "Payments & banking",
+      "kind": "platform",
+      "homepage": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+      "open_source": false,
+      "license": "n/a — regulated",
+      "cost": { "setup_hours": 800, "ai_setup_hours": 500, "monthly_usd": 0, "lockin": 5 },
+      "payoff": 6,
+      "aspects": { "quality": 6, "speed": 4, "maintenance": 5 },
+      "signals": {
+        "adoption": {
+          "value": "HMAC-SHA256 and SHA-256 KDFs are embedded in card, message and interbank integrity",
+          "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "slow — regulated stacks, long certification cycles",
+          "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a — follows standards bodies",
+          "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "CSA: critical-infrastructure and financial services concentrate exposure because their migration is both harder and more consequential",
+            "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/"
+      ],
+      "verdict": "Slow to move and painful to change, but mostly HMAC/KDF — integrity, not confidentiality — so a hash break is disruptive rather than fatal. Dominated on this curve; still on the mandated path."
+    },
+    {
+      "id": "cloud-hsm",
+      "name": "Cloud & HSM vendors",
+      "kind": "platform",
+      "homepage": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+      "open_source": false,
+      "license": "n/a — vendor-managed",
+      "cost": { "setup_hours": 2000, "ai_setup_hours": 1200, "monthly_usd": 0, "lockin": 5 },
+      "payoff": 5,
+      "aspects": { "quality": 5, "speed": 4, "maintenance": 5 },
+      "signals": {
+        "adoption": {
+          "value": "every large cloud runs PKI, KMS, code-signing and transparency logs on SHA-256",
+          "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "high — clouds are among the most active PQC migrators (they must be crypto-agile first)",
+          "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "crypto-agility is the stated durable objective (CSA / NIST NCCoE)",
+          "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Migration is structural: incomplete crypto inventories, hard-coded algorithms, manual cert management; <15k practitioners have demonstrated PQC competency",
+            "source": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-pqc-harvest-now-decrypt-later-enterprise-2/"
+      ],
+      "verdict": "Enormous surface, but the fix is 'be crypto-agile once' — the clouds are already furthest along precisely because they sell the agility. Dominated: the effort is huge and, unlike the supply chain, it doesn't concentrate a single cheap win."
+    },
+    {
+      "id": "bitcoin-pow",
+      "name": "Bitcoin proof-of-work & mining",
+      "kind": "platform",
+      "homepage": "https://thequantuminsider.com/2026/07/29/growing-quantum-security-challenge-bitcoin-digital-assets/",
+      "open_source": true,
+      "license": "n/a — protocol (BIP)",
+      "cost": { "setup_hours": 20000, "ai_setup_hours": 12000, "monthly_usd": 0, "lockin": 5 },
+      "payoff": 10,
+      "aspects": { "quality": 8, "speed": 2, "maintenance": 4 },
+      "signals": {
+        "adoption": {
+          "value": "SHA-256d is Bitcoin's proof-of-work and Merkle tree — the hash is the security model",
+          "source": "https://thequantuminsider.com/2026/07/29/growing-quantum-security-challenge-bitcoin-digital-assets/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "quantum mining is infeasible (one estimate: ~3% of the Sun's output; a quantum miner ≈13.8 GH/s vs an Antminer S21 ≈200 TH/s)",
+          "source": "https://www.binance.com/en/square/post/309953260121314",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "no protocol change scheduled; the exposure is theoretical until a break exists",
+          "source": "https://thequantuminsider.com/2026/07/29/growing-quantum-security-challenge-bitcoin-digital-assets/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "A true SHA-256 break (not Grover) lets an attacker forge PoW and rewrite history — the highest-blast-radius outcome, and the hardest to coordinate a fix for",
+            "source": "https://thequantuminsider.com/2026/07/29/growing-quantum-security-challenge-bitcoin-digital-assets/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://thequantuminsider.com/2026/07/29/growing-quantum-security-challenge-bitcoin-digital-assets/",
+        "https://www.binance.com/en/square/post/309953260121314"
+      ],
+      "verdict": "Max blast radius — the hash *is* the consensus — so it sits on the frontier by sheer impact. But the fix is a contentious global hard fork, no one can rocket it through, and the realistic near-term threat is Shor's on ECDSA keys, not the hash."
+    },
+    {
+      "id": "asic-hardware",
+      "name": "SHA-256 ASIC hardware",
+      "kind": "tool",
+      "homepage": "https://www.techflowpost.com/en-US/article/31189",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 50000, "ai_setup_hours": 30000, "monthly_usd": 0, "lockin": 5 },
+      "payoff": 8,
+      "aspects": { "quality": 6, "speed": 2, "maintenance": 3 },
+      "signals": {
+        "adoption": {
+          "value": "ASIC miners are single-purpose SHA-256 machines (Bitmain Antminer and peers)",
+          "source": "https://www.techflowpost.com/en-US/article/31189",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "n/a — silicon can't be patched",
+          "source": "https://www.techflowpost.com/en-US/article/31189",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a",
+          "source": "https://www.techflowpost.com/en-US/article/31189",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "A PoW hash change strands the entire ASIC fleet as e-waste — capex that cannot be migrated, only replaced",
+            "source": "https://www.techflowpost.com/en-US/article/31189",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.techflowpost.com/en-US/article/31189"
+      ],
+      "verdict": "Worst migration economics on the curve: the hardware is the hash. Dominated by Bitcoin-pow — same trigger, higher cost, lower blast radius (replacing miners is expensive, not systemically dangerous)."
+    }
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "payoff",
+    "chosen_by": "hand",
+    "confidence": null,
+    "note": "This is a prioritisation curve: payoff = blast radius retired, so the frontier reads as 'where to spend your migration budget first'."
+  },
+  "recommendation": {
+    "mode": "buy",
+    "pick": "supply-chain",
+    "why": "Adopt standardised hashes (SHA-3/SHA-384, BLAKE3) and signed provenance for your software supply chain first — cheapest fix, biggest blast radius retired. Don't roll your own hash; and remember the real quantum threat is RSA/ECC (Shor's), not SHA-256."
+  }
+}
