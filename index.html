@@ -59,14 +59,27 @@
             scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
   .carousel::-webkit-scrollbar{display:none}
   .tab{scroll-snap-align:start;flex:0 0 auto}
-  .verdict{display:inline-flex;align-items:center;gap:7px;border:var(--line);border-radius:var(--r-pill);
-           background:var(--paper);padding:6px 7px 6px 12px;text-decoration:none;white-space:nowrap;flex:0 0 auto}
-  .verdict:hover{background:var(--sky)}
-  .verdict__k{font:700 10.5px var(--font-ui);text-transform:uppercase;letter-spacing:.06em;color:#333}
-  .verdict__mode{font:700 11px var(--font-ui);text-transform:uppercase;letter-spacing:.05em;color:var(--paper);
-                 background:var(--carbon);border-radius:var(--r-pill);padding:4px 9px}
-  .verdict__mode.build{background:var(--blue)}
-  .verdict__pick{font:700 12.5px var(--font-ui);max-width:24ch;overflow:hidden;text-overflow:ellipsis}
+  .rec{margin:12px 0 0;font:600 15px/1.55 var(--font-ui)}
+  .rec__b{display:inline-block;text-transform:uppercase;font:700 11px var(--font-ui);letter-spacing:.06em;
+          color:var(--paper);background:var(--carbon);border-radius:999px;padding:4px 10px;vertical-align:1px}
+  .rec__b--build{background:var(--blue)}
+  .rec a{color:#000;font-weight:800}
+  /* all-categories overlay */
+  .overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;
+           justify-content:center;padding:5vh 16px;overflow:auto}
+  .overlay[hidden]{display:none}
+  .overlay__panel{background:var(--paper);border:var(--line);border-radius:20px;max-width:1000px;width:100%;
+                  padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .overlay__head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .overlay__head h3{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:34px;line-height:.9;flex:1;min-width:180px}
+  .overlay__sub{flex-basis:100%;margin:8px 0 16px;font:600 14px/1.5 var(--font-ui);color:#333}
+  .overlay__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .ccard{text-align:left;display:flex;flex-direction:column;gap:7px;border:var(--line);border-radius:16px;
+         background:var(--paper);padding:15px;cursor:pointer;font:inherit}
+  .ccard:hover{background:var(--sky)}
+  .ccard__t{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:22px;line-height:1}
+  .ccard__n{font:500 13px/1.45 var(--font-ui);color:#333}
+  .ccard__v{font:700 13px var(--font-ui);margin-top:2px}
   .tab{font:700 12px/1 var(--font-ui);letter-spacing:.03em;text-transform:uppercase;border:var(--line);
        border-radius:var(--r-pill);background:var(--paper);color:var(--carbon);padding:9px 13px;cursor:pointer}
   .tab:hover{background:var(--lav)}
@@ -185,7 +198,7 @@
   /* ---- mobile tables ---- */
   .viz>*, .tables>*, .tbl-col, .chart-wrap{min-width:0}
   @media (max-width:860px){ .tbl-wrap{overflow-x:auto} table{min-width:440px} }
-  @media (max-width:760px){ .verdict__pick{max-width:13ch} }
+  @media (max-width:760px){ .overlay{padding:3vh 12px} }
   @media (max-width:520px){ .wrap{padding:0 14px} .nav__inner{padding:10px 14px} }
 </style>
 </head>
@@ -196,15 +209,22 @@
   <div class="nav__inner">
     <a class="logo" href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener" title="repo">🥔</a>
     <nav id="tabs" class="carousel" aria-label="Curves — most recent first"></nav>
-    <a class="verdict" id="verdict" target="_blank" rel="noopener">
-      <span class="verdict__k">Use</span>
-      <span class="verdict__mode" id="verdictMode">–</span>
-      <span class="verdict__pick" id="verdictPick">…</span>
-    </a>
+    <button class="btn" id="seeAll" type="button">See all categories</button>
     <a class="btn" href="./feedback/">Feedback</a>
     <a class="btn btn--fill" href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener">Repo ↗</a>
   </div>
 </header>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="overlay__panel" role="dialog" aria-modal="true" aria-label="All categories">
+    <div class="overlay__head">
+      <h3>All categories</h3>
+      <button class="btn" id="overlayClose" type="button">Close ✕</button>
+      <p class="overlay__sub">Every curve ends in a verdict — <b>buy</b>/adopt an existing option, or <b>build</b> it yourself. Pick a category to open it.</p>
+    </div>
+    <div class="overlay__grid" id="overlayGrid"></div>
+  </div>
+</div>
 
 <section class="hero band--sky band">
   <span class="sticker sticker--rotA" style="background:var(--sun);top:16%;left:6%">🚀</span>
@@ -251,6 +271,7 @@ frontier from scratch.</pre>
       <p id="curve-need" class="need"></p>
       <p id="curve-notes" class="notes"></p>
       <p class="meta"><span id="last-verified"></span> · <a id="refresh" target="_blank" rel="noopener">refresh sources →</a></p>
+      <p class="rec" id="curve-rec"></p>
     </section>
 
     <section class="controls card">
@@ -443,18 +464,36 @@ function renderHead() {
   r.href = c.refresh_sources[0] || '#';
   r.textContent = 'refresh sources (' + c.refresh_sources.length + ') →';
   r.title = c.refresh_sources.join('\n');
-  const rec = c.recommendation, v = $('#verdict');
+  const rec = c.recommendation, rl = $('#curve-rec');
   if (rec) {
     const pick = c.items.find(it => it.id === rec.pick);
-    const mode = $('#verdictMode');
-    mode.textContent = rec.mode.toUpperCase();
-    mode.className = 'verdict__mode' + (rec.mode === 'build' ? ' build' : '');
-    $('#verdictPick').textContent = pick ? pick.name : rec.pick;
-    v.href = pick ? pick.homepage : '#';
-    v.title = rec.why || '';
-    v.style.display = '';
-  } else { v.style.display = 'none'; }
+    const label = rec.mode === 'build' ? 'build it yourself' : 'buy / adopt it';
+    rl.innerHTML = 'Recommendation: <span class="rec__b rec__b--' + rec.mode + '">' + rec.mode +
+      '</span> — ' + label + ': <a href="' + esc((pick && pick.homepage) || '#') + '" target="_blank" rel="noopener">' +
+      esc(pick ? pick.name : rec.pick) + '</a>. ' + esc(rec.why || '');
+    rl.style.display = '';
+  } else { rl.style.display = 'none'; }
 }
+
+/* ---------- all-categories overlay ---------- */
+function renderOverlay() {
+  const g = $('#overlayGrid'); g.innerHTML = '';
+  CURVES.forEach((c, i) => {
+    const rec = c.recommendation || {};
+    const pick = c.items.find(it => it.id === rec.pick);
+    const b = document.createElement('button');
+    b.className = 'ccard'; b.type = 'button';
+    b.innerHTML = '<span class="ccard__t">' + esc(c.title) + '</span>' +
+      '<span class="ccard__n">' + esc(c.need) + '</span>' +
+      '<span class="ccard__v">' + (rec.mode
+        ? '<span class="rec__b rec__b--' + rec.mode + '">' + rec.mode + '</span> ' + esc(pick ? pick.name : rec.pick)
+        : '—') + '</span>';
+    b.addEventListener('click', () => { setCurve(i); closeOverlay(); });
+    g.appendChild(b);
+  });
+}
+function openOverlay() { renderOverlay(); $('#overlay').hidden = false; document.body.style.overflow = 'hidden'; }
+function closeOverlay() { $('#overlay').hidden = true; document.body.style.overflow = ''; }
 
 /* ---------- chart ---------- */
 const NS = 'http://www.w3.org/2000/svg';
@@ -638,7 +677,12 @@ function boot() {
     if (j >= 0 && j !== cur) setCurve(j);
     else { applyAxes(); renderAll(); }
   });
+  $('#seeAll').addEventListener('click', openOverlay);
+  $('#overlayClose').addEventListener('click', closeOverlay);
+  $('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) closeOverlay(); });
+  if (location.hash === '#all') openOverlay();
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeOverlay(); return; }
     if (e.target.tagName === 'SELECT') return;
     if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);

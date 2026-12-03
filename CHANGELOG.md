@@ -17,7 +17,7 @@ The data schema carries its own `schema_version`.
 
 - **Open Graph + Twitter meta** on every page, backed by a 1200×630 **`og.png`** social card (generated from `scripts/og_template.html` via `scripts/make_og.sh`).
 - **Deployed**: <https://potato-pareto.vercel.app> (static, `vercel.json` clean URLs; Vercel Authentication disabled so it's public).
-- **Header verdict chip** — each curve now carries a `recommendation` (`build` or `buy` + the pick), shown in the header as *Use **BUY** Firecrawl*. Added to the data model, schema, and CONTRIBUTING.
+- **Verdicts in plain language** — each curve carries a `recommendation` (`build` or `buy` + the pick), shown under the curve title as *Recommendation: **build** — build it yourself: Go*. The header has a **See all categories** button opening a grid of every curve with its verdict (replaces the cryptic "Use BUILD Go" chip).
 - **Category carousel** — the curve tabs are a single-row horizontal scroller, ordered most-recently-opened first (`localStorage`), so the list scales as curves are added; the active curve is first.
 - **`/feedback` page for agents** (`feedback/index.html`): how to give feedback with a GitHub pull request (fork → edit `frontier.json` → `build.py` → `gh pr create`), how to deploy on Vercel (`npx vercel --prod`, or import the repo), and the copy-to-connect agent prompt.
 - **`vercel.json`** — static config: clean URLs, and `text/plain` for `llms.txt`, `llm.txt`, `builder-log.md`.

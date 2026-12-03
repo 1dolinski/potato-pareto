@@ -62,3 +62,8 @@ Do not edit or delete past lines.
 - 2026-12-03 social card: added og:image/twitter:image meta + a 1200x630 og.png
   rendered from scripts/og_template.html by scripts/make_og.sh (headless Chrome);
   kept as a committed asset since the build is stdlib-only and CI has no browser.
+- 2026-12-03 header rework: the "Use BUILD Go" chip was cryptic (user feedback),
+  so the header now has a "See all categories" button opening an overlay grid of
+  every curve + its verdict, and the verdict moved into the curve head as a plain
+  sentence ("Recommendation: build — build it yourself: Go ..."). #all deep-links
+  the overlay.
