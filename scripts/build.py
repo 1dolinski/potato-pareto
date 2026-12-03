@@ -354,6 +354,7 @@ CURVE_TITLES = {
     "sha256-risk": "SHA-256 risk",
     "elf-on-the-shelf": "Elf on the Shelf",
     "repo-visualization": "Repo visualization",
+    "business-logic": "Business logic",
 }
 
 

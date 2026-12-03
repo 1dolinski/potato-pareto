@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "need": "See what a system can do — its business rules, workflows and capabilities in plain language — rather than how the code is structured.",
+  "refresh_sources": [
+    "https://swimm.io/application-understanding",
+    "https://github.com/FinanceFlash/unvibecode",
+    "https://processintelligence.solutions/pm4py",
+    "https://www.eventcatalog.dev/",
+    "https://contextmapper.org/",
+    "https://jqassistant.org/"
+  ],
+  "last_verified": "2026-12",
+  "notes": "This is a different output from 'visualize the repo': the artifact is business logic, not a picture of files. Three families, and they differ in where the truth comes from. (1) DERIVED by AI from the code — Swimm System Intelligence, Orion Gordian, UnvibeCode, or your own coding agent following a reverse-engineering skill: fast, plain English, but an approximation you must verify. (2) AUTHORED as docs-as-code — EventCatalog, ContextMapper: you model the domains/capabilities and keep them true; the model is the value. (3) OBSERVED from behaviour — PM4Py process mining reads event logs and returns the process the system ACTUALLY ran, including the paths nobody documented. Only the third is ground truth; the first is a strong draft; the second is a commitment. cost = setup hours + money to first usable rules; payoff = how much trustworthy business logic you end up with.",
+  "entries": [
+    {
+      "id": "coding-agent-skill",
+      "name": "Your coding agent + a reverse-engineering skill",
+      "kind": "method",
+      "homepage": "https://github.com/meirm/reverse-engineering-skill",
+      "open_source": true,
+      "license": "MIT",
+      "cost": {
+        "setup_hours": 0.5,
+        "ai_setup_hours": 0.5,
+        "monthly_usd": 20,
+        "lockin": 1
+      },
+      "payoff": 7.5,
+      "aspects": {
+        "quality": 7,
+        "speed": 9,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "skills/plugins published for Claude Code and other agents that extract business rules from source code",
+          "source": "https://github.com/meirm/reverse-engineering-skill",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active skill ecosystem; also shipped as a 'legacy-analyzer' plugin",
+          "source": "https://sigistry.com/plugin/legacy-analyzer",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "skill output is a markdown doc with sections for purpose, actors, flow, rules, billing, edge cases, each with line references",
+          "source": "https://raw.githubusercontent.com/meirm/reverse-engineering-skill/main/.claude/skills/reverse-engineering-business-logic/SKILL.md",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Prompt 'extract business logic from <feature>' and get a structured doc citing file:line for every rule; quality tracks the model you bring and is not independently verified",
+            "source": "https://github.com/meirm/reverse-engineering-skill",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/meirm/reverse-engineering-skill",
+        "https://sigistry.com/plugin/legacy-analyzer"
+      ],
+      "verdict": "The cheapest real answer: point the agent you already have at the code and ask for the business rules, with file:line citations. On the frontier. Treat the output as a strong first draft — it is a model's reading of the code, so the rules it states are only as good as the prompt and the model."
+    },
+    {
+      "id": "unvibecode",
+      "name": "UnvibeCode",
+      "kind": "tool",
+      "homepage": "https://github.com/FinanceFlash/unvibecode",
+      "open_source": true,
+      "license": "source available (license not standard)",
+      "cost": {
+        "setup_hours": 1,
+        "ai_setup_hours": 0.5,
+        "monthly_usd": 0,
+        "lockin": 2
+      },
+      "payoff": 7.5,
+      "aspects": {
+        "quality": 7,
+        "speed": 8,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "~1.9k stars; 'unvibe complex code — trace business workflows'",
+          "source": "https://github.com/FinanceFlash/unvibecode",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active (pushed 2026-11-29)",
+          "source": "https://github.com/FinanceFlash/unvibecode",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "two views: Business Workflow Map and Connected Code Map",
+          "source": "https://github.com/FinanceFlash/unvibecode",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Reconstructs business workflows from source: execution paths, decisions, dependencies, state changes, plus edge cases and evidence-backed risks",
+            "source": "https://github.com/FinanceFlash/unvibecode",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/FinanceFlash/unvibecode",
+        "https://financeflash.github.io/unvibecode/"
+      ],
+      "verdict": "Purpose-built for exactly this ask: reverse-engineer a codebase into business workflows plus the code behind each step. Dominated here only because a general coding agent with a skill reaches the same place for less setup — worth watching, and its license is not a standard OSI one, so check before commercial use."
+    },
+    {
+      "id": "pm4py",
+      "name": "PM4Py (process mining)",
+      "kind": "tool",
+      "homepage": "https://processintelligence.solutions/pm4py",
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "cost": {
+        "setup_hours": 4,
+        "ai_setup_hours": 1.5,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
+      "payoff": 8,
+      "aspects": {
+        "quality": 8,
+        "speed": 6,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "~1.1k stars; the reference open-source process-mining library for Python",
+          "source": "https://github.com/pm4py/pm4py",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active (pushed 2026-12-02); AGPL-3.0",
+          "source": "https://github.com/pm4py/pm4py",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "process discovery, conformance checking, and PM4Py.LLM for LLM-assisted process mining",
+          "source": "https://processintelligence.solutions/pm4py",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Discovers the process the system actually ran from event logs (XES), not the process the code appears to implement — the only ground-truth option here",
+            "source": "https://processintelligence.solutions/pm4py",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://processintelligence.solutions/pm4py",
+        "https://github.com/pm4py/pm4py"
+      ],
+      "verdict": "The only tool that reports observed behaviour rather than a reading of the source: feed it event logs and it returns the real paths, including the undocumented ones. On the frontier. The catch is the prerequisite — you need event logs, which many systems do not record. Best used to CHECK the AI-derived rules."
+    },
+    {
+      "id": "context-mapper",
+      "name": "Context Mapper",
+      "kind": "tool",
+      "homepage": "https://contextmapper.org/",
+      "open_source": true,
+      "license": "Apache-2.0",
+      "cost": {
+        "setup_hours": 3,
+        "ai_setup_hours": 1.5,
+        "monthly_usd": 0,
+        "lockin": 2
+      },
+      "payoff": 6,
+      "aspects": {
+        "quality": 6.5,
+        "speed": 6,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "~278 stars on the DSL repo; the standard tool for strategic DDD context mapping",
+          "source": "https://github.com/ContextMapper/context-mapper-dsl",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active (pushed 2026-11-19); Apache-2.0",
+          "source": "https://github.com/ContextMapper/context-mapper-dsl",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "CML domain-specific language; generates context maps, service cuts and code skeletons",
+          "source": "https://contextmapper.org/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Models bounded contexts and their relationships in a DSL, then renders context maps and can generate service boundaries. Describes the business domain you declare — it does not read your existing code to find it",
+            "source": "https://contextmapper.org/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://contextmapper.org/",
+        "https://github.com/ContextMapper/context-mapper-dsl"
+      ],
+      "verdict": "The toolkit for strategic DDD: write the domain in CML, get context maps and service cuts. Dominated here because it is authored, not derived — it is how you RECORD the business logic once you understand it, not how you recover it from code."
+    },
+    {
+      "id": "eventcatalog",
+      "name": "EventCatalog",
+      "kind": "tool",
+      "homepage": "https://www.eventcatalog.dev/",
+      "open_source": true,
+      "license": "open source core (self-hosted)",
+      "cost": {
+        "setup_hours": 4,
+        "ai_setup_hours": 2,
+        "monthly_usd": 0,
+        "lockin": 2
+      },
+      "payoff": 7,
+      "aspects": {
+        "quality": 7.5,
+        "speed": 6,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "~3.0k stars; used by Motorway, AWS, Nike, GOV.UK, Pfizer and others",
+          "source": "https://www.eventcatalog.dev/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active (pushed 2026-12-03); v5 'one product, everything included'",
+          "source": "https://github.com/event-catalog/eventcatalog",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "domains / systems / resources / flows, plus an MCP server and an agent that syncs docs from OpenAPI, AsyncAPI and schema registries",
+          "source": "https://www.eventcatalog.dev/docs/development/getting-started/introduction",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Models the business directly: Domains are business boundaries (Shopping, Payments), Systems are the capabilities inside them, Flows are business workflows. Docs-as-code in MDX, self-hosted, private by default",
+            "source": "https://www.eventcatalog.dev/docs/development/getting-started/fundamentals",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.eventcatalog.dev/docs/development/getting-started/fundamentals",
+        "https://github.com/event-catalog/eventcatalog"
+      ],
+      "verdict": "The best 'what can this system do' model you can actually read: domains (business boundaries) and systems (capabilities) with flows, not file paths — and its agent can seed it from your OpenAPI/AsyncAPI specs. Dominated because the model is authored and rots unless maintained; the value is the shared understanding, not automatic extraction."
+    },
+    {
+      "id": "jqassistant",
+      "name": "jQAssistant",
+      "kind": "tool",
+      "homepage": "https://jqassistant.org/",
+      "open_source": true,
+      "license": "GPL-3.0",
+      "cost": {
+        "setup_hours": 6,
+        "ai_setup_hours": 3,
+        "monthly_usd": 0,
+        "lockin": 2
+      },
+      "payoff": 7.5,
+      "aspects": {
+        "quality": 7.5,
+        "speed": 5,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "~303 stars; the tool behind published 'bounded context by chord diagram' analyses",
+          "source": "https://github.com/jqassistant/jqassistant",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active (pushed 2026-12-03); GPL-3.0",
+          "source": "https://github.com/jqassistant/jqassistant",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "scans code into Neo4j; concepts enrich the graph, constraints validate it, rules are Cypher",
+          "source": "https://jqassistant.github.io/jqassistant/current/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Add business subdomains as concepts over the code graph, then query which types belong to which subdomain and how subdomains depend on each other. Strongest on Java; needs Cypher",
+            "source": "https://www.feststelltaste.de/a-graphical-approach-towards-bounded-contexts/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://jqassistant.github.io/jqassistant/current/",
+        "https://www.feststelltaste.de/a-graphical-approach-towards-bounded-contexts/"
+      ],
+      "verdict": "If you want business subdomains DERIVED from real code rather than guessed, this is the rigorous path: scan to a graph, attach domain concepts, and query — even render a chord diagram of how subdomains depend on each other. Dominated by setup cost: Java-first, Cypher required, and you write the concepts."
+    },
+    {
+      "id": "swimm-system-intelligence",
+      "name": "Swimm System Intelligence",
+      "kind": "service",
+      "homepage": "https://swimm.io/application-understanding",
+      "open_source": false,
+      "license": "proprietary (enterprise)",
+      "cost": {
+        "setup_hours": 8,
+        "ai_setup_hours": 4,
+        "monthly_usd": 2000,
+        "lockin": 4
+      },
+      "payoff": 9,
+      "aspects": {
+        "quality": 9,
+        "speed": 6,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "enterprise offering ('agentic reverse engineering') from the code-coupled-docs vendor",
+          "source": "https://swimm.io/application-understanding",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active product; Auto-sync keeps docs coupled to code, CI verify checks on PRs",
+          "source": "https://docs.swimm.io/new-to-swimm/benefits-of-code-coupled-documentation",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "business rules catalogue in plain English: calculations, decision points, rare exceptions",
+          "source": "https://swimm.io/application-understanding",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Each rule is traced to its file and lines and is verified by human experts — 'your analysts read the rule, your engineers jump to the lines'. Price is not published",
+            "source": "https://swimm.io/application-understanding",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://swimm.io/application-understanding",
+        "https://docs.swimm.io/new-to-swimm/benefits-of-code-coupled-documentation"
+      ],
+      "verdict": "The highest-quality business-logic extraction here: a plain-English rules catalogue, each rule traced to file:line, and human-verified. On the frontier at the top. It is an enterprise engagement — pricing is not published, so treat monthly_usd as a placeholder and expect a sales cycle."
+    },
+    {
+      "id": "orion-gordian",
+      "name": "Orion OI Gordian",
+      "kind": "service",
+      "homepage": "https://orioninnovation.com/services/artificial-intelligence/oi-gordian",
+      "open_source": false,
+      "license": "proprietary (enterprise)",
+      "cost": {
+        "setup_hours": 20,
+        "ai_setup_hours": 8,
+        "monthly_usd": 3000,
+        "lockin": 5
+      },
+      "payoff": 9,
+      "aspects": {
+        "quality": 9,
+        "speed": 4,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "enterprise legacy-modernisation service; aimed at millions of lines of code",
+          "source": "https://orioninnovation.com/services/artificial-intelligence/oi-gordian",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active service; deterministic parse (AST + control-flow graph) then AI over a knowledge graph",
+          "source": "https://orioninnovation.com/services/artificial-intelligence/oi-gordian",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "outputs modernisation-ready requirements, diagrams, API specifications and test plans",
+          "source": "https://orioninnovation.com/services/artificial-intelligence/oi-gordian",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Deterministic analysis builds a code graph first, then agents extract business rules from the graph, with experts validating outputs. Vendor-published; the page blocks automated fetches, so verify directly",
+            "source": "https://orioninnovation.com/services/artificial-intelligence/oi-gordian",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://orioninnovation.com/services/artificial-intelligence/oi-gordian"
+      ],
+      "verdict": "The heaviest option: an enterprise engagement that turns legacy code into requirements, API specs and test plans at millions-of-lines scale, with a deterministic graph keeping the AI grounded. Dominated by Swimm (same payoff, less setup) — but pick it if the deliverable is a full modernisation package, not just a rules catalogue."
+    }
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "payoff",
+    "chosen_by": "hand",
+    "confidence": null,
+    "note": "Insight per unit of setup + money, where payoff is how much trustworthy business logic you end up with."
+  },
+  "recommendation": {
+    "mode": "build",
+    "pick": "coding-agent-skill",
+    "why": "Have the coding agent you already have extract the business rules into plain English with file:line citations — cheapest, fastest, on the frontier — then ground the result against real behaviour with PM4Py process mining on your event logs. Buy Swimm (or Orion Gordian) only when you need expert-verified, audit-grade rules."
+  },
+  "added": "2026-12-03T20:59:09Z",
+  "updated": "2026-12-03T20:59:09Z"
+}

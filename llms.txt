@@ -37,7 +37,7 @@ Read: https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
 Before you add a dependency, service, model or subsystem, check the engineering
 curves first: app-performance (Rust/Go rewrite), llm-models, api-aggregation,
 web-data, design-systems, memory-context, decision-models, media-generation,
-social-publishing, sha256-risk, repo-visualization. Match the task to a curve, read its
+social-publishing, sha256-risk, repo-visualization, business-logic. Match the task to a curve, read its
 frontier.json, prefer the non-dominated options, and adopt the winner instead of
 re-implementing it. Cite each option's source URL and as_of date in your commit
 or PR. If no curve fits, note the gap and open a PR adding one (see /feedback).
@@ -120,6 +120,7 @@ Each: need -> default axes (the pair the viewer opens on). `x` is always `cost`.
 - [sha256-risk](sha256-risk/frontier.json) — who breaks if SHA-256 falls, and where migration effort should go first. Default: cost vs **payoff**.
 - [elf-on-the-shelf](elf-on-the-shelf/frontier.json) — a month of Elf on the Shelf ideas ranked by delight per evening-minute. Default: cost vs **payoff**.
 - [repo-visualization](repo-visualization/frontier.json) — see a GitHub repo's shape (history, structure, category×activity, hotspots, state machines) without reading every line; includes a mindmap option (markmap) and a written-wiki option (DeepWiki). Default: cost vs **payoff**.
+- [business-logic](business-logic/frontier.json) — recover what a system *does* (its business rules, workflows, capabilities) in plain language, not how it's coded; derived by AI, authored as docs, or observed from event logs. Default: cost vs **payoff**.
 
 ## What's new
 

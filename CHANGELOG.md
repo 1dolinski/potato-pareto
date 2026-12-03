@@ -15,6 +15,7 @@ The data schema carries its own `schema_version`.
 
 ### Added
 
+- **New curve: [`business-logic`](business-logic/frontier.json)** — recover what a system *does* (business rules, workflows, capabilities) in plain language, not how it's coded. 8 options in three families (AI-derived / docs-as-code authored / observed from event logs); frontier = {coding-agent-skill, PM4Py, Swimm}; verdict = derive with your own agent, ground with process mining, buy Swimm only for audit-grade rules.
 - **New curve: [`repo-visualization`](repo-visualization/frontier.json)** — seeing a GitHub repo's shape: changes over time, structure, category×activity, hotspots/features/bugs, and state machines, plus a mindmap option and a written-wiki option (DeepWiki hosted / DeepWiki-Open self-hosted). 13 tools; frontier = {GitHub Insights, Git Truck, CodeCharta, CodeScene}; verdict = run the free local tools (Git Truck for the category × activity view, CodeCharta for depth).
 - **Freshness stamps + `curves.json`** — every curve carries `added` and `updated` (ISO 8601, from git). The viewer badges the newest curves **new** and prints added/updated on each curve head and overlay card; a machine-readable, newest-first index is generated at [`curves.json`](curves.json) for agents to poll.
 - **Two connect prompts** — the home-page "Connect your agent" block, `/feedback`, and `llms.txt` now offer a **General — anything** prompt and a **Coding** prompt (tabbed; the copy button copies the active one). The general one covers *any* build-vs-buy call, not just software.

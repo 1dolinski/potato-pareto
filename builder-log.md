@@ -112,3 +112,10 @@ Do not edit or delete past lines.
   diagrams, free for public repos, plus a free no-auth MCP server) and
   deepwiki-open (MIT self-host, your keys, nothing leaves the machine) — the one
   build-vs-buy pair in the curve. Frontier unchanged.
+- 2026-12-03 new curve business-logic ("what can this system do, not the code"):
+  8 options in three families — AI-derived (swimm, orion-gordian, unvibecode,
+  coding-agent-skill), docs-as-code authored (eventcatalog, context-mapper), and
+  observed from behaviour (pm4py process mining). Frontier = {coding-agent-skill,
+  pm4py, swimm-system-intelligence}. Kept as its own curve rather than folding into
+  repo-visualization because the OUTPUT differs: business rules you hand to an
+  analyst, not a picture of the files.

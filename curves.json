@@ -1,6 +1,16 @@
 {
-  "count": 14,
+  "count": 15,
   "curves": [
+    {
+      "id": "business-logic",
+      "title": "Business logic",
+      "need": "See what a system can do — its business rules, workflows and capabilities in plain language — rather than how the code is structured.",
+      "added": "2026-12-03T20:59:09Z",
+      "updated": "2026-12-03T20:59:09Z",
+      "last_verified": "2026-12",
+      "options": 8,
+      "on_frontier": 3
+    },
     {
       "id": "repo-visualization",
       "title": "Repo visualization",
