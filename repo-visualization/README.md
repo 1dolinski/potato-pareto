@@ -3,14 +3,22 @@
 The need this curve answers: **understand a repo's shape — its state machines, how it
 changes over time, and where the features and bugs live — without reading every line.**
 
-Four different pictures get called "visualize the repo", and no single tool does all four:
+Five different pictures get called "visualize the repo", and no single tool does all five:
 
 | Question | Tool |
 |---|---|
 | **How does it change over time?** | Gource (animated history), GitHub Insights |
+| **What's here, by category and activity?** | **Git Truck** (treemap: colour = file type/author, size = commits), CodeCharta, VS Code Repo Stats |
 | **How is it structured / how big and complex?** | CodeCharta, dependency-cruiser |
 | **Where are the bugs, and who owns them?** | CodeScene (hotspots, change coupling, bus-factor) |
 | **What are its state machines?** | XState / Stately — *only if the code models a statechart* |
+
+**Mindmap:** no repo tool renders one natively — a mindmap is an outline, not a graph
+derived from code. **markmap** is the tool that produces a real interactive mindmap
+(Markdown → foldable branches); feed it a generated `tree` output or a docs TOC. For a
+code-derived *map* instead, **GitDiagram** (AI architecture diagram, zero install) and
+**ProjectMind** (16 diagram kinds incl. package tree, activity heatmap, timeline river) are
+the closest.
 
 ## Axes
 
@@ -24,27 +32,33 @@ Switch axes in the [viewer](../index.html#repo-visualization).
 | Tool | Cost | Payoff |
 |---|---|---|
 | GitHub Insights (built-in) | ~0 | 5 |
-| **Gource** | ~1 h | 6 |
-| dependency-cruiser | ~1 h | 7.5 |
+| **Git Truck** | ~0.5 h (`npx -y git-truck`) | 8 |
+| markmap | ~0.5 h | 5.5 |
+| Gource | ~1 h | 6 |
 | **CodeCharta** | ~2 h (Node 22 + Java 22) | 8.5 |
 | **CodeScene** | €18–27/author/mo | 9 |
+| GitDiagram | ~0 (URL swap) | 7.5 |
+| dependency-cruiser | ~1 h | 7.5 |
 | XState / Stately viz | ~0.5 h | 6 |
 | Structurizr | ~3 h | 6.5 |
 | Sourcegraph | $16k/yr floor | 8 |
 
-Frontier = **{GitHub Insights, Gource, CodeCharta, CodeScene}**.
+Frontier = **{GitHub Insights, Git Truck, CodeCharta, CodeScene}**.
 
 ## Verdict
 
-**Build** (run the free local tools). Start with **CodeCharta** — metrics + git history +
-dependencies in one local run, nothing uploaded — and **Gource** for the history story.
-Add **CodeScene** only when you need the org-level view (hotspots, change coupling,
-bus-factor) and will pay per active author; it's free for open source.
+**Build** (run the free local tools). Start with **Git Truck** — one `npx` command gives the
+category × activity view (colour by file type or author, size by commits, over a time range).
+**CodeCharta** goes deeper (metrics + dependencies + domain view) at the cost of Node 22 +
+Java 22. Add **CodeScene** only for the org-level view (hotspots, change coupling,
+bus-factor) and pay per active author; it's free for open source.
 
-Two honest caveats: **state machines** only appear if the code already models a
-statechart (XState/Stately) — for most repos you want a call/flow graph instead, which is a
-different tool. And **Structurizr/Sourcegraph are dominated here**: authored diagrams drift
-from the code, and cross-repo search is overkill for one repo.
+Honest caveats: **state machines** only appear if the code already models a statechart
+(XState/Stately) — for most repos you want a call/flow graph instead. **Gource is dominated
+here** by Git Truck: same job (history/activity), less insight and no time-range filter — it
+still wins for a *story* you show someone. **Structurizr** (authored diagrams drift from the
+code), **markmap** (renders your outline, not the code) and **Sourcegraph** (cross-repo
+search is overkill for one repo) are dominated.
 
 ## Refresh
 

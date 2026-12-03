@@ -627,7 +627,7 @@ function renderChart() {
   }
 
   const placed = [];
-  const hits = (a, b) => !(a.r < b.l - 2 || b.r < a.l - 2 || a.b < b.t - 2 || b.b < a.t - 2);
+  const hits = (a, b) => !(a.r < b.l - 10 || b.r < a.l - 10 || a.b < b.t - 4 || b.b < a.t - 4);
   vis.forEach(d => {
     const g = mk('g', { class: 'pt' });
     g.appendChild(mk('circle', { cx: X(d), cy: Y(d), r: 8, class: 'dot ' + (front.has(d.id) ? 'front' : 'dom'), 'data-id': d.id }));

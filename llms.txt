@@ -119,7 +119,7 @@ Each: need -> default axes (the pair the viewer opens on). `x` is always `cost`.
 - [health-screening](health-screening/frontier.json) — screen a healthy adult whole-body without a referral, and see if a paid scan beats guideline screening. Default: cost vs **quality**.
 - [sha256-risk](sha256-risk/frontier.json) — who breaks if SHA-256 falls, and where migration effort should go first. Default: cost vs **payoff**.
 - [elf-on-the-shelf](elf-on-the-shelf/frontier.json) — a month of Elf on the Shelf ideas ranked by delight per evening-minute. Default: cost vs **payoff**.
-- [repo-visualization](repo-visualization/frontier.json) — see a GitHub repo's shape (history, structure, hotspots, state machines) without reading every line. Default: cost vs **payoff**.
+- [repo-visualization](repo-visualization/frontier.json) — see a GitHub repo's shape (history, structure, category×activity, hotspots, state machines) without reading every line; includes a mindmap option (markmap). Default: cost vs **payoff**.
 
 ## What's new
 

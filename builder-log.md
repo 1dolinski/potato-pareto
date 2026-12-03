@@ -101,3 +101,10 @@ Do not edit or delete past lines.
   (history/structure/hotspots/state machines). Frontier on cost vs payoff =
   {github-insights, gource, codecharta, codescene}; verdict = run the free local
   tools (CodeCharta), pay for CodeScene only for org-level hotspots.
+- 2026-12-03 repo-visualization expanded 8 → 11 options for 'mindmap?' and
+  'by category and activity?': added git-truck (exact category×activity treemap —
+  now the recommendation), markmap (the literal mindmap, but it maps an outline you
+  feed it, not the code) and gitdiagram (zero-install AI architecture map). New
+  frontier = {github-insights, git-truck, codecharta, codescene}; gource fell off
+  (dominated by git-truck). Also widened the chart label-spacing test so
+  near-adjacent labels separate vertically.
