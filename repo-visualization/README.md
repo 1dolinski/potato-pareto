@@ -18,7 +18,9 @@ derived from code. **markmap** is the tool that produces a real interactive mind
 (Markdown → foldable branches); feed it a generated `tree` output or a docs TOC. For a
 code-derived *map* instead, **GitDiagram** (AI architecture diagram, zero install) and
 **ProjectMind** (16 diagram kinds incl. package tree, activity heatmap, timeline river) are
-the closest.
+the closest. If you want a *written* artifact rather than a picture, **DeepWiki** generates a
+wiki with architecture diagrams for any public repo (swap `github.com` → `deepwiki.com`);
+**DeepWiki-Open** is the same thing self-hosted under MIT — the build-vs-buy pair.
 
 ## Axes
 
@@ -38,6 +40,8 @@ Switch axes in the [viewer](../index.html#repo-visualization).
 | **CodeCharta** | ~2 h (Node 22 + Java 22) | 8.5 |
 | **CodeScene** | €18–27/author/mo | 9 |
 | GitDiagram | ~0 (URL swap) | 7.5 |
+| DeepWiki | ~0 (URL swap) | 8 |
+| DeepWiki-Open | ~2 h (self-host) | 8 |
 | dependency-cruiser | ~1 h | 7.5 |
 | XState / Stately viz | ~0.5 h | 6 |
 | Structurizr | ~3 h | 6.5 |
@@ -59,6 +63,11 @@ here** by Git Truck: same job (history/activity), less insight and no time-range
 still wins for a *story* you show someone. **Structurizr** (authored diagrams drift from the
 code), **markmap** (renders your outline, not the code) and **Sourcegraph** (cross-repo
 search is overkill for one repo) are dominated.
+
+**DeepWiki** (hosted, free for public repos) and **DeepWiki-Open** (MIT, self-hosted) are the
+one build-vs-buy pair here: identical output — an AI-written wiki with diagrams — differing
+only in who runs it. Both are dominated on cost vs payoff by the local tools, but pick
+DeepWiki-Open if the code must stay on your own machines.
 
 ## Refresh
 

@@ -108,3 +108,7 @@ Do not edit or delete past lines.
   frontier = {github-insights, git-truck, codecharta, codescene}; gource fell off
   (dominated by git-truck). Also widened the chart label-spacing test so
   near-adjacent labels separate vertically.
+- 2026-12-03 repo-visualization 11 → 13: added deepwiki (hosted AI wiki +
+  diagrams, free for public repos, plus a free no-auth MCP server) and
+  deepwiki-open (MIT self-host, your keys, nothing leaves the machine) — the one
+  build-vs-buy pair in the curve. Frontier unchanged.

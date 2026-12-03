@@ -550,6 +550,108 @@
         "https://gitdiagram.com/guides/github-repo-visualizer"
       ],
       "verdict": "The fastest 'what are the main parts and how do they connect' for a repo you've never seen — zero install, and it exports Mermaid you can paste into a README. Dominated here only because it's an AI approximation (verify it) while git-truck gives git facts for the same effort."
+    },
+    {
+      "id": "deepwiki",
+      "name": "DeepWiki",
+      "kind": "service",
+      "homepage": "https://deepwiki.com/",
+      "open_source": false,
+      "license": "proprietary (free for public repos)",
+      "cost": {
+        "setup_hours": 0.1,
+        "ai_setup_hours": 0.1,
+        "monthly_usd": 0,
+        "lockin": 3
+      },
+      "payoff": 8,
+      "aspects": {
+        "quality": 8,
+        "speed": 9,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "swap github.com -> deepwiki.com; built by Cognition (Devin); free no-auth MCP server at mcp.deepwiki.com",
+          "source": "https://docs.devin.ai/work-with-devin/deepwiki",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "launched 2025-04-25; wiki generation at low/medium/high effort levels",
+          "source": "https://reviewramble.com/tools/deepwiki",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "MCP tools: read_wiki_structure, read_wiki_contents, ask_wiki_question",
+          "source": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "AI wiki + architecture diagrams + source-linked summaries + grounded Q&A. Free for public repos; private repos need a Devin account (Pro $20/mo; Teams $80/mo + $40/dev seat)",
+            "source": "https://reviewramble.com/tools/deepwiki",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://docs.devin.ai/work-with-devin/deepwiki",
+        "https://docs.devin.ai/work-with-devin/deepwiki-mcp"
+      ],
+      "verdict": "The only option that gives you a readable artifact rather than a picture — a generated wiki with diagrams, plus a free, no-auth MCP server agents can query. Dominated here because it is AI-authored (verify it), and for private repos it pulls you into a paid Devin account while the local tools deliver more of the picture for less.",
+      "added": "2026-12-03T20:44:48Z",
+      "updated": "2026-12-03T20:44:48Z"
+    },
+    {
+      "id": "deepwiki-open",
+      "name": "DeepWiki-Open (self-hosted)",
+      "kind": "tool",
+      "homepage": "https://github.com/AsyncFuncAI/deepwiki-open",
+      "open_source": true,
+      "license": "MIT",
+      "cost": {
+        "setup_hours": 2,
+        "ai_setup_hours": 1,
+        "monthly_usd": 20,
+        "lockin": 1
+      },
+      "payoff": 8,
+      "aspects": {
+        "quality": 7.5,
+        "speed": 6,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "~18.5k stars, MIT — the community reimplementation of DeepWiki",
+          "source": "https://github.com/AsyncFuncAI/deepwiki-open",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active; Docker Compose + Helm chart, v2 'Grok Wiki'",
+          "source": "https://github.com/AsyncFuncAI/deepwiki-open",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "runs the ghcr.io/asyncfuncai/deepwiki-open image; data stays local in ~/.adalflow, no cloud storage",
+          "source": "https://github.com/AsyncFuncAI/deepwiki-open/blob/main/api/README.md",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Same kind of AI wiki locally with your own keys (Gemini/OpenAI/OpenRouter/Ollama); needs GOOGLE_API_KEY or OPENAI_API_KEY to run; supports private repos via a personal access token",
+            "source": "https://github.com/AsyncFuncAI/deepwiki-open",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/AsyncFuncAI/deepwiki-open",
+        "https://github.com/AsyncFuncAI/deepwiki-open/blob/main/api/README.md"
+      ],
+      "verdict": "The 'build' answer to DeepWiki: same AI wiki and diagrams, MIT, self-hosted, your own keys, nothing leaves your machine. Dominated on cost vs payoff by the plain local tools — but it is the one to pick when you want the wiki artifact AND the code must stay off someone else's servers.",
+      "added": "2026-12-03T20:44:48Z",
+      "updated": "2026-12-03T20:44:48Z"
     }
   ],
   "default_axes": {
@@ -565,5 +667,5 @@
     "why": "Run the free local tools yourself. Git Truck gives the category × activity view (colour by file type or author, size by commits) in one npx command — the fastest high-payoff start. CodeCharta goes deeper (metrics + dependencies + domain view). If you truly want a mindmap, markmap renders an outline you feed it; for a zero-install architecture map, GitDiagram."
   },
   "added": "2026-12-03T20:15:09Z",
-  "updated": "2026-12-03T20:40:59Z"
+  "updated": "2026-12-03T20:44:48Z"
 }
