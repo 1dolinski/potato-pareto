@@ -77,3 +77,8 @@ Do not edit or delete past lines.
 - 2026-12-03 chart label collisions: long labels ran into each other and onto the
   axis ticks. Fixed by trying candidate label offsets (above/below/higher/…),
   keeping each label inside the plot and clear of already-placed ones.
+- 2026-12-03 new curve health-screening: seeded from Prenuvo. 6 options (Prenuvo,
+  Ezra/Function, SimonMed, Q Bio, guideline-screening, longevity membership).
+  Frontier on cost vs quality = {Ezra, SimonMed, Prenuvo, Q Bio}. Deliberately
+  records the ACR/RSNA position that WB-MRI screening in the asymptomatic is
+  unproven, so the curve is not read as a recommendation to scan.

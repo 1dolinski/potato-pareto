@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "need": "Screen a healthy, symptom-free adult for hidden disease — whole-body, without a referral — and know whether a paid full-body scan actually buys better outcomes than guideline-based screening.",
+  "refresh_sources": [
+    "https://prenuvo.com/pricing",
+    "https://www.simonmed.com/services/simonone",
+    "https://mitohealth.com/guide/full-body-mri-cost",
+    "https://www.rsna.org/news/2026/july/whole-body-mri"
+  ],
+  "last_verified": "2026-12",
+  "notes": "Seeded from Prenuvo (prenuvo.com). This curve maps a market, it is not medical advice. The honest finding is uncomfortable: the paid whole-body MRI providers dominate on 'coverage per dollar', but the American College of Radiology and radiology societies say there is not sufficient evidence to recommend whole-body MRI screening in asymptomatic people, and flag overdiagnosis/harm from incidental findings — so on the axis of proven benefit the boring guideline-screening option can beat all of them. Read the verdicts, not just the frontier. setup_hours is YOUR hours (booking, scan, results review); monthly_usd captures memberships.",
+  "entries": [
+    {
+      "id": "prenuvo",
+      "name": "Prenuvo",
+      "kind": "service",
+      "homepage": "https://prenuvo.com/",
+      "open_source": false,
+      "license": "proprietary (self-pay)",
+      "cost": { "setup_hours": 3, "ai_setup_hours": 2.5, "monthly_usd": 0, "lockin": 1 },
+      "payoff": 8.5,
+      "aspects": { "quality": 8.5, "speed": 8, "maintenance": 8 },
+      "signals": {
+        "adoption": {
+          "value": "200,000+ patients; ~24–28 sites incl. London, Melbourne, Vancouver",
+          "source": "https://prenuvo.com/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active expansion; frequent scan bundles and promos (Whole Body Plus, Black Friday/Cyber Monday)",
+          "source": "https://prenuvo.com/what-we-offer",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "tier and price list revised (e.g. Whole Body $2,499; Executive $3,999, $4,499 NYC)",
+          "source": "https://prenuvo.com/pricing",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Whole Body Scan: $2,499, ~50 min, radiation-free MRI, head-to-ankle (excludes arms and feet)",
+            "source": "https://prenuvo.com/pricing",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://prenuvo.com/pricing",
+        "https://prenuvo.com/what-we-offer"
+      ],
+      "verdict": "The broadest single scan and the most-adopted brand: radiation-free, head-to-ankle, ~50 min, bundled bloodwork in memberships. It is the default paid choice — and the one the evidence critiques most loudly strike at."
+    },
+    {
+      "id": "ezra-function",
+      "name": "Ezra (now Function Health)",
+      "kind": "service",
+      "homepage": "https://www.functionhealth.com/",
+      "open_source": false,
+      "license": "proprietary (self-pay)",
+      "cost": { "setup_hours": 2, "ai_setup_hours": 1.5, "monthly_usd": 0, "lockin": 1 },
+      "payoff": 7,
+      "aspects": { "quality": 6.5, "speed": 9, "maintenance": 8 },
+      "signals": {
+        "adoption": {
+          "value": "~100 US sites at launch under Function (acquired Ezra May 2025)",
+          "source": "https://wellchosenhealth.com/compare/ezra-vs-prenuvo/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "FDA-cleared AI used to shorten the scan",
+          "source": "https://wellchosenhealth.com/compare/ezra-vs-prenuvo/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "scan tiers + Function member pricing published ($899 member price)",
+          "source": "https://wellchosenhealth.com/compare/ezra-vs-prenuvo/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "$999 base Annual MRI, 22 min, head/neck/abdomen/pelvis — excludes chest, lungs, heart, breasts, spine; +$700 for the spine tier",
+            "source": "https://www.buildmylongevity.com/prenuvo-vs-ezra",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://wellchosenhealth.com/compare/ezra-vs-prenuvo/",
+        "https://www.buildmylongevity.com/prenuvo-vs-ezra"
+      ],
+      "verdict": "Cheapest and fastest (22 min), and the coverage gap is the price: no chest, heart, lungs or spine in the base tier. Come with your own doctor to read the report — there's no bundled bloodwork."
+    },
+    {
+      "id": "simonmed-longevity",
+      "name": "SimonMed (simonONE / Longevity)",
+      "kind": "service",
+      "homepage": "https://www.simonmed.com/services/simonone",
+      "open_source": false,
+      "license": "proprietary (self-pay)",
+      "cost": { "setup_hours": 2.5, "ai_setup_hours": 2, "monthly_usd": 0, "lockin": 1 },
+      "payoff": 7.5,
+      "aspects": { "quality": 7.5, "speed": 8, "maintenance": 8 },
+      "signals": {
+        "adoption": {
+          "value": "national radiology group; scans 100+ body structures; no doctor's order required",
+          "source": "https://www.simonmed.com/services/simonone",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "introductory pricing + promos ($200–$600 off campaigns)",
+          "source": "https://simonmed.com/longevity/mri-comparison",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "tiered MRI comparison page (Core → Core Plus Head/Neck/Spine)",
+          "source": "https://simonmed.com/longevity/mri-comparison",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "simonONE Body $650 ($950 at some sites); Body Plus $1,250; Core MRI from $899 introductory",
+            "source": "https://www.simonmed.com/services/simonone",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.simonmed.com/services/simonone",
+        "https://simonmed.com/longevity/mri-comparison"
+      ],
+      "verdict": "The value play: radiology-incumbent pricing, no referral needed, 100+ structures — often half Prenuvo's price for a broadly similar head-to-pelvis screen."
+    },
+    {
+      "id": "q-bio",
+      "name": "Q Bio (Q Exam)",
+      "kind": "service",
+      "homepage": "https://q.bio/",
+      "open_source": false,
+      "license": "proprietary (self-pay)",
+      "cost": { "setup_hours": 8, "ai_setup_hours": 6, "monthly_usd": 291, "lockin": 2 },
+      "payoff": 9,
+      "aspects": { "quality": 9.5, "speed": 5, "maintenance": 6 },
+      "signals": {
+        "adoption": {
+          "value": "single clinic (Redwood City, CA); consolidated into one product, the Q Exam",
+          "source": "https://healthspaneconomy.com/atlas/entity/q-bio",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "FDA-cleared analysis software (Constellation); purpose-built Mark I scanner in development",
+          "source": "https://www.fiercebiotech.com/medtech/old-mri-new-tricks-q-bio-puts-forward-quantifiable-reproducible-scanning-approach",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "product simplified from scanner+software to a single standardised exam",
+          "source": "https://lifespanvault.com/ultra-premium/qbio-gemini",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "$3,495/year: WB-MRI (10 sequences, ~9,500 images), 120+ biomarkers, 163 genes, 45-min physician review",
+            "source": "https://healthspaneconomy.com/atlas/entity/q-bio",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://healthspaneconomy.com/atlas/entity/q-bio",
+        "https://www.fiercebiotech.com/medtech/old-mri-new-tricks-q-bio-puts-forward-quantifiable-reproducible-scanning-approach"
+      ],
+      "verdict": "Most comprehensive on the curve — imaging, 120+ biomarkers and genetics in one ~90-minute visit — but it is one clinic in California, an annual fee, and results take 2–3 weeks. The 'quantified self' end of the market."
+    },
+    {
+      "id": "guideline-screening",
+      "name": "Guideline-based screening (no whole-body MRI)",
+      "kind": "method",
+      "homepage": "https://www.rsna.org/news/2026/july/whole-body-mri",
+      "open_source": false,
+      "license": "n/a — standard of care (usually insurance-covered)",
+      "cost": { "setup_hours": 6, "ai_setup_hours": 4, "monthly_usd": 0, "lockin": 1 },
+      "payoff": 8,
+      "aspects": { "quality": 7, "speed": 4, "maintenance": 5 },
+      "signals": {
+        "adoption": {
+          "value": "the evidence-based default for asymptomatic adults (age/risk-based targeted screening)",
+          "source": "https://www.rsna.org/news/2026/july/whole-body-mri",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "stable standard of care; guidelines updated by USPSTF/ACR on evidence cycles",
+          "source": "https://www.rsna.org/news/2026/july/whole-body-mri",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a — you follow published guidelines, not a vendor",
+          "source": "https://insightplus.mja.com.au/2026/47/whole-body-mri-scans-risks-outweigh-benefits",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "ACR/experts: not sufficient evidence to recommend whole-body MRI screening in asymptomatic people; harms (overdiagnosis, incidentalomas) likely outweigh benefits; not permitted in the Netherlands for this use",
+            "source": "https://theconversation.com/whole-body-mri-scans-are-all-over-social-media-tempted-maybe-read-this-first-296927",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://theconversation.com/whole-body-mri-scans-are-all-over-social-media-tempted-maybe-read-this-first-296927",
+        "https://www.rsna.org/news/2026/july/whole-body-mri",
+        "https://insightplus.mja.com.au/2026/47/whole-body-mri-scans-risks-outweigh-benefits"
+      ],
+      "verdict": "The unsexy answer, and on proven benefit the honest winner: targeted, evidence-based screening (mammography, colonoscopy, low-dose CT, CAC, bloodwork) is cheaper, usually covered, and the only approach with outcome evidence. It loses here only because 'whole-body coverage' is the axis — which is exactly the trap the marketing relies on."
+    },
+    {
+      "id": "longevity-membership",
+      "name": "Concierge longevity program",
+      "kind": "method",
+      "homepage": "https://mitohealth.com/guide/full-body-mri-cost",
+      "open_source": false,
+      "license": "proprietary (self-pay)",
+      "cost": { "setup_hours": 6, "ai_setup_hours": 4, "monthly_usd": 667, "lockin": 3 },
+      "payoff": 7.5,
+      "aspects": { "quality": 8.5, "speed": 6, "maintenance": 5 },
+      "signals": {
+        "adoption": {
+          "value": "growing 'longevity clinic' category bundling WB-MRI into annual memberships",
+          "source": "https://mitohealth.com/guide/full-body-mri-cost",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "annual membership model; scans plus labs plus a protocol",
+          "source": "https://mitohealth.com/guide/full-body-mri-cost",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a — vendor bundles, terms vary",
+          "source": "https://mitohealth.com/guide/full-body-mri-cost",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Longevity programs that include a whole-body MRI run $8,000/year or more",
+            "source": "https://mitohealth.com/guide/full-body-mri-cost",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://mitohealth.com/guide/full-body-mri-cost"
+      ],
+      "verdict": "A scan plus labs plus coaching sold as an annual membership — more than a one-off scan, and largely dominated by Q Bio if you want the bundle and by a single Prenuvo scan if you don't."
+    }
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "quality",
+    "chosen_by": "hand",
+    "confidence": null,
+    "note": "Comprehensiveness ('how much of the body do I see') is the axis the whole paid category competes on, so quality is the value axis over cost."
+  },
+  "recommendation": {
+    "mode": "buy",
+    "pick": "prenuvo",
+    "why": "If you're going to pay for a whole-body screen, buy the broadest, most-adopted one (Prenuvo). But read the guideline-screening verdict first: the evidence for whole-body MRI in asymptomatic people is unproven, so the cheapest proven option may be the right buy."
+  }
+}

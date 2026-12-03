@@ -85,6 +85,7 @@ Each: need -> default axes (the pair the viewer opens on). `x` is always `cost`.
 - [memory-context](memory-context/frontier.json) — give an agent durable, shareable memory of a project. Default: cost vs **maintenance**.
 - [decision-models](decision-models/frontier.json) — make a repeatable judgment call (score/classify/route) instead of a raw LLM prompt. Default: cost vs **quality**.
 - [home-building](home-building/frontier.json) — get a custom ADU / prefab home designed, permitted and installed without running the site build. Default: cost vs **speed**.
+- [health-screening](health-screening/frontier.json) — screen a healthy adult whole-body without a referral, and see if a paid scan beats guideline screening. Default: cost vs **quality**.
 
 ## Files worth reading
 
