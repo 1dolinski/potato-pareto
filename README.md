@@ -104,11 +104,13 @@ in doubt, re-check there before trusting a row:
 ```
 potato-pareto/
 ├── README.md              ← you are here
+├── index.html             ← open in a browser: tab through every frontier
 ├── CONTRIBUTING.md        ← the rules (read before any PR)
 ├── schema/
 │   └── frontier.schema.json   the shape every curve must validate against
 ├── scripts/
-│   └── build.py           validate + render every curve (stdlib only)
+│   ├── build.py           validate + render every curve (stdlib only)
+│   └── site_template.html the page shell the visualizer is built from
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/validate.yml  CI: rebuild, fail if a curve is stale
@@ -122,6 +124,22 @@ potato-pareto/
 the "what beats it" list are **computed** from it by `scripts/build.py`, so the
 data and the rendered curve can never disagree. CI runs the build and fails the
 PR if anything is stale.
+
+---
+
+## Visualize it
+
+Open [`index.html`](index.html) in a browser — no server, no build step. It tabs
+through every curve and draws the frontier; click any point (or row) to see the
+evidence behind it.
+
+- Works straight from disk: the data is embedded, so `file://` needs no fetch.
+- Tab a curve into the URL hash (e.g. `index.html#llm-models`) to link one.
+- **← / →** switch curves; **◐** toggles light/dark.
+
+Like `frontier.md`, it is **generated** from the curves by `scripts/build.py` —
+edit a `frontier.json`, run the build, and the page updates. CI fails if it's
+stale. (Optionally serve it as-is on GitHub Pages.)
 
 ---
 

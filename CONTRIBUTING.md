@@ -23,6 +23,7 @@ and "I read somewhere" are not sources.
 ## What you may NOT change by hand
 
 - `frontier.md` — **generated**. Edit `frontier.json` and run `python3 scripts/build.py`.
+- `index.html` — **generated** from every curve. Same rule.
 - Another curve's scoring vocabulary. Cost and payoff use the shared axes in the
   root README; do not invent a private scale.
 - A row's position without evidence. Moving a row off the frontier requires a

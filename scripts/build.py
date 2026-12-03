@@ -257,6 +257,72 @@ def render(curve, data):
     return "\n".join(L)
 
 
+# ------------------------------------------------------------- static site
+# One self-contained page (data embedded, so file:// works) that tabs through
+# every curve and draws its frontier. Generated from the same frontier.json.
+TEMPLATE_PATH = os.path.join(ROOT, "scripts", "site_template.html")
+
+CURVE_TITLES = {
+    "app-performance": "App performance",
+    "llm-models": "LLM models",
+    "social-publishing": "Social publishing",
+    "api-aggregation": "API aggregation",
+    "web-data": "Web data",
+    "media-generation": "Media generation",
+    "design-systems": "Design systems",
+    "memory-context": "Memory & context",
+    "decision-models": "Decision models",
+}
+
+
+def site_payload(parsed):
+    curves = []
+    for curve in sorted(parsed):
+        data = parsed[curve]
+        entries = data["entries"]
+        pts, frontier_ids, dominators, ties = analyse(entries)
+        pos = {p[0]: (p[1], p[2]) for p in pts}
+        items = []
+        for e in entries:
+            i = e["id"]
+            doms = sorted(dominators.get(i, []), key=lambda p: (p[1], -p[2]))
+            items.append({
+                "id": i,
+                "name": e["name"],
+                "kind": e["kind"],
+                "homepage": e["homepage"],
+                "open_source": e["open_source"],
+                "license": e["license"],
+                "verdict": e["verdict"],
+                "cost": e["cost"],
+                "x": round(pos[i][0], 3),
+                "payoff": e["payoff"],
+                "on_frontier": i in frontier_ids,
+                "signals": e["signals"],
+                "evidence": e["evidence"],
+                "dominators": [{"id": b[0], "dc": round(pos[i][0] - b[1], 3),
+                                "dy": round(b[2] - pos[i][1], 3)} for b in doms],
+                "ties": ties.get(i, []),
+            })
+        curves.append({
+            "id": curve,
+            "title": CURVE_TITLES.get(curve, curve.replace("-", " ").title()),
+            "need": data["need"],
+            "notes": data.get("notes", ""),
+            "refresh_sources": data["refresh_sources"],
+            "last_verified": data["last_verified"],
+            "items": items,
+        })
+    return curves
+
+
+def render_site(parsed):
+    with open(TEMPLATE_PATH) as f:
+        tpl = f.read()
+    payload = json.dumps(site_payload(parsed), ensure_ascii=False)
+    return tpl.replace("/*__DATA__*/null", payload)
+
+
 # ---------------------------------------------------------------------- main
 def main():
     check = "--check" in sys.argv[1:]
@@ -276,6 +342,7 @@ def main():
         return 1
 
     stale = []
+    parsed = {}
     for curve in curves:
         fj = os.path.join(ROOT, curve, "frontier.json")
         try:
@@ -287,6 +354,7 @@ def main():
         validate_curve(curve, data)
         if errors:
             continue
+        parsed[curve] = data
         out = render(curve, data)
         target = os.path.join(ROOT, curve, "frontier.md")
         old = None
@@ -304,13 +372,29 @@ def main():
                   f"{len(front)} on frontier, {len(doms) - len(front)} dominated, "
                   f"{len(ties)} tied")
 
+    if not errors and parsed:
+        site = render_site(parsed)
+        target = os.path.join(ROOT, "index.html")
+        old = None
+        if os.path.exists(target):
+            with open(target) as f:
+                old = f.read()
+        if check:
+            if old != site:
+                stale.append("index.html")
+        else:
+            with open(target, "w") as f:
+                f.write(site)
+            print(f"  {'index.html':20} {len(parsed)} curves, "
+                  f"{sum(len(c['items']) for c in site_payload(parsed))} options")
+
     for w in warnings:
         print("WARN " + w)
     for e in errors:
         print("ERROR " + e)
     if stale:
         for c in stale:
-            print(f"ERROR [{c}] frontier.md is stale — run: python3 scripts/build.py")
+            print(f"ERROR [{c}] generated file is stale — run: python3 scripts/build.py")
     if errors or stale:
         print(f"\nFAILED: {len(errors)} error(s), {len(stale)} stale file(s)")
         return 1

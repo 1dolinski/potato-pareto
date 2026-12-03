@@ -12,3 +12,6 @@ Do not edit or delete past lines.
   numbers unreconcilable.
 - 2026-12-03 domination: strict win required on at least one axis; exact ties are
   reported as ties, not dominated; beat naive `<=` which hides tied options.
+- 2026-12-03 visualization: a single root `index.html` with the curve data
+  embedded (generated from `frontier.json`, not fetched); beat a fetch-based
+  page, which Chrome blocks over `file://`.

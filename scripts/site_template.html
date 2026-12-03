@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potato Pareto — frontiers</title>
+<script>
+  // set theme before first paint: saved choice, else OS preference
+  try {
+    var s = localStorage.getItem('pp-theme');
+    document.documentElement.setAttribute('data-theme', s || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+</script>
+<style>
+  :root {
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b2230; --text:#e6edf3; --muted:#8b949e;
+    --line:#2b3440; --grid:#222a35; --accent:#7cc4ff; --accent2:#a5d8ff; --dom:#5b6672;
+    --good:#5fd39a; --bad:#ff9d8a; --link:#8ab4f8;
+    --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  html[data-theme="light"] {
+    --bg:#f6f8fa; --panel:#ffffff; --panel2:#f0f3f6; --text:#1f2328; --muted:#5b6672;
+    --line:#d7dde3; --grid:#e7ebef; --accent:#0969da; --accent2:#0a58ca; --dom:#98a1ab;
+    --good:#1a7f37; --bad:#b42318; --link:#0969da;
+    --shadow:0 8px 30px rgba(20,30,50,.12);
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body {
+    background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a { color:var(--link); }
+  a:hover { text-decoration:underline; }
+  header { padding:18px 22px 0; max-width:1180px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .logo { font-size:30px; line-height:1; }
+  .brand h1 { margin:0; font-size:20px; letter-spacing:.2px; }
+  .sub { margin:2px 0 0; color:var(--muted); font-size:13px; }
+  .ghost {
+    margin-left:auto; background:var(--panel); color:var(--text); border:1px solid var(--line);
+    border-radius:8px; padding:6px 11px; font-size:15px; cursor:pointer;
+  }
+  .ghost:hover { background:var(--panel2); }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 0; }
+  .tab {
+    background:var(--panel); color:var(--muted); border:1px solid var(--line); border-radius:999px;
+    padding:6px 13px; font-size:13px; cursor:pointer; white-space:nowrap;
+  }
+  .tab:hover { color:var(--text); background:var(--panel2); }
+  .tab.active { background:var(--accent); color:#04121f; border-color:transparent; font-weight:600; }
+  html[data-theme="light"] .tab.active { color:#fff; }
+  main { max-width:1180px; margin:0 auto; padding:16px 22px 40px; }
+  .curve-head { margin-top:10px; }
+  .curve-head h2 { margin:0 0 2px; font-size:18px; }
+  .need { margin:0; color:var(--text); }
+  .notes { margin:8px 0 0; color:var(--muted); font-size:13.5px; max-width:80ch; }
+  .meta { margin:8px 0 0; color:var(--muted); font-size:12.5px; }
+  .viz { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:18px; margin-top:16px; align-items:start; }
+  @media (max-width:840px){ .viz { grid-template-columns:1fr; } }
+  .chart-wrap { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:8px; }
+  #chart { width:100%; height:auto; display:block; }
+  .grid { stroke:var(--grid); stroke-width:1; }
+  .tick { fill:var(--muted); font-size:11px; }
+  .axis { fill:var(--muted); font-size:11.5px; letter-spacing:.3px; }
+  .frontier { fill:none; stroke:var(--accent); stroke-width:2; stroke-dasharray:1 0; opacity:.85; }
+  .edge { stroke:var(--dom); stroke-width:1; stroke-dasharray:3 4; opacity:.55; }
+  .dot { stroke:var(--bg); stroke-width:2; cursor:pointer; }
+  .dot.front { fill:var(--accent); }
+  .dot.dom { fill:var(--dom); }
+  .dot.sel { stroke:var(--accent2); stroke-width:3; }
+  .label { fill:var(--text); font-size:11px; pointer-events:none; }
+  .pt .dot.dom + .label { fill:var(--muted); }
+  .legend { display:flex; gap:16px; margin:8px 2px 0; color:var(--muted); font-size:12.5px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+  .tip {
+    position:absolute; pointer-events:none; background:var(--panel2); border:1px solid var(--line);
+    border-radius:8px; padding:7px 10px; font-size:12.5px; box-shadow:var(--shadow); opacity:0;
+    transition:opacity .08s; max-width:260px;
+  }
+  .tip.show { opacity:1; }
+  .tip .muted { color:var(--muted); }
+  .detail { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; min-height:120px; }
+  .detail h3 { margin:0 0 6px; font-size:16px; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
+  .badge { font-size:11.5px; color:var(--muted); background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:2px 9px; }
+  .badge.on { color:#04121f; background:var(--good); border-color:transparent; font-weight:600; }
+  html[data-theme="light"] .badge.on { color:#fff; }
+  .detail dl { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:8px 0; font-size:13px; }
+  .detail dt { color:var(--muted); }
+  .detail dd { margin:0; }
+  .verdict { font-size:13px; margin:10px 0 0; }
+  .verdict.good { color:var(--good); }
+  .verdict.bad { color:var(--bad); }
+  .sig { display:grid; grid-template-columns:64px 1fr; gap:2px 10px; font-size:12.5px; margin-top:5px; padding-top:5px; border-top:1px solid var(--line); }
+  .sig-k { color:var(--muted); }
+  .sig-a { grid-column:2; color:var(--muted); font-size:11.5px; }
+  .ev { margin-top:8px; font-size:12.5px; color:var(--muted); }
+  .empty { color:var(--muted); font-size:13px; }
+  .tables { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:22px; }
+  @media (max-width:840px){ .tables { grid-template-columns:1fr; } }
+  .tbl-col h3 { font-size:14px; margin:0 0 8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  tbody tr { cursor:pointer; }
+  tbody tr:hover { background:var(--panel); }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .why { color:var(--muted); font-size:12px; }
+  footer { max-width:1180px; margin:0 auto; padding:0 22px 40px; color:var(--muted); font-size:12.5px; }
+  code { background:var(--panel2); border:1px solid var(--line); border-radius:5px; padding:1px 5px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">🥔</span>
+    <div>
+      <h1>Potato Pareto</h1>
+      <p class="sub">When to build vs buy — one frontier per need. <a href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener">repo</a> · <span class="hint">← → to switch curves</span></p>
+    </div>
+    <button id="theme" class="ghost" title="Toggle light/dark">◐</button>
+  </div>
+  <nav id="tabs" class="tabs"></nav>
+</header>
+<main>
+  <section class="curve-head">
+    <h2 id="curve-title"></h2>
+    <p id="curve-need" class="need"></p>
+    <p id="curve-notes" class="notes"></p>
+    <p class="meta"><span id="last-verified"></span> · <a id="refresh" target="_blank" rel="noopener">refresh sources →</a></p>
+  </section>
+  <section class="viz">
+    <div class="chart-wrap">
+      <svg id="chart" role="img"></svg>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>on the frontier</span>
+        <span><i style="background:var(--dom)"></i>dominated (skippable)</span>
+      </div>
+      <div id="tip" class="tip"></div>
+    </div>
+    <aside id="detail" class="detail"><p class="empty">Click a point or a row to see the evidence behind it.</p></aside>
+  </section>
+  <section class="tables">
+    <div class="tbl-col"><h3>On the frontier</h3><table id="tbl-front"></table></div>
+    <div class="tbl-col"><h3>Dominated — and what beats each one</h3><table id="tbl-dom"></table></div>
+  </section>
+</main>
+<footer>
+  <p>Axes: <b>x = cost to adopt</b> (lower is better, left is cheaper) · <b>y = payoff</b> (higher is better). The frontier is the non-dominated set — everything else is beaten by something cheaper-and-better. Cost index: <code>x = 2.0·ln(1+h/8) + 1.5·ln(1+usd/50) + 0.5·(lockin−1)</code>.</p>
+  <p>This page is generated from each curve's <code>frontier.json</code> by <code>scripts/build.py</code>. Numbers are snapshots with an <code>as_of</code> date; the ordering is the claim, not the digits.</p>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const itemsOf = () => DATA[cur].items;
+const nameOf = id => (itemsOf().find(i => i.id === id) || { name: id }).name;
+
+let cur = 0;
+
+/* ---------- theme ---------- */
+$('#theme').addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('pp-theme', next); } catch (e) {}
+});
+
+/* ---------- tabs ---------- */
+function renderTabs() {
+  const nav = $('#tabs'); nav.innerHTML = '';
+  DATA.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === cur ? ' active' : '');
+    b.textContent = c.title;
+    b.addEventListener('click', () => setCurve(i));
+    nav.appendChild(b);
+  });
+}
+
+function setCurve(i) {
+  cur = (i + DATA.length) % DATA.length;
+  history.replaceState(null, '', '#' + DATA[cur].id);
+  renderAll();
+}
+
+/* ---------- head ---------- */
+function renderHead() {
+  const c = DATA[cur];
+  $('#curve-title').textContent = c.title;
+  $('#curve-need').textContent = c.need;
+  $('#curve-notes').textContent = c.notes || '';
+  $('#last-verified').textContent = 'Last verified ' + c.last_verified;
+  const r = $('#refresh');
+  r.href = c.refresh_sources[0] || '#';
+  r.textContent = 'refresh sources (' + c.refresh_sources.length + ') →';
+  r.title = c.refresh_sources.join('\n');
+}
+
+/* ---------- chart ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+function renderChart() {
+  const svg = $('#chart'); svg.innerHTML = '';
+  const items = itemsOf();
+  const W = 680, H = 440, pad = { l: 54, r: 22, t: 20, b: 46 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const xmax = Math.max(1, ...items.map(d => d.x)) * 1.15;
+  const ymax = 10;
+  const X = x => pad.l + (x / xmax) * (W - pad.l - pad.r);
+  const Y = y => H - pad.b - (y / ymax) * (H - pad.t - pad.b);
+
+  for (let yv = 0; yv <= 10; yv += 2) {
+    svg.appendChild(mk('line', { x1: pad.l, x2: W - pad.r, y1: Y(yv), y2: Y(yv), class: 'grid' }));
+    const t = mk('text', { x: pad.l - 9, y: Y(yv) + 4, class: 'tick', 'text-anchor': 'end' });
+    t.textContent = yv; svg.appendChild(t);
+  }
+  for (let k = 0; k <= 5; k++) {
+    const xv = xmax * k / 5;
+    const t = mk('text', { x: X(xv), y: H - pad.b + 18, class: 'tick', 'text-anchor': 'middle' });
+    t.textContent = xv.toFixed(1); svg.appendChild(t);
+  }
+  const ax = mk('text', { x: (pad.l + W - pad.r) / 2, y: H - 7, class: 'axis', 'text-anchor': 'middle' });
+  ax.textContent = 'cost to adopt →'; svg.appendChild(ax);
+  const cy = (pad.t + H - pad.b) / 2;
+  const ay = mk('text', { x: 15, y: cy, class: 'axis', 'text-anchor': 'middle', transform: `rotate(-90 15 ${cy})` });
+  ay.textContent = 'payoff ↑'; svg.appendChild(ay);
+
+  // dominator edges
+  items.forEach(d => {
+    if (d.on_frontier || !d.dominators.length) return;
+    const t = items.find(z => z.id === d.dominators[0].id);
+    if (t) svg.appendChild(mk('line', { x1: X(d.x), y1: Y(d.payoff), x2: X(t.x), y2: Y(t.payoff), class: 'edge' }));
+  });
+
+  // frontier staircase
+  const front = items.filter(d => d.on_frontier).sort((a, b) => a.x - b.x);
+  if (front.length) {
+    const pts = front.map(d => [X(d.x), Y(d.payoff)]);
+    pts.unshift([X(0), Y(front[0].payoff)]);
+    pts.push([X(xmax), Y(front[front.length - 1].payoff)]);
+    svg.appendChild(mk('polyline', { points: pts.map(p => p.join(',')).join(' '), class: 'frontier' }));
+  }
+
+  // points
+  items.forEach(d => {
+    const g = mk('g', { class: 'pt' });
+    const c = mk('circle', { cx: X(d.x), cy: Y(d.payoff), r: 8, class: 'dot ' + (d.on_frontier ? 'front' : 'dom'), 'data-id': d.id });
+    g.appendChild(c);
+    const lab = mk('text', { x: X(d.x) + 11, y: Y(d.payoff) - 9, class: 'label' });
+    lab.textContent = d.name; g.appendChild(lab);
+    g.addEventListener('mousemove', e => showTip(e, d));
+    g.addEventListener('mouseleave', hideTip);
+    g.addEventListener('click', () => selectItem(d.id));
+    svg.appendChild(g);
+  });
+}
+
+function showTip(e, d) {
+  const tip = $('#tip'), wrap = $('.chart-wrap'), r = wrap.getBoundingClientRect();
+  tip.innerHTML = `<b>${esc(d.name)}</b><br>cost ${d.x} · payoff ${d.payoff}<br><span class="muted">${esc(d.kind)} · ${d.on_frontier ? 'frontier' : 'dominated'}</span>`;
+  let left = e.clientX - r.left + 14, top = e.clientY - r.top + 14;
+  if (left > r.width - 240) left = e.clientX - r.left - 244;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  tip.classList.add('show');
+}
+function hideTip() { $('#tip').classList.remove('show'); }
+
+/* ---------- tables ---------- */
+function renderTables() {
+  const items = itemsOf();
+  const front = items.filter(d => d.on_frontier).sort((a, b) => a.x - b.x);
+  const dom = items.filter(d => !d.on_frontier).sort((a, b) => a.x - b.x);
+
+  let tf = '<thead><tr><th>#</th><th>Option</th><th class="num">cost</th><th class="num">payoff</th></tr></thead><tbody>';
+  front.forEach((d, i) => {
+    tf += `<tr data-id="${d.id}"><td class="num">${i + 1}</td><td>${esc(d.name)}<div class="why">${esc(d.verdict)}</div></td><td class="num">${d.x}</td><td class="num">${d.payoff}</td></tr>`;
+  });
+  tf += '</tbody>';
+  $('#tbl-front').innerHTML = tf;
+
+  let td = '<thead><tr><th>Option</th><th class="num">cost</th><th>beaten by</th></tr></thead><tbody>';
+  if (!dom.length) {
+    td += '<tr><td colspan="3" class="why">Nothing is dominated here — every option earns its place.</td></tr>';
+  } else {
+    dom.forEach(d => {
+      const b = d.dominators[0];
+      const why = b ? `<b>${esc(nameOf(b.id))}</b>: cheaper by ${b.dc}, worth ${b.dy} more` : (d.ties.length ? 'ties — either order works' : '—');
+      td += `<tr data-id="${d.id}"><td>${esc(d.name)}</td><td class="num">${d.x}</td><td class="why">${why}</td></tr>`;
+    });
+  }
+  td += '</tbody>';
+  $('#tbl-dom').innerHTML = td;
+
+  document.querySelectorAll('tbody tr[data-id]').forEach(tr =>
+    tr.addEventListener('click', () => selectItem(tr.getAttribute('data-id'))));
+}
+
+/* ---------- detail ---------- */
+function sig(k, s) {
+  if (!s) return '';
+  const src = s.source ? ` · <a href="${esc(s.source)}" target="_blank" rel="noopener">source</a>` : '';
+  return `<div class="sig"><span class="sig-k">${k}</span><span>${esc(s.value)}</span><span class="sig-a">${esc(s.as_of || '')}${src}</span></div>`;
+}
+
+function selectItem(id) {
+  const d = itemsOf().find(i => i.id === id); if (!d) return;
+  const c = d.cost, s = d.signals;
+  const domNote = d.on_frontier
+    ? '<p class="verdict good">On the frontier — nothing beats it on both axes.</p>'
+    : (d.dominators[0]
+        ? `<p class="verdict bad">Dominated by <b>${esc(nameOf(d.dominators[0].id))}</b>: cheaper by ${d.dominators[0].dc} and worth ${d.dominators[0].dy} more.</p>`
+        : '<p class="verdict">Ties with another option — either order works.</p>');
+  const ev = d.evidence.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(' ');
+  $('#detail').innerHTML = `
+    <h3>${esc(d.name)}</h3>
+    <div class="badges">
+      <span class="badge">${esc(d.kind)}</span>
+      <span class="badge">${d.open_source ? 'open source' : 'proprietary'}</span>
+      <span class="badge">${esc(d.license)}</span>
+      ${d.on_frontier ? '<span class="badge on">frontier</span>' : '<span class="badge">dominated</span>'}
+    </div>
+    <dl>
+      <dt>cost (x)</dt><dd>${d.x} — ${c.setup_hours}h setup, $${c.monthly_usd}/mo, lock-in ${c.lockin}/5</dd>
+      <dt>payoff (y)</dt><dd>${d.payoff}/10</dd>
+      <dt>homepage</dt><dd><a href="${esc(d.homepage)}" target="_blank" rel="noopener">${esc(d.homepage.replace(/^https?:\/\//, ''))}</a></dd>
+    </dl>
+    ${domNote}
+    ${sig('adoption', s.adoption)}
+    ${sig('updates', s.activity)}
+    ${sig('changelog', s.changelog)}
+    ${(s.evals || []).map((e, i) => sig('eval' + (s.evals.length > 1 ? ' ' + (i + 1) : ''), e)).join('')}
+    <p class="ev">Evidence: ${ev}</p>`;
+
+  document.querySelectorAll('.dot').forEach(el => el.classList.remove('sel'));
+  const dot = document.querySelector(`.dot[data-id="${CSS.escape(id)}"]`);
+  if (dot) dot.classList.add('sel');
+}
+
+/* ---------- boot ---------- */
+function renderAll() { renderTabs(); renderHead(); renderChart(); renderTables(); $('#detail').innerHTML = '<p class="empty">Click a point or a row to see the evidence behind it.</p>'; }
+
+function boot() {
+  const h = location.hash.replace(/^#/, '');
+  const i = DATA.findIndex(c => c.id === h);
+  cur = i >= 0 ? i : 0;
+  renderAll();
+  window.addEventListener('hashchange', () => {
+    const j = DATA.findIndex(c => c.id === location.hash.replace(/^#/, ''));
+    if (j >= 0 && j !== cur) { cur = j; renderAll(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') setCurve(cur + 1);
+    else if (e.key === 'ArrowLeft') setCurve(cur - 1);
+  });
+}
+boot();
+</script>
+</body>
+</html>
