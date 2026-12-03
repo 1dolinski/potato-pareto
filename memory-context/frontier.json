@@ -260,5 +260,10 @@
     "chosen_by": "typesafe/jev-1.14-20261014",
     "confidence": 0.42,
     "note": "Chosen by Jev from a choice over the value-axis candidates."
+  },
+  "recommendation": {
+    "mode": "buy",
+    "pick": "icm",
+    "why": "Use a context box (ICM / GBrain); don't hand-roll a vector store."
   }
 }

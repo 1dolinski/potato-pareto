@@ -6,6 +6,8 @@ _Last verified: 2026-12 · 5 options · 3 on the frontier._
 
 _Default view on the [site](../index.html): **cost vs quality** (chosen by Jev). Axes are switchable there._
 
+**Verdict: BUY** — use `open-weights-api`. Rent a near-frontier open-weights API; self-hosting stays dominated until volume is high.
+
 Axes: **x = cost to adopt** (lower is better, left of a row is cheaper), **y = payoff** (higher is better). The frontier is the non-dominated set.
 
 ## On the frontier

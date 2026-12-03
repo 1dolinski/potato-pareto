@@ -258,5 +258,10 @@
     "chosen_by": "typesafe/jev-1.14-20261014",
     "confidence": 0.38,
     "note": "Chosen by Jev from a choice over the value-axis candidates."
+  },
+  "recommendation": {
+    "mode": "buy",
+    "pick": "shadcn",
+    "why": "Adopt a reference style plus shadcn/Tailwind; stop reinventing tokens and components."
   }
 }

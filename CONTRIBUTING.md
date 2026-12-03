@@ -90,6 +90,13 @@ Reviewers: the default is a judgment, not a law — the viewer lets anyone switc
 axes, so a debatable default is fine; a *wrong* one (metric not in the enum) fails
 the build.
 
+## The verdict
+
+Each curve carries a `recommendation` — `{"mode": "build"|"buy", "pick": "<entry id>", "why": "..."}`
+— the build-vs-buy call shown in the viewer header. `pick` must be an entry id in
+the same curve (the build fails otherwise). It answers "what should I use here,
+and is that a build or a buy".
+
 ## Honesty rules
 
 - **Do not fabricate numbers.** If you can't verify a download count, benchmark,

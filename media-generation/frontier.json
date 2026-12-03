@@ -258,5 +258,10 @@
     "chosen_by": "typesafe/jev-1.14-20261014",
     "confidence": 0.46,
     "note": "Chosen by Jev from a choice over the value-axis candidates."
+  },
+  "recommendation": {
+    "mode": "buy",
+    "pick": "higgsfield",
+    "why": "Buy the multi-model platform; don't run GPUs until volume says so."
   }
 }

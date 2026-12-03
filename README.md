@@ -186,6 +186,12 @@ evidence behind it.
   — TypeSafe's decision model — one typed `choice` per curve:
   `scripts/choose_default_axes.py`. The chosen axis and its confidence show in the
   page header.
+- **Header shows the verdict.** Each curve carries a `recommendation` (`build` or
+  `buy` plus the pick) surfaced as a chip in the header — e.g. *Use **BUY**
+  Firecrawl*. It's the "what should I use, build or buy" answer for the curve.
+- **Categories are a carousel, most-recent first.** The curve pills scroll
+  horizontally (so the list can grow without wrapping) and reorder by what you
+  opened last (stored in `localStorage`); the active curve sits first.
 - **Deep-link a view:** `index.html#llm-models?x=quality&y=maintenance`.
 - Works straight from disk (data embedded, so `file://` needs no fetch);
   **← / →** switch curves. Styled with the [Slush](https://styles.refero.design/)

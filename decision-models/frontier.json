@@ -211,5 +211,10 @@
     "chosen_by": "typesafe/jev-1.14-20261014",
     "confidence": 0.76,
     "note": "Chosen by Jev from a choice over the value-axis candidates."
+  },
+  "recommendation": {
+    "mode": "buy",
+    "pick": "jev",
+    "why": "Use a typed decision model; don't LLM-judge with a raw prompt."
   }
 }

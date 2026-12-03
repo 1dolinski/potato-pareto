@@ -63,6 +63,13 @@ and strictly better on at least one. Identical points are a *tie*, not dominatio
 The **frontier** is the set of options nothing dominates — compute it over the
 chosen pair of metrics (a different pair is a different frontier).
 
+## The verdict
+
+Each curve carries `recommendation: {"mode": "build"|"buy", "pick": <entry id>,
+"why": "..."}` — the header's "what to use" call, and whether the answer is to
+build it or buy/adopt it. Read it before scanning the frontier; it is the
+one-line answer the curve exists to give.
+
 ## Curves
 
 Each: need -> default axes (the pair the viewer opens on). `x` is always `cost`.

@@ -42,6 +42,17 @@
       "type": "array",
       "minItems": 2,
       "items": { "$ref": "#/definitions/entry" }
+    },
+    "recommendation": {
+      "type": "object",
+      "description": "The build-vs-buy verdict surfaced in the viewer header.",
+      "required": ["mode", "pick"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "type": "string", "enum": ["build", "buy"] },
+        "pick": { "type": "string", "description": "Entry id to use." },
+        "why": { "type": "string" }
+      }
     }
   },
   "definitions": {

@@ -264,5 +264,10 @@
     "chosen_by": "typesafe/jev-1.14-20261014",
     "confidence": 0.76,
     "note": "Chosen by Jev from a choice over the value-axis candidates."
+  },
+  "recommendation": {
+    "mode": "buy",
+    "pick": "open-weights-api",
+    "why": "Rent a near-frontier open-weights API; self-hosting stays dominated until volume is high."
   }
 }

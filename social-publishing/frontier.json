@@ -257,5 +257,10 @@
     "chosen_by": "typesafe/jev-1.14-20261014",
     "confidence": 0.35,
     "note": "Chosen by Jev from a choice over the value-axis candidates."
+  },
+  "recommendation": {
+    "mode": "buy",
+    "pick": "postiz",
+    "why": "Adopt (self-host) Postiz; don't build a scheduler and don't pay per seat."
   }
 }

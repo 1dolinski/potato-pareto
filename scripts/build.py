@@ -176,6 +176,13 @@ def validate_curve(curve, data):
     for e in entries:
         if isinstance(e, dict):
             validate_entry(curve, e, seen)
+    ids = {e["id"] for e in entries if isinstance(e, dict)}
+    rec = data.get("recommendation")
+    if rec is not None:
+        if not isinstance(rec, dict) or rec.get("mode") not in ("build", "buy"):
+            err(curve, "recommendation.mode must be 'build' or 'buy'")
+        elif rec.get("pick") not in ids:
+            err(curve, f"recommendation.pick {rec.get('pick')!r} is not an entry id")
 
 
 # ------------------------------------------------------------- the frontier
@@ -242,6 +249,11 @@ def render(curve, data):
         by = f" (chosen by Jev)" if da.get("chosen_by") else ""
         L.append(f"_Default view on the [site](../index.html): **cost vs "
                  f"{da.get('y', 'payoff')}**{by}. Axes are switchable there._")
+        L.append("")
+    rec = data.get("recommendation") or {}
+    if rec:
+        L.append(f"**Verdict: {rec.get('mode', '').upper()}** — use "
+                 f"`{rec.get('pick', '')}`. {rec.get('why', '')}")
         L.append("")
     L.append("Axes: **x = cost to adopt** (lower is better, left of a row is cheaper), "
              "**y = payoff** (higher is better). The frontier is the non-dominated set.")
@@ -381,6 +393,7 @@ def site_payload(parsed):
             "refresh_sources": data["refresh_sources"],
             "last_verified": data["last_verified"],
             "default_axes": data.get("default_axes", {"x": "cost", "y": "payoff"}),
+            "recommendation": data.get("recommendation"),
             "items": items,
         })
     return {"metrics": METRIC_META, "blend_weights": BLEND_WEIGHTS, "curves": curves}

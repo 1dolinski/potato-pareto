@@ -51,3 +51,7 @@ Do not edit or delete past lines.
   min-width:440px was forcing the whole page wider than the viewport). Note:
   headless Chrome clamps its window to ~500px, so 390px screenshots were the page
   cropped, not real overflow — measured scrollWidth vs innerWidth instead.
+- 2026-12-03 header verdict + carousel: added a curve-level `recommendation`
+  (build|buy + pick) shown as a header chip, and turned the curve tabs into an
+  MRU carousel (localStorage order, active first) so the list scales as curves are
+  added. Beat a wrapping pill row, which gets tall and unordered.
