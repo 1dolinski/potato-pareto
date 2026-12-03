@@ -61,7 +61,8 @@ Each entry in a curve's `entries` array **must** have:
 | `open_source` | boolean |
 | `license` | SPDX id or a short description, or `"proprietary"` |
 | `cost` | `{setup_hours, monthly_usd, lockin}` — realistic, yours not the vendor's |
-| `payoff` | 0–10 integer or decimal |
+| `payoff` | 0–10 integer or decimal — overall leverage, used as the canonical value axis |
+| `aspects.quality`, `aspects.speed`, `aspects.maintenance` | 0–10, **higher is better**. These are the switchable axes. `speed` is *domain* speed (runtime / latency / throughput), not dev velocity. |
 | `signals` | see below |
 | `evidence` | ≥1 URL you actually read |
 | `verdict` | one sentence: why it sits where it does |
@@ -70,6 +71,24 @@ Each entry in a curve's `entries` array **must** have:
 `evals`. Each signal is `{"value": <number|string>, "source": <url>, "as_of": "YYYY-MM"}`.
 Use `null` for `value` when you know the source but not the number, and say so in
 `verdict` — an honest blank beats a guess.
+
+## Axes
+
+Each curve carries a `default_axes` object — `{"x": "cost", "y": "<metric>"}`, the
+pair the viewer opens on. `x` is always `cost`; `y` is one of `quality`, `speed`,
+`maintenance`, `blended`, `payoff`. It is chosen by **Jev** (TypeSafe System One)
+via `scripts/choose_default_axes.py`, which records the model and confidence in the
+file:
+
+```bash
+TYPESAFE_API_KEY=... python3 scripts/choose_default_axes.py   # needs credits,
+# or OPENROUTER_API_KEY for the OpenRouter decisions route (works when TypeSafe
+# org is spent). Re-run only when a curve's need changes.
+```
+
+Reviewers: the default is a judgment, not a law — the viewer lets anyone switch
+axes, so a debatable default is fine; a *wrong* one (metric not in the enum) fails
+the build.
 
 ## Honesty rules
 

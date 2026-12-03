@@ -15,15 +15,44 @@
       "homepage": "https://openrouter.ai/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 1, "monthly_usd": 20, "lockin": 2 },
-      "payoff": 8.5,
-      "signals": {
-        "adoption": { "value": "the default multi-model router", "source": "https://openrouter.ai/rankings", "as_of": "2026-12" },
-        "activity": { "value": "continuous, new models added on release day", "source": "https://openrouter.ai/models", "as_of": "2026-12" },
-        "changelog": { "value": "model and platform changelog", "source": "https://openrouter.ai/updates", "as_of": "2026-12" },
-        "evals": [ { "value": "one key across hundreds of models with automatic fallback and spend limits", "source": "https://openrouter.ai/models", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 1,
+        "monthly_usd": 20,
+        "lockin": 2
       },
-      "evidence": [ "https://openrouter.ai/models" ],
+      "payoff": 8.5,
+      "aspects": {
+        "quality": 8.5,
+        "speed": 8,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "the default multi-model router",
+          "source": "https://openrouter.ai/rankings",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "continuous, new models added on release day",
+          "source": "https://openrouter.ai/models",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "model and platform changelog",
+          "source": "https://openrouter.ai/updates",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "one key across hundreds of models with automatic fallback and spend limits",
+            "source": "https://openrouter.ai/models",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://openrouter.ai/models"
+      ],
       "verdict": "One key, one bill, hundreds of models, per-call fallback. The answer to 'should we integrate every model vendor?' is no."
     },
     {
@@ -33,15 +62,45 @@
       "homepage": "https://treg.to/",
       "open_source": true,
       "license": "self-hostable (see repo)",
-      "cost": { "setup_hours": 1, "monthly_usd": 20, "lockin": 3 },
-      "payoff": 9,
-      "signals": {
-        "adoption": { "value": "4,300+ catalogued endpoints across 140+ providers", "source": "https://treg.to/catalog", "as_of": "2026-12" },
-        "activity": { "value": "catalog grows continuously", "source": "https://treg.to/", "as_of": "2026-12" },
-        "changelog": { "value": "catalog and platform changelog", "source": "https://treg.to/docs", "as_of": "2026-12" },
-        "evals": [ { "value": "OpenRouter-for-tools: same idea, but for data/tool endpoints, sold at 0% markup", "source": "https://treg.to/llms.txt", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 1,
+        "monthly_usd": 20,
+        "lockin": 3
       },
-      "evidence": [ "https://treg.to/", "https://github.com/superdesigndev/treg" ],
+      "payoff": 9,
+      "aspects": {
+        "quality": 9,
+        "speed": 8,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "4,300+ catalogued endpoints across 140+ providers",
+          "source": "https://treg.to/catalog",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "catalog grows continuously",
+          "source": "https://treg.to/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "catalog and platform changelog",
+          "source": "https://treg.to/docs",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "OpenRouter-for-tools: same idea, but for data/tool endpoints, sold at 0% markup",
+            "source": "https://treg.to/llms.txt",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://treg.to/",
+        "https://github.com/superdesigndev/treg"
+      ],
       "verdict": "Same 'one credential, many upstreams' idea widened past LLMs to SEO, scraping, enrichment and media APIs — and it's self-hostable if you'd rather own the router."
     },
     {
@@ -51,15 +110,44 @@
       "homepage": "https://apinow.fun/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 2, "monthly_usd": 0, "lockin": 3 },
-      "payoff": 8,
-      "signals": {
-        "adoption": { "value": "x402 pay-per-call API factory on Base", "source": "https://apinow.fun/", "as_of": "2026-12" },
-        "activity": { "value": "active project", "source": "https://apinow.fun/", "as_of": "2026-12" },
-        "changelog": { "value": "project builder log", "source": "https://apinow.fun/", "as_of": "2026-12" },
-        "evals": [ { "value": "monetise an API per call with no keys and no billing accounts", "source": "https://apinow.fun/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 2,
+        "monthly_usd": 0,
+        "lockin": 3
       },
-      "evidence": [ "https://apinow.fun/" ],
+      "payoff": 8,
+      "aspects": {
+        "quality": 7.5,
+        "speed": 9,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "x402 pay-per-call API factory on Base",
+          "source": "https://apinow.fun/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active project",
+          "source": "https://apinow.fun/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "project builder log",
+          "source": "https://apinow.fun/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "monetise an API per call with no keys and no billing accounts",
+            "source": "https://apinow.fun/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://apinow.fun/"
+      ],
       "verdict": "Solves the mirror-image need — publish and meter YOUR OWN api per call — not 'consume many upstreams'. It loses on this curve's axis and deserves its own."
     },
     {
@@ -69,16 +157,52 @@
       "homepage": "https://github.com/superdesigndev/treg",
       "open_source": true,
       "license": "self-host (see repo)",
-      "cost": { "setup_hours": 80, "monthly_usd": 10, "lockin": 3 },
-      "payoff": 7,
-      "signals": {
-        "adoption": { "value": "n/a — your deployment", "source": "https://github.com/superdesigndev/treg", "as_of": "2026-12" },
-        "activity": { "value": "you maintain it", "source": "https://github.com/superdesigndev/treg/commits/main", "as_of": "2026-12" },
-        "changelog": { "value": "upstream project changelog", "source": "https://github.com/superdesigndev/treg", "as_of": "2026-12" },
-        "evals": [ { "value": "you inherit credential injection and the whole provider-quirk long tail as your problem", "source": "https://github.com/superdesigndev/treg", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 80,
+        "monthly_usd": 10,
+        "lockin": 3
       },
-      "evidence": [ "https://github.com/superdesigndev/treg" ],
+      "payoff": 7,
+      "aspects": {
+        "quality": 7,
+        "speed": 7,
+        "maintenance": 4
+      },
+      "signals": {
+        "adoption": {
+          "value": "n/a — your deployment",
+          "source": "https://github.com/superdesigndev/treg",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "you maintain it",
+          "source": "https://github.com/superdesigndev/treg/commits/main",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "upstream project changelog",
+          "source": "https://github.com/superdesigndev/treg",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "you inherit credential injection and the whole provider-quirk long tail as your problem",
+            "source": "https://github.com/superdesigndev/treg",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/superdesigndev/treg"
+      ],
       "verdict": "Only worth it for compliance or data-residency reasons; otherwise buying the router is strictly cheaper than operating one."
     }
-  ]
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "maintenance",
+    "chosen_by": "typesafe/jev-1.14-20261014",
+    "confidence": 0.59,
+    "note": "Chosen by Jev from a choice over the value-axis candidates."
+  }
 }

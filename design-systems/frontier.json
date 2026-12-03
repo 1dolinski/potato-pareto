@@ -16,15 +16,44 @@
       "homepage": "https://styles.refero.design/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 2, "monthly_usd": 0, "lockin": 1 },
-      "payoff": 8,
-      "signals": {
-        "adoption": { "value": "reference library of real product styles", "source": "https://styles.refero.design/", "as_of": "2026-12" },
-        "activity": { "value": "catalog grows continuously", "source": "https://styles.refero.design/", "as_of": "2026-12" },
-        "changelog": { "value": "catalog additions", "source": "https://styles.refero.design/", "as_of": "2026-12" },
-        "evals": [ { "value": "start from a proven product's actual style instead of inventing one", "source": "https://styles.refero.design/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 2,
+        "monthly_usd": 0,
+        "lockin": 1
       },
-      "evidence": [ "https://styles.refero.design/" ],
+      "payoff": 8,
+      "aspects": {
+        "quality": 8,
+        "speed": 9,
+        "maintenance": 10
+      },
+      "signals": {
+        "adoption": {
+          "value": "reference library of real product styles",
+          "source": "https://styles.refero.design/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "catalog grows continuously",
+          "source": "https://styles.refero.design/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "catalog additions",
+          "source": "https://styles.refero.design/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "start from a proven product's actual style instead of inventing one",
+            "source": "https://styles.refero.design/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://styles.refero.design/"
+      ],
       "verdict": "Cheapest quality jump in the curve: borrow a style that already works. Almost no cost, no lock-in, and it kills the blank-page problem."
     },
     {
@@ -34,15 +63,45 @@
       "homepage": "https://tailwindcss.com/",
       "open_source": true,
       "license": "MIT",
-      "cost": { "setup_hours": 6, "monthly_usd": 0, "lockin": 2 },
-      "payoff": 8,
-      "signals": {
-        "adoption": { "value": 99118, "source": "https://github.com/tailwindlabs/tailwindcss", "as_of": "2026-12", "note": "GitHub stars" },
-        "activity": { "value": "active, pushed 2026-11-27", "source": "https://github.com/tailwindlabs/tailwindcss/commits/main", "as_of": "2026-12" },
-        "changelog": { "value": "release notes per version", "source": "https://github.com/tailwindlabs/tailwindcss/releases", "as_of": "2026-12" },
-        "evals": [ { "value": "the token system under almost everything else; utility classes stop CSS rot", "source": "https://tailwindcss.com/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 6,
+        "monthly_usd": 0,
+        "lockin": 2
       },
-      "evidence": [ "https://tailwindcss.com/" ],
+      "payoff": 8,
+      "aspects": {
+        "quality": 8,
+        "speed": 8,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": 99118,
+          "source": "https://github.com/tailwindlabs/tailwindcss",
+          "as_of": "2026-12",
+          "note": "GitHub stars"
+        },
+        "activity": {
+          "value": "active, pushed 2026-11-27",
+          "source": "https://github.com/tailwindlabs/tailwindcss/commits/main",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "release notes per version",
+          "source": "https://github.com/tailwindlabs/tailwindcss/releases",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "the token system under almost everything else; utility classes stop CSS rot",
+            "source": "https://tailwindcss.com/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://tailwindcss.com/"
+      ],
       "verdict": "The plumbing layer: design tokens and spacing as utilities. Adopt it and you've stopped hand-writing CSS drift."
     },
     {
@@ -52,15 +111,45 @@
       "homepage": "https://ui.shadcn.com/",
       "open_source": true,
       "license": "MIT",
-      "cost": { "setup_hours": 8, "monthly_usd": 0, "lockin": 2 },
-      "payoff": 8.5,
-      "signals": {
-        "adoption": { "value": 129887, "source": "https://github.com/shadcn-ui/ui", "as_of": "2026-12", "note": "GitHub stars" },
-        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/shadcn-ui/ui/commits/main", "as_of": "2026-12" },
-        "changelog": { "value": "release notes per version", "source": "https://github.com/shadcn-ui/ui/releases", "as_of": "2026-12" },
-        "evals": [ { "value": "components are copied into your repo, not depended on — no library lock-in", "source": "https://ui.shadcn.com/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 8,
+        "monthly_usd": 0,
+        "lockin": 2
       },
-      "evidence": [ "https://ui.shadcn.com/" ],
+      "payoff": 8.5,
+      "aspects": {
+        "quality": 8.5,
+        "speed": 8,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": 129887,
+          "source": "https://github.com/shadcn-ui/ui",
+          "as_of": "2026-12",
+          "note": "GitHub stars"
+        },
+        "activity": {
+          "value": "active, pushed 2026-12-03",
+          "source": "https://github.com/shadcn-ui/ui/commits/main",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "release notes per version",
+          "source": "https://github.com/shadcn-ui/ui/releases",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "components are copied into your repo, not depended on — no library lock-in",
+            "source": "https://ui.shadcn.com/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://ui.shadcn.com/"
+      ],
       "verdict": "Accessible primitives you own outright. The strongest default for a new app's component layer: broke the 'install a component library' trade-off."
     },
     {
@@ -70,15 +159,44 @@
       "homepage": "https://www.figma.com/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 20, "monthly_usd": 15, "lockin": 4 },
-      "payoff": 7.5,
-      "signals": {
-        "adoption": { "value": "industry-standard design tool", "source": "https://www.figma.com/", "as_of": "2026-12" },
-        "activity": { "value": "continuous releases", "source": "https://www.figma.com/release-notes/", "as_of": "2026-12" },
-        "changelog": { "value": "release notes", "source": "https://www.figma.com/release-notes/", "as_of": "2026-12" },
-        "evals": [ { "value": "the right tool when a human designer will own the visual system", "source": "https://www.figma.com/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 20,
+        "monthly_usd": 15,
+        "lockin": 4
       },
-      "evidence": [ "https://www.figma.com/release-notes/" ],
+      "payoff": 7.5,
+      "aspects": {
+        "quality": 8,
+        "speed": 6,
+        "maintenance": 6
+      },
+      "signals": {
+        "adoption": {
+          "value": "industry-standard design tool",
+          "source": "https://www.figma.com/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "continuous releases",
+          "source": "https://www.figma.com/release-notes/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "release notes",
+          "source": "https://www.figma.com/release-notes/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "the right tool when a human designer will own the visual system",
+            "source": "https://www.figma.com/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.figma.com/release-notes/"
+      ],
       "verdict": "Worth it only when a designer will own the system; for a solo builder it adds cost and a handoff that shadcn makes unnecessary."
     },
     {
@@ -88,16 +206,52 @@
       "homepage": "https://www.designsystems.com/",
       "open_source": true,
       "license": "n/a (your work)",
-      "cost": { "setup_hours": 80, "monthly_usd": 0, "lockin": 4 },
-      "payoff": 7,
-      "signals": {
-        "adoption": { "value": "n/a — bespoke", "source": "https://www.designsystems.com/", "as_of": "2026-12" },
-        "activity": { "value": "you maintain it", "source": "https://www.designsystems.com/", "as_of": "2026-12" },
-        "changelog": { "value": "n/a", "source": "https://www.designsystems.com/", "as_of": "2026-12" },
-        "evals": [ { "value": "only pays off if the design IS the product and no reference fits", "source": "https://www.designsystems.com/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 80,
+        "monthly_usd": 0,
+        "lockin": 4
       },
-      "evidence": [ "https://www.designsystems.com/" ],
+      "payoff": 7,
+      "aspects": {
+        "quality": 7,
+        "speed": 3,
+        "maintenance": 4
+      },
+      "signals": {
+        "adoption": {
+          "value": "n/a — bespoke",
+          "source": "https://www.designsystems.com/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "you maintain it",
+          "source": "https://www.designsystems.com/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "n/a",
+          "source": "https://www.designsystems.com/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "only pays off if the design IS the product and no reference fits",
+            "source": "https://www.designsystems.com/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.designsystems.com/"
+      ],
       "verdict": "The expensive default that almost nobody needs. Borrow a style and a component layer; only bespoke when design carries the business."
     }
-  ]
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "speed",
+    "chosen_by": "typesafe/jev-1.14-20261014",
+    "confidence": 0.38,
+    "note": "Chosen by Jev from a choice over the value-axis candidates."
+  }
 }

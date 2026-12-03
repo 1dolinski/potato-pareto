@@ -4,6 +4,8 @@
 
 _Last verified: 2026-12 · 4 options · 3 on the frontier._
 
+_Default view on the [site](../index.html): **cost vs quality** (chosen by Jev). Axes are switchable there._
+
 Axes: **x = cost to adopt** (lower is better, left of a row is cheaper), **y = payoff** (higher is better). The frontier is the non-dominated set.
 
 ## On the frontier

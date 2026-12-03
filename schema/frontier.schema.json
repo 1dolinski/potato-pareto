@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/1dolinski/potato-pareto/schema/frontier.schema.json",
   "title": "Potato Pareto curve",
-  "description": "One Pareto curve: a need, the options that address it, and the evidence. frontier.md is generated from this file.",
+  "description": "One Pareto curve: a need, the options that address it, and the evidence. frontier.md and index.html are generated from this file.",
   "type": "object",
   "required": ["schema_version", "need", "refresh_sources", "last_verified", "entries"],
   "additionalProperties": false,
@@ -25,6 +25,19 @@
       "description": "YYYY-MM the whole curve was last checked."
     },
     "notes": { "type": "string" },
+    "default_axes": {
+      "type": "object",
+      "description": "Which two metrics the viewer shows by default. 'cost' is always x; y is chosen (currently by Jev).",
+      "required": ["x", "y"],
+      "additionalProperties": true,
+      "properties": {
+        "x": { "$ref": "#/definitions/metric" },
+        "y": { "$ref": "#/definitions/metric" },
+        "chosen_by": { "type": "string" },
+        "confidence": { "type": ["number", "null"] },
+        "note": { "type": "string" }
+      }
+    },
     "entries": {
       "type": "array",
       "minItems": 2,
@@ -32,9 +45,13 @@
     }
   },
   "definitions": {
+    "metric": {
+      "type": "string",
+      "enum": ["cost", "quality", "speed", "maintenance", "blended", "payoff"]
+    },
     "entry": {
       "type": "object",
-      "required": ["id", "name", "kind", "homepage", "open_source", "license", "cost", "payoff", "signals", "evidence", "verdict"],
+      "required": ["id", "name", "kind", "homepage", "open_source", "license", "cost", "payoff", "aspects", "signals", "evidence", "verdict"],
       "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
@@ -57,6 +74,17 @@
           }
         },
         "payoff": { "type": "number", "minimum": 0, "maximum": 10 },
+        "aspects": {
+          "type": "object",
+          "description": "Authored 0-10 scores, higher is better. These are the switchable axes.",
+          "required": ["quality", "speed", "maintenance"],
+          "additionalProperties": false,
+          "properties": {
+            "quality": { "type": "number", "minimum": 0, "maximum": 10, "description": "Ceiling of the result: how good the output is when it works." },
+            "speed": { "type": "number", "minimum": 0, "maximum": 10, "description": "Domain speed: how fast it performs the job the need is about (runtime / latency / throughput)." },
+            "maintenance": { "type": "number", "minimum": 0, "maximum": 10, "description": "Low ongoing upkeep; 10 = set and forget." }
+          }
+        },
         "signals": {
           "type": "object",
           "required": ["adoption", "activity", "changelog"],

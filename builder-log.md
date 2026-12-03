@@ -15,3 +15,17 @@ Do not edit or delete past lines.
 - 2026-12-03 visualization: a single root `index.html` with the curve data
   embedded (generated from `frontier.json`, not fetched); beat a fetch-based
   page, which Chrome blocks over `file://`.
+- 2026-12-03 axes: added `quality`/`speed`/`maintenance` scores (authored 0-10) so
+  any two metrics can go on the axes, plus a computed `blended`; beat a single
+  frozen cost-vs-payoff view.
+- 2026-12-03 speed semantics: `speed` = DOMAIN speed (runtime/latency/throughput),
+  not dev velocity; the velocity reading collapsed app-performance's frontier to
+  one point, which is a broken axis, not a finding.
+- 2026-12-03 default axes: picked per curve by Jev (TypeSafe System One) with one
+  typed `choice` per curve via `scripts/choose_default_axes.py` (app-performance
+  -> speed 0.77, llm-models -> quality 0.76, web-data -> maintenance 0.48, ...);
+  beat a hand-picked default. Ran over OpenRouter's decisions route (TypeSafe org
+  was out of credits), ~$0.00034 for all nine.
+- 2026-12-03 axis orientation: the X axis is a natural number line (cheap left),
+  never flipped by metric direction; direction affects only the frontier
+  comparison. Caught by rendering cost-on-x and finding cheap on the right.

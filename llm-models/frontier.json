@@ -16,15 +16,45 @@
       "homepage": "https://openrouter.ai/models",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 4, "monthly_usd": 200, "lockin": 3 },
-      "payoff": 9.5,
-      "signals": {
-        "adoption": { "value": "top of the Artificial Analysis intelligence index, in rotation", "source": "https://artificialanalysis.ai/leaderboards/models", "as_of": "2026-12" },
-        "activity": { "value": "new versions roughly monthly", "source": "https://artificialanalysis.ai/", "as_of": "2026-12" },
-        "changelog": { "value": "vendor release notes per model", "source": "https://openrouter.ai/models", "as_of": "2026-12" },
-        "evals": [ { "value": "highest measured intelligence and agentic scores; highest price", "source": "https://artificialanalysis.ai/leaderboards/models", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 4,
+        "monthly_usd": 200,
+        "lockin": 3
       },
-      "evidence": [ "https://artificialanalysis.ai/", "https://lmarena.ai/" ],
+      "payoff": 9.5,
+      "aspects": {
+        "quality": 10,
+        "speed": 7,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "top of the Artificial Analysis intelligence index, in rotation",
+          "source": "https://artificialanalysis.ai/leaderboards/models",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "new versions roughly monthly",
+          "source": "https://artificialanalysis.ai/",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "vendor release notes per model",
+          "source": "https://openrouter.ai/models",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "highest measured intelligence and agentic scores; highest price",
+            "source": "https://artificialanalysis.ai/leaderboards/models",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/",
+        "https://lmarena.ai/"
+      ],
       "verdict": "Highest capability on the board and the highest recurring cost. Buy it for the hard 10% of calls and route the rest down the curve."
     },
     {
@@ -34,15 +64,46 @@
       "homepage": "https://api-docs.deepseek.com/",
       "open_source": true,
       "license": "MIT (weights, e.g. DeepSeek-V3)",
-      "cost": { "setup_hours": 2, "monthly_usd": 30, "lockin": 2 },
-      "payoff": 8.5,
-      "signals": {
-        "adoption": { "value": 104963, "source": "https://github.com/deepseek-ai/DeepSeek-V3", "as_of": "2026-12", "note": "GitHub stars on the V3 weights" },
-        "activity": { "value": "weights refresh per major release; last push 2025-08-28", "source": "https://github.com/deepseek-ai/DeepSeek-V3/commits/main", "as_of": "2026-12" },
-        "changelog": { "value": "release notes per model", "source": "https://github.com/deepseek-ai/DeepSeek-V3/releases", "as_of": "2026-12" },
-        "evals": [ { "value": "near-frontier intelligence at a fraction of the price on Artificial Analysis", "source": "https://artificialanalysis.ai/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 2,
+        "monthly_usd": 30,
+        "lockin": 2
       },
-      "evidence": [ "https://artificialanalysis.ai/", "https://api-docs.deepseek.com/" ],
+      "payoff": 8.5,
+      "aspects": {
+        "quality": 8.5,
+        "speed": 8,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": 104963,
+          "source": "https://github.com/deepseek-ai/DeepSeek-V3",
+          "as_of": "2026-12",
+          "note": "GitHub stars on the V3 weights"
+        },
+        "activity": {
+          "value": "weights refresh per major release; last push 2025-08-28",
+          "source": "https://github.com/deepseek-ai/DeepSeek-V3/commits/main",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "release notes per model",
+          "source": "https://github.com/deepseek-ai/DeepSeek-V3/releases",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "near-frontier intelligence at a fraction of the price on Artificial Analysis",
+            "source": "https://artificialanalysis.ai/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://artificialanalysis.ai/",
+        "https://api-docs.deepseek.com/"
+      ],
       "verdict": "The default buy: near-frontier quality at a price per token that a paid frontier API can't match. Start here and only escalate per-call."
     },
     {
@@ -52,15 +113,46 @@
       "homepage": "https://docs.vllm.ai/",
       "open_source": true,
       "license": "Apache-2.0",
-      "cost": { "setup_hours": 40, "monthly_usd": 300, "lockin": 4 },
-      "payoff": 8.5,
-      "signals": {
-        "adoption": { "value": 98126, "source": "https://github.com/vllm-project/vllm", "as_of": "2026-12", "note": "GitHub stars" },
-        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/vllm-project/vllm/commits/main", "as_of": "2026-12" },
-        "changelog": { "value": "frequent release notes", "source": "https://github.com/vllm-project/vllm/releases", "as_of": "2026-12" },
-        "evals": [ { "value": "best-in-class open serving throughput; the win is privacy and unit economics at scale, not quality", "source": "https://docs.vllm.ai/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 40,
+        "monthly_usd": 300,
+        "lockin": 4
       },
-      "evidence": [ "https://docs.vllm.ai/", "https://artificialanalysis.ai/" ],
+      "payoff": 8.5,
+      "aspects": {
+        "quality": 8.5,
+        "speed": 8,
+        "maintenance": 4
+      },
+      "signals": {
+        "adoption": {
+          "value": 98126,
+          "source": "https://github.com/vllm-project/vllm",
+          "as_of": "2026-12",
+          "note": "GitHub stars"
+        },
+        "activity": {
+          "value": "active, pushed 2026-12-03",
+          "source": "https://github.com/vllm-project/vllm/commits/main",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "frequent release notes",
+          "source": "https://github.com/vllm-project/vllm/releases",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "best-in-class open serving throughput; the win is privacy and unit economics at scale, not quality",
+            "source": "https://docs.vllm.ai/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://docs.vllm.ai/",
+        "https://artificialanalysis.ai/"
+      ],
       "verdict": "Same model quality as the API route but you now run GPUs. Doesn't beat the API on cost until steady volume is high or data can't leave the building."
     },
     {
@@ -70,15 +162,46 @@
       "homepage": "https://github.com/ggml-org/llama.cpp",
       "open_source": true,
       "license": "MIT",
-      "cost": { "setup_hours": 8, "monthly_usd": 0, "lockin": 1 },
-      "payoff": 4.5,
-      "signals": {
-        "adoption": { "value": 137137, "source": "https://github.com/ggml-org/llama.cpp", "as_of": "2026-12", "note": "GitHub stars" },
-        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/ggml-org/llama.cpp/commits/master", "as_of": "2026-12" },
-        "changelog": { "value": "per-release notes", "source": "https://github.com/ggml-org/llama.cpp/releases", "as_of": "2026-12" },
-        "evals": [ { "value": "good for classification, extraction and drafting; well below frontier on hard reasoning", "source": "https://lmarena.ai/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 8,
+        "monthly_usd": 0,
+        "lockin": 1
       },
-      "evidence": [ "https://github.com/ggml-org/llama.cpp", "https://lmarena.ai/" ],
+      "payoff": 4.5,
+      "aspects": {
+        "quality": 4.5,
+        "speed": 9,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": 137137,
+          "source": "https://github.com/ggml-org/llama.cpp",
+          "as_of": "2026-12",
+          "note": "GitHub stars"
+        },
+        "activity": {
+          "value": "active, pushed 2026-12-03",
+          "source": "https://github.com/ggml-org/llama.cpp/commits/master",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "per-release notes",
+          "source": "https://github.com/ggml-org/llama.cpp/releases",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "good for classification, extraction and drafting; well below frontier on hard reasoning",
+            "source": "https://lmarena.ai/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/ggml-org/llama.cpp",
+        "https://lmarena.ai/"
+      ],
       "verdict": "Zero marginal cost and total privacy for the easy 80% of calls — but only if you're honest that quality drops on the hard 20%."
     },
     {
@@ -88,16 +211,53 @@
       "homepage": "https://github.com/unslothai/unsloth",
       "open_source": true,
       "license": "Apache-2.0",
-      "cost": { "setup_hours": 24, "monthly_usd": 40, "lockin": 3 },
-      "payoff": 6.5,
-      "signals": {
-        "adoption": { "value": 80697, "source": "https://github.com/unslothai/unsloth", "as_of": "2026-12", "note": "GitHub stars on Unsloth" },
-        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/unslothai/unsloth/commits/main", "as_of": "2026-12" },
-        "changelog": { "value": "per-release notes", "source": "https://github.com/unslothai/unsloth/releases", "as_of": "2026-12" },
-        "evals": [ { "value": "beats a small base model on a narrow task; loses to a promptable frontier model on general work", "source": "https://huggingface.co/docs/trl/index", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 24,
+        "monthly_usd": 40,
+        "lockin": 3
       },
-      "evidence": [ "https://github.com/unslothai/unsloth" ],
+      "payoff": 6.5,
+      "aspects": {
+        "quality": 6.5,
+        "speed": 8,
+        "maintenance": 5
+      },
+      "signals": {
+        "adoption": {
+          "value": 80697,
+          "source": "https://github.com/unslothai/unsloth",
+          "as_of": "2026-12",
+          "note": "GitHub stars on Unsloth"
+        },
+        "activity": {
+          "value": "active, pushed 2026-12-03",
+          "source": "https://github.com/unslothai/unsloth/commits/main",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "per-release notes",
+          "source": "https://github.com/unslothai/unsloth/releases",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "beats a small base model on a narrow task; loses to a promptable frontier model on general work",
+            "source": "https://huggingface.co/docs/trl/index",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/unslothai/unsloth"
+      ],
       "verdict": "Worth it only for a high-volume, narrow, well-labelled task. For general chat the API route is cheaper and better."
     }
-  ]
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "quality",
+    "chosen_by": "typesafe/jev-1.14-20261014",
+    "confidence": 0.76,
+    "note": "Chosen by Jev from a choice over the value-axis candidates."
+  }
 }

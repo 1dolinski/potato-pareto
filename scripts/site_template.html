@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Potato Pareto — frontiers</title>
 <script>
-  // set theme before first paint: saved choice, else OS preference
   try {
     var s = localStorage.getItem('pp-theme');
     document.documentElement.setAttribute('data-theme', s || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
@@ -15,21 +14,16 @@
   :root {
     --bg:#0e1116; --panel:#161b22; --panel2:#1b2230; --text:#e6edf3; --muted:#8b949e;
     --line:#2b3440; --grid:#222a35; --accent:#7cc4ff; --accent2:#a5d8ff; --dom:#5b6672;
-    --good:#5fd39a; --bad:#ff9d8a; --link:#8ab4f8;
-    --shadow:0 8px 30px rgba(0,0,0,.35);
+    --good:#5fd39a; --bad:#ff9d8a; --link:#8ab4f8; --shadow:0 8px 30px rgba(0,0,0,.35);
   }
   html[data-theme="light"] {
     --bg:#f6f8fa; --panel:#ffffff; --panel2:#f0f3f6; --text:#1f2328; --muted:#5b6672;
     --line:#d7dde3; --grid:#e7ebef; --accent:#0969da; --accent2:#0a58ca; --dom:#98a1ab;
-    --good:#1a7f37; --bad:#b42318; --link:#0969da;
-    --shadow:0 8px 30px rgba(20,30,50,.12);
+    --good:#1a7f37; --bad:#b42318; --link:#0969da; --shadow:0 8px 30px rgba(20,30,50,.12);
   }
   * { box-sizing:border-box; }
   html,body { margin:0; }
-  body {
-    background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
+  body { background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
   a { color:var(--link); }
   a:hover { text-decoration:underline; }
   header { padding:18px 22px 0; max-width:1180px; margin:0 auto; }
@@ -37,25 +31,23 @@
   .logo { font-size:30px; line-height:1; }
   .brand h1 { margin:0; font-size:20px; letter-spacing:.2px; }
   .sub { margin:2px 0 0; color:var(--muted); font-size:13px; }
-  .ghost {
-    margin-left:auto; background:var(--panel); color:var(--text); border:1px solid var(--line);
-    border-radius:8px; padding:6px 11px; font-size:15px; cursor:pointer;
-  }
+  .ghost { margin-left:auto; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 11px; font-size:15px; cursor:pointer; }
   .ghost:hover { background:var(--panel2); }
   .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 0; }
-  .tab {
-    background:var(--panel); color:var(--muted); border:1px solid var(--line); border-radius:999px;
-    padding:6px 13px; font-size:13px; cursor:pointer; white-space:nowrap;
-  }
+  .tab { background:var(--panel); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:13px; cursor:pointer; white-space:nowrap; }
   .tab:hover { color:var(--text); background:var(--panel2); }
   .tab.active { background:var(--accent); color:#04121f; border-color:transparent; font-weight:600; }
   html[data-theme="light"] .tab.active { color:#fff; }
   main { max-width:1180px; margin:0 auto; padding:16px 22px 40px; }
-  .curve-head { margin-top:10px; }
-  .curve-head h2 { margin:0 0 2px; font-size:18px; }
-  .need { margin:0; color:var(--text); }
+  .curve-head h2 { margin:10px 0 2px; font-size:18px; }
+  .need { margin:0; }
   .notes { margin:8px 0 0; color:var(--muted); font-size:13.5px; max-width:80ch; }
   .meta { margin:8px 0 0; color:var(--muted); font-size:12.5px; }
+  .controls { display:flex; flex-wrap:wrap; gap:14px 20px; align-items:center; margin:14px 0 0; padding:11px 14px; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+  .ctl { display:flex; align-items:center; gap:7px; font-size:13px; }
+  .ctl label { color:var(--muted); }
+  select { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-size:13px; }
+  .badge-jev { font-size:11.5px; color:var(--muted); background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:2px 9px; }
   .viz { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:18px; margin-top:16px; align-items:start; }
   @media (max-width:840px){ .viz { grid-template-columns:1fr; } }
   .chart-wrap { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:8px; }
@@ -63,21 +55,19 @@
   .grid { stroke:var(--grid); stroke-width:1; }
   .tick { fill:var(--muted); font-size:11px; }
   .axis { fill:var(--muted); font-size:11.5px; letter-spacing:.3px; }
-  .frontier { fill:none; stroke:var(--accent); stroke-width:2; stroke-dasharray:1 0; opacity:.85; }
-  .edge { stroke:var(--dom); stroke-width:1; stroke-dasharray:3 4; opacity:.55; }
+  .frontier { fill:none; stroke:var(--accent); stroke-width:2; opacity:.85; }
+  .edge { stroke:var(--dom); stroke-width:1; stroke-dasharray:3 4; opacity:.5; }
   .dot { stroke:var(--bg); stroke-width:2; cursor:pointer; }
   .dot.front { fill:var(--accent); }
   .dot.dom { fill:var(--dom); }
   .dot.sel { stroke:var(--accent2); stroke-width:3; }
+  .dot.hidden { display:none; }
   .label { fill:var(--text); font-size:11px; pointer-events:none; }
   .pt .dot.dom + .label { fill:var(--muted); }
-  .legend { display:flex; gap:16px; margin:8px 2px 0; color:var(--muted); font-size:12.5px; }
+  .legend { display:flex; gap:16px; margin:8px 2px 0; color:var(--muted); font-size:12.5px; flex-wrap:wrap; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
-  .tip {
-    position:absolute; pointer-events:none; background:var(--panel2); border:1px solid var(--line);
-    border-radius:8px; padding:7px 10px; font-size:12.5px; box-shadow:var(--shadow); opacity:0;
-    transition:opacity .08s; max-width:260px;
-  }
+  .caption { margin:8px 2px 0; color:var(--muted); font-size:12px; }
+  .tip { position:absolute; pointer-events:none; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:12.5px; box-shadow:var(--shadow); opacity:0; transition:opacity .08s; max-width:260px; }
   .tip.show { opacity:1; }
   .tip .muted { color:var(--muted); }
   .detail { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; min-height:120px; }
@@ -117,7 +107,7 @@
     <span class="logo">🥔</span>
     <div>
       <h1>Potato Pareto</h1>
-      <p class="sub">When to build vs buy — one frontier per need. <a href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener">repo</a> · <span class="hint">← → to switch curves</span></p>
+      <p class="sub">When to build vs buy — one frontier per need. <a href="https://github.com/1dolinski/potato-pareto" target="_blank" rel="noopener">repo</a> · <span class="hint">← → switch curves</span></p>
     </div>
     <button id="theme" class="ghost" title="Toggle light/dark">◐</button>
   </div>
@@ -130,6 +120,18 @@
     <p id="curve-notes" class="notes"></p>
     <p class="meta"><span id="last-verified"></span> · <a id="refresh" target="_blank" rel="noopener">refresh sources →</a></p>
   </section>
+  <section class="controls">
+    <div class="ctl"><label for="ax">X axis</label><select id="ax"></select></div>
+    <div class="ctl"><label for="ay">Y axis</label><select id="ay"></select></div>
+    <div class="ctl"><label for="filt">Show</label>
+      <select id="filt">
+        <option value="all">all options</option>
+        <option value="oss">open source only</option>
+        <option value="prop">proprietary only</option>
+      </select>
+    </div>
+    <span class="badge-jev" id="jev"></span>
+  </section>
   <section class="viz">
     <div class="chart-wrap">
       <svg id="chart" role="img"></svg>
@@ -137,6 +139,7 @@
         <span><i style="background:var(--accent)"></i>on the frontier</span>
         <span><i style="background:var(--dom)"></i>dominated (skippable)</span>
       </div>
+      <div id="caption" class="caption"></div>
       <div id="tip" class="tip"></div>
     </div>
     <aside id="detail" class="detail"><p class="empty">Click a point or a row to see the evidence behind it.</p></aside>
@@ -147,18 +150,54 @@
   </section>
 </main>
 <footer>
-  <p>Axes: <b>x = cost to adopt</b> (lower is better, left is cheaper) · <b>y = payoff</b> (higher is better). The frontier is the non-dominated set — everything else is beaten by something cheaper-and-better. Cost index: <code>x = 2.0·ln(1+h/8) + 1.5·ln(1+usd/50) + 0.5·(lockin−1)</code>.</p>
-  <p>This page is generated from each curve's <code>frontier.json</code> by <code>scripts/build.py</code>. Numbers are snapshots with an <code>as_of</code> date; the ordering is the claim, not the digits.</p>
+  <p>Each point is scored on six metrics; put any two on the axes. The frontier is the non-dominated set for the chosen pair — everything else is beaten by something cheaper-and-better or higher-and-higher. Points are drawn dashed to the option that beats them.</p>
+  <p><b>cost to adopt</b> (always available): <code>x = 2.0·ln(1+h/8) + 1.5·ln(1+usd/50) + 0.5·(lockin−1)</code>. <b>quality/speed/maintenance</b> are authored 0–10 (higher better). <b>blended</b> = 0.4·quality + 0.2·speed + 0.2·maintenance + 0.2·cheapness.</p>
+  <p>Generated from each curve's <code>frontier.json</code> by <code>scripts/build.py</code>. Numbers are snapshots with an <code>as_of</code> date; the ordering is the claim, not the digits.</p>
 </footer>
 <script>
 const DATA = /*__DATA__*/null;
+const METRICS = DATA.metrics;
+const CURVES = DATA.curves;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
-const itemsOf = () => DATA[cur].items;
-const nameOf = id => (itemsOf().find(i => i.id === id) || { name: id }).name;
+const fmtn = (v, d = 1) => Number(Number(v).toFixed(d)).toString();
+const mdir = k => METRICS[k].dir;
+const mlabel = k => METRICS[k].label;
 
-let cur = 0;
+let cur = 0, xKey = 'cost', yKey = 'payoff', filter = 'all';
+
+const itemsOf = () => CURVES[cur].items;
+const nameOf = id => (itemsOf().find(i => i.id === id) || { name: id }).name;
+const visible = () => itemsOf().filter(it => filter === 'all' || (filter === 'oss') === !!it.open_source);
+
+/* ---------- frontier over any two metrics ---------- */
+function analyze(items, xk, yk) {
+  const dx = mdir(xk), dy = mdir(yk), eps = 1e-9;
+  const gx = it => dx * it.metrics[xk], gy = it => dy * it.metrics[yk];
+  const dom = {}, front = [];
+  for (const a of items) {
+    const ax = gx(a), ay = gy(a); const ds = [];
+    for (const b of items) {
+      if (b === a) continue;
+      const bx = gx(b), by = gy(b);
+      if (bx >= ax - eps && by >= ay - eps && (bx > ax + eps || by > ay + eps)) ds.push(b);
+    }
+    dom[a.id] = ds.sort((p, q) => (gx(q) + gy(q)) - (gx(p) + gy(p)));
+    if (!ds.length) front.push(a.id);
+  }
+  return { dom, front: new Set(front) };
+}
+
+function beatText(a, b) { // b beats a
+  const parts = [];
+  const part = k => {
+    const d = Math.abs(b.metrics[k] - a.metrics[k]);
+    if (d > 1e-9) parts.push(`${mlabel(k)} ${mdir(k) > 0 ? 'higher' : 'lower'} by ${fmtn(d, 2)}`);
+  };
+  part(xKey); part(yKey);
+  return parts.length ? parts.join(', ') : 'equal on both axes (tie)';
+}
 
 /* ---------- theme ---------- */
 $('#theme').addEventListener('click', () => {
@@ -167,10 +206,10 @@ $('#theme').addEventListener('click', () => {
   try { localStorage.setItem('pp-theme', next); } catch (e) {}
 });
 
-/* ---------- tabs ---------- */
+/* ---------- tabs + controls ---------- */
 function renderTabs() {
   const nav = $('#tabs'); nav.innerHTML = '';
-  DATA.forEach((c, i) => {
+  CURVES.forEach((c, i) => {
     const b = document.createElement('button');
     b.className = 'tab' + (i === cur ? ' active' : '');
     b.textContent = c.title;
@@ -179,15 +218,55 @@ function renderTabs() {
   });
 }
 
+function renderControls() {
+  const ax = $('#ax'), ay = $('#ay');
+  ax.innerHTML = ''; ay.innerHTML = '';
+  Object.keys(METRICS).forEach(k => {
+    ax.appendChild(new Option(METRICS[k].label, k));
+    ay.appendChild(new Option(METRICS[k].label, k));
+  });
+  ax.value = xKey; ay.value = yKey;
+  ax.onchange = () => { xKey = ax.value; updateHash(); renderAll(); };
+  ay.onchange = () => { yKey = ay.value; updateHash(); renderAll(); };
+  $('#filt').value = filter;
+  $('#filt').onchange = (e) => { filter = e.target.value; renderAll(); };
+  const da = CURVES[cur].default_axes || {};
+  const j = $('#jev');
+  if (xKey === da.x && yKey === da.y && da.chosen_by) {
+    j.textContent = `default: ${mlabel(da.x)} vs ${mlabel(da.y)} (Jev, conf ${da.confidence ?? '—'})`;
+  } else if (da.note) {
+    j.textContent = `default: ${mlabel(da.x || 'cost')} vs ${mlabel(da.y || 'payoff')} — reset by switching curve`;
+  } else { j.textContent = ''; }
+}
+
 function setCurve(i) {
-  cur = (i + DATA.length) % DATA.length;
-  history.replaceState(null, '', '#' + DATA[cur].id);
+  cur = (i + CURVES.length) % CURVES.length;
+  const da = CURVES[cur].default_axes || { x: 'cost', y: 'payoff' };
+  xKey = da.x || 'cost'; yKey = da.y || 'payoff';
+  history.replaceState(null, '', '#' + CURVES[cur].id);
   renderAll();
+}
+
+function updateHash() {
+  history.replaceState(null, '', `#${CURVES[cur].id}?x=${xKey}&y=${yKey}`);
+}
+
+function parseHash() {
+  const h = location.hash.replace(/^#/, '');
+  const [cid, q] = h.split('?');
+  const p = new URLSearchParams(q || '');
+  return { cid, x: p.get('x'), y: p.get('y') };
+}
+
+function applyAxes() {
+  const { x, y } = parseHash();
+  if (x && METRICS[x]) xKey = x;
+  if (y && METRICS[y]) yKey = y;
 }
 
 /* ---------- head ---------- */
 function renderHead() {
-  const c = DATA[cur];
+  const c = CURVES[cur];
   $('#curve-title').textContent = c.title;
   $('#curve-need').textContent = c.need;
   $('#curve-notes').textContent = c.notes || '';
@@ -202,65 +281,80 @@ function renderHead() {
 const NS = 'http://www.w3.org/2000/svg';
 const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
 
+function axisScale(items, k) {
+  const vs = items.map(it => it.metrics[k]);
+  let lo = Math.min(...vs), hi = Math.max(...vs);
+  if (hi === lo) { lo -= 0.5; hi += 0.5; }
+  // Natural number line: value ascends left→right and bottom→top, so cheap is
+  // always on the left. Which direction is "better" is handled only in the
+  // frontier logic (mdir), never by flipping the axis.
+  return { lo, hi, norm: v => (v - lo) / (hi - lo), valueAt: t => lo + t * (hi - lo) };
+}
+
 function renderChart() {
   const svg = $('#chart'); svg.innerHTML = '';
   const items = itemsOf();
-  const W = 680, H = 440, pad = { l: 54, r: 22, t: 20, b: 46 };
+  const vis = visible();
+  const { dom, front } = analyze(items, xKey, yKey);
+  const W = 680, H = 440, pad = { l: 56, r: 24, t: 20, b: 46 };
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const xmax = Math.max(1, ...items.map(d => d.x)) * 1.15;
-  const ymax = 10;
-  const X = x => pad.l + (x / xmax) * (W - pad.l - pad.r);
-  const Y = y => H - pad.b - (y / ymax) * (H - pad.t - pad.b);
+  const sx = axisScale(items, xKey), sy = axisScale(items, yKey);
+  const X = it => pad.l + sx.norm(it.metrics[xKey]) * (W - pad.l - pad.r);
+  const Y = it => H - pad.b - sy.norm(it.metrics[yKey]) * (H - pad.t - pad.b);
 
-  for (let yv = 0; yv <= 10; yv += 2) {
-    svg.appendChild(mk('line', { x1: pad.l, x2: W - pad.r, y1: Y(yv), y2: Y(yv), class: 'grid' }));
-    const t = mk('text', { x: pad.l - 9, y: Y(yv) + 4, class: 'tick', 'text-anchor': 'end' });
-    t.textContent = yv; svg.appendChild(t);
+  for (let t = 0; t <= 1.0001; t += 0.2) {
+    const yv = sy.valueAt(t);
+    svg.appendChild(mk('line', { x1: pad.l, x2: W - pad.r, y1: Y({ metrics: { [yKey]: yv } }), y2: Y({ metrics: { [yKey]: yv } }), class: 'grid' }));
+    const ty = mk('text', { x: pad.l - 9, y: Y({ metrics: { [yKey]: yv } }) + 4, class: 'tick', 'text-anchor': 'end' });
+    ty.textContent = fmtn(yv); svg.appendChild(ty);
+    const xv = sx.valueAt(t);
+    const tx = mk('text', { x: X({ metrics: { [xKey]: xv } }), y: H - pad.b + 18, class: 'tick', 'text-anchor': 'middle' });
+    tx.textContent = fmtn(xv); svg.appendChild(tx);
   }
-  for (let k = 0; k <= 5; k++) {
-    const xv = xmax * k / 5;
-    const t = mk('text', { x: X(xv), y: H - pad.b + 18, class: 'tick', 'text-anchor': 'middle' });
-    t.textContent = xv.toFixed(1); svg.appendChild(t);
-  }
-  const ax = mk('text', { x: (pad.l + W - pad.r) / 2, y: H - 7, class: 'axis', 'text-anchor': 'middle' });
-  ax.textContent = 'cost to adopt →'; svg.appendChild(ax);
+  const axT = mk('text', { x: (pad.l + W - pad.r) / 2, y: H - 7, class: 'axis', 'text-anchor': 'middle' });
+  axT.textContent = mlabel(xKey) + (mdir(xKey) > 0 ? ' →' : ' ←'); svg.appendChild(axT);
   const cy = (pad.t + H - pad.b) / 2;
-  const ay = mk('text', { x: 15, y: cy, class: 'axis', 'text-anchor': 'middle', transform: `rotate(-90 15 ${cy})` });
-  ay.textContent = 'payoff ↑'; svg.appendChild(ay);
+  const ayT = mk('text', { x: 16, y: cy, class: 'axis', 'text-anchor': 'middle', transform: `rotate(-90 16 ${cy})` });
+  ayT.textContent = mlabel(yKey) + (mdir(yKey) > 0 ? ' ↑' : ' ↓'); svg.appendChild(ayT);
 
-  // dominator edges
+  // dominator edges (over all items)
   items.forEach(d => {
-    if (d.on_frontier || !d.dominators.length) return;
-    const t = items.find(z => z.id === d.dominators[0].id);
-    if (t) svg.appendChild(mk('line', { x1: X(d.x), y1: Y(d.payoff), x2: X(t.x), y2: Y(t.payoff), class: 'edge' }));
+    if (front.has(d.id) || !dom[d.id] || !dom[d.id].length) return;
+    const b = dom[d.id][0];
+    svg.appendChild(mk('line', { x1: X(d), y1: Y(d), x2: X(b), y2: Y(b), class: 'edge' }));
   });
 
   // frontier staircase
-  const front = items.filter(d => d.on_frontier).sort((a, b) => a.x - b.x);
-  if (front.length) {
-    const pts = front.map(d => [X(d.x), Y(d.payoff)]);
-    pts.unshift([X(0), Y(front[0].payoff)]);
-    pts.push([X(xmax), Y(front[front.length - 1].payoff)]);
+  const fr = items.filter(d => front.has(d.id)).sort((a, b) => sx.norm(a.metrics[xKey]) - sx.norm(b.metrics[xKey]));
+  if (fr.length) {
+    const pts = fr.map(d => [X(d), Y(d)]);
+    pts.unshift([pad.l, Y(fr[0])]);
+    pts.push([W - pad.r, Y(fr[fr.length - 1])]);
     svg.appendChild(mk('polyline', { points: pts.map(p => p.join(',')).join(' '), class: 'frontier' }));
   }
 
-  // points
-  items.forEach(d => {
+  // points (visible only)
+  vis.forEach(d => {
     const g = mk('g', { class: 'pt' });
-    const c = mk('circle', { cx: X(d.x), cy: Y(d.payoff), r: 8, class: 'dot ' + (d.on_frontier ? 'front' : 'dom'), 'data-id': d.id });
+    const c = mk('circle', { cx: X(d), cy: Y(d), r: 8, class: 'dot ' + (front.has(d.id) ? 'front' : 'dom'), 'data-id': d.id });
     g.appendChild(c);
-    const lab = mk('text', { x: X(d.x) + 11, y: Y(d.payoff) - 9, class: 'label' });
+    const lab = mk('text', { x: X(d) + 11, y: Y(d) - 9, class: 'label' });
     lab.textContent = d.name; g.appendChild(lab);
-    g.addEventListener('mousemove', e => showTip(e, d));
+    g.addEventListener('mousemove', e => showTip(e, d, front.has(d.id)));
     g.addEventListener('mouseleave', hideTip);
     g.addEventListener('click', () => selectItem(d.id));
     svg.appendChild(g);
   });
+
+  const cap = $('#caption');
+  cap.textContent = filter === 'all'
+    ? `Frontier computed over all ${items.length} options.`
+    : `Showing ${vis.length} of ${items.length} (${filter === 'oss' ? 'open source' : 'proprietary'}); the frontier is still computed over ALL ${items.length} options, so a hidden dominator still counts.`;
 }
 
-function showTip(e, d) {
-  const tip = $('#tip'), wrap = $('.chart-wrap'), r = wrap.getBoundingClientRect();
-  tip.innerHTML = `<b>${esc(d.name)}</b><br>cost ${d.x} · payoff ${d.payoff}<br><span class="muted">${esc(d.kind)} · ${d.on_frontier ? 'frontier' : 'dominated'}</span>`;
+function showTip(e, d, onFront) {
+  const tip = $('#tip'), r = $('.chart-wrap').getBoundingClientRect();
+  tip.innerHTML = `<b>${esc(d.name)}</b><br>${esc(mlabel(xKey))} ${fmtn(d.metrics[xKey], 2)} · ${esc(mlabel(yKey))} ${fmtn(d.metrics[yKey], 2)}<br><span class="muted">${esc(d.kind)} · ${onFront ? 'frontier' : 'dominated'}</span>`;
   let left = e.clientX - r.left + 14, top = e.clientY - r.top + 14;
   if (left > r.width - 240) left = e.clientX - r.left - 244;
   tip.style.left = left + 'px'; tip.style.top = top + 'px';
@@ -270,27 +364,26 @@ function hideTip() { $('#tip').classList.remove('show'); }
 
 /* ---------- tables ---------- */
 function renderTables() {
-  const items = itemsOf();
-  const front = items.filter(d => d.on_frontier).sort((a, b) => a.x - b.x);
-  const dom = items.filter(d => !d.on_frontier).sort((a, b) => a.x - b.x);
+  const items = itemsOf(), vis = visible();
+  const { dom, front } = analyze(items, xKey, yKey);
+  const byx = (a, b) => a.metrics[xKey] - b.metrics[xKey];
 
-  let tf = '<thead><tr><th>#</th><th>Option</th><th class="num">cost</th><th class="num">payoff</th></tr></thead><tbody>';
-  front.forEach((d, i) => {
-    tf += `<tr data-id="${d.id}"><td class="num">${i + 1}</td><td>${esc(d.name)}<div class="why">${esc(d.verdict)}</div></td><td class="num">${d.x}</td><td class="num">${d.payoff}</td></tr>`;
+  const fr = vis.filter(d => front.has(d.id)).sort(byx);
+  let tf = `<thead><tr><th>#</th><th>Option</th><th class="num">${esc(mlabel(xKey))}</th><th class="num">${esc(mlabel(yKey))}</th></tr></thead><tbody>`;
+  fr.forEach((d, i) => {
+    tf += `<tr data-id="${d.id}"><td class="num">${i + 1}</td><td>${esc(d.name)}<div class="why">${esc(d.verdict)}</div></td><td class="num">${fmtn(d.metrics[xKey], 2)}</td><td class="num">${fmtn(d.metrics[yKey], 2)}</td></tr>`;
   });
   tf += '</tbody>';
   $('#tbl-front').innerHTML = tf;
 
-  let td = '<thead><tr><th>Option</th><th class="num">cost</th><th>beaten by</th></tr></thead><tbody>';
-  if (!dom.length) {
-    td += '<tr><td colspan="3" class="why">Nothing is dominated here — every option earns its place.</td></tr>';
-  } else {
-    dom.forEach(d => {
-      const b = d.dominators[0];
-      const why = b ? `<b>${esc(nameOf(b.id))}</b>: cheaper by ${b.dc}, worth ${b.dy} more` : (d.ties.length ? 'ties — either order works' : '—');
-      td += `<tr data-id="${d.id}"><td>${esc(d.name)}</td><td class="num">${d.x}</td><td class="why">${why}</td></tr>`;
-    });
-  }
+  const dm = vis.filter(d => !front.has(d.id)).sort(byx);
+  let td = `<thead><tr><th>Option</th><th class="num">${esc(mlabel(xKey))}</th><th>beaten by</th></tr></thead><tbody>`;
+  if (!dm.length) td += '<tr><td colspan="3" class="why">Nothing visible is dominated here.</td></tr>';
+  else dm.forEach(d => {
+    const b = (dom[d.id] || [])[0];
+    const why = b ? `<b>${esc(b.name)}</b>: ${beatText(d, b)}` : '—';
+    td += `<tr data-id="${d.id}"><td>${esc(d.name)}</td><td class="num">${fmtn(d.metrics[xKey], 2)}</td><td class="why">${why}</td></tr>`;
+  });
   td += '</tbody>';
   $('#tbl-dom').innerHTML = td;
 
@@ -307,12 +400,17 @@ function sig(k, s) {
 
 function selectItem(id) {
   const d = itemsOf().find(i => i.id === id); if (!d) return;
-  const c = d.cost, s = d.signals;
-  const domNote = d.on_frontier
-    ? '<p class="verdict good">On the frontier — nothing beats it on both axes.</p>'
-    : (d.dominators[0]
-        ? `<p class="verdict bad">Dominated by <b>${esc(nameOf(d.dominators[0].id))}</b>: cheaper by ${d.dominators[0].dc} and worth ${d.dominators[0].dy} more.</p>`
+  const items = itemsOf();
+  const { dom, front } = analyze(items, xKey, yKey);
+  const c = d.cost, s = d.signals, m = d.metrics;
+  const domNote = front.has(d.id)
+    ? '<p class="verdict good">On the frontier — nothing beats it on both chosen axes.</p>'
+    : (dom[d.id] && dom[d.id][0]
+        ? `<p class="verdict bad">Dominated by <b>${esc(dom[d.id][0].name)}</b>: ${beatText(d, dom[d.id][0])}.</p>`
         : '<p class="verdict">Ties with another option — either order works.</p>');
+  const mrows = Object.keys(METRICS).map(k =>
+    `<dt>${esc(mlabel(k))}</dt><dd>${fmtn(m[k], 2)}${k === 'cost'
+      ? ` — ${c.setup_hours}h setup, $${c.monthly_usd}/mo, lock-in ${c.lockin}/5` : ''}</dd>`).join('');
   const ev = d.evidence.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(' ');
   $('#detail').innerHTML = `
     <h3>${esc(d.name)}</h3>
@@ -320,11 +418,9 @@ function selectItem(id) {
       <span class="badge">${esc(d.kind)}</span>
       <span class="badge">${d.open_source ? 'open source' : 'proprietary'}</span>
       <span class="badge">${esc(d.license)}</span>
-      ${d.on_frontier ? '<span class="badge on">frontier</span>' : '<span class="badge">dominated</span>'}
+      ${front.has(d.id) ? '<span class="badge on">frontier</span>' : '<span class="badge">dominated</span>'}
     </div>
-    <dl>
-      <dt>cost (x)</dt><dd>${d.x} — ${c.setup_hours}h setup, $${c.monthly_usd}/mo, lock-in ${c.lockin}/5</dd>
-      <dt>payoff (y)</dt><dd>${d.payoff}/10</dd>
+    <dl>${mrows}
       <dt>homepage</dt><dd><a href="${esc(d.homepage)}" target="_blank" rel="noopener">${esc(d.homepage.replace(/^https?:\/\//, ''))}</a></dd>
     </dl>
     ${domNote}
@@ -333,25 +429,30 @@ function selectItem(id) {
     ${sig('changelog', s.changelog)}
     ${(s.evals || []).map((e, i) => sig('eval' + (s.evals.length > 1 ? ' ' + (i + 1) : ''), e)).join('')}
     <p class="ev">Evidence: ${ev}</p>`;
-
   document.querySelectorAll('.dot').forEach(el => el.classList.remove('sel'));
   const dot = document.querySelector(`.dot[data-id="${CSS.escape(id)}"]`);
   if (dot) dot.classList.add('sel');
 }
 
 /* ---------- boot ---------- */
-function renderAll() { renderTabs(); renderHead(); renderChart(); renderTables(); $('#detail').innerHTML = '<p class="empty">Click a point or a row to see the evidence behind it.</p>'; }
+function renderAll() { renderTabs(); renderControls(); renderHead(); renderChart(); renderTables(); $('#detail').innerHTML = '<p class="empty">Click a point or a row to see the evidence behind it.</p>'; }
 
 function boot() {
-  const h = location.hash.replace(/^#/, '');
-  const i = DATA.findIndex(c => c.id === h);
+  const { cid } = parseHash();
+  const i = CURVES.findIndex(c => c.id === cid);
   cur = i >= 0 ? i : 0;
+  const da = CURVES[cur].default_axes || { x: 'cost', y: 'payoff' };
+  xKey = da.x || 'cost'; yKey = da.y || 'payoff';
+  applyAxes();
   renderAll();
   window.addEventListener('hashchange', () => {
-    const j = DATA.findIndex(c => c.id === location.hash.replace(/^#/, ''));
-    if (j >= 0 && j !== cur) { cur = j; renderAll(); }
+    const { cid: c2 } = parseHash();
+    const j = CURVES.findIndex(c => c.id === c2);
+    if (j >= 0 && j !== cur) setCurve(j);
+    else { applyAxes(); renderAll(); }
   });
   document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT') return;
     if (e.key === 'ArrowRight') setCurve(cur + 1);
     else if (e.key === 'ArrowLeft') setCurve(cur - 1);
   });

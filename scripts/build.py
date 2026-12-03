@@ -35,6 +35,27 @@ def warn(curve, msg):
     warnings.append(f"[{curve}] {msg}")
 
 
+# ------------------------------------------------------------------ metrics
+# Every curve shares one metric vocabulary, so two curves' numbers mean the same
+# thing. `cost` is the cost index (lower is better); the rest are 0-10, higher
+# better. The viewer lets you put any two on the axes.
+METRIC_META = {
+    "cost":        {"label": "cost to adopt", "dir": -1, "hint": "cheaper is better"},
+    "quality":     {"label": "quality",        "dir": 1,  "hint": "ceiling of the result"},
+    "speed":       {"label": "speed",          "dir": 1,  "hint": "domain speed — runtime / latency / throughput"},
+    "maintenance": {"label": "maintenance",    "dir": 1,  "hint": "low ongoing upkeep (10 = set and forget)"},
+    "blended":     {"label": "blended",        "dir": 1,  "hint": "weighted mix of all dimensions"},
+    "payoff":      {"label": "payoff",         "dir": 1,  "hint": "overall leverage on the need"},
+}
+METRICS = list(METRIC_META)
+
+# blended = 0.4*quality + 0.2*speed + 0.2*maintenance + 0.2*cheapness(0-10),
+# where cheapness is the cost index normalised within the curve (cheapest -> 10).
+BLEND_WEIGHTS = {"quality": 0.4, "speed": 0.2, "maintenance": 0.2, "cheapness": 0.2}
+
+ASPECTS = ("quality", "speed", "maintenance")
+
+
 # ---------------------------------------------------------------- cost model
 def cost_index(cost):
     """Shared axis: x = 2.0*ln(1+h/8) + 1.5*ln(1+usd/50) + 0.5*(lockin-1)."""
@@ -63,7 +84,7 @@ def validate_signal(curve, eid, key, sig):
 def validate_entry(curve, e, seen_ids):
     eid = e.get("id", "<no-id>")
     for req in ("id", "name", "kind", "homepage", "open_source", "license",
-                "cost", "payoff", "signals", "evidence", "verdict"):
+                "cost", "payoff", "aspects", "signals", "evidence", "verdict"):
         if req not in e:
             err(curve, f"{eid}: missing required field '{req}'")
     if not ID_RE.match(str(eid)):
@@ -90,6 +111,14 @@ def validate_entry(curve, e, seen_ids):
     p = e.get("payoff")
     if not isinstance(p, (int, float)) or not (0 <= p <= 10):
         err(curve, f"{eid}: payoff must be a number 0..10")
+    asp = e.get("aspects")
+    if not isinstance(asp, dict) or not set(ASPECTS) <= set(asp):
+        err(curve, f"{eid}: aspects must have {list(ASPECTS)}")
+    else:
+        for k in ASPECTS:
+            v = asp[k]
+            if not isinstance(v, (int, float)) or not (0 <= v <= 10):
+                err(curve, f"{eid}.aspects.{k} must be a number 0..10")
     sigs = e.get("signals", {})
     for key in ("adoption", "activity", "changelog"):
         if key not in sigs:
@@ -117,6 +146,10 @@ def validate_curve(curve, data):
         err(curve, "schema_version must be 1")
     if not YM_RE.match(str(data.get("last_verified", ""))):
         err(curve, "last_verified must be YYYY-MM")
+    da = data.get("default_axes")
+    if da is not None:
+        if not isinstance(da, dict) or da.get("x") not in METRICS or da.get("y") not in METRICS:
+            err(curve, f"default_axes must be {{x,y}} from {METRICS}")
     rs = data.get("refresh_sources", [])
     if not isinstance(rs, list) or not rs:
         err(curve, "refresh_sources must be a non-empty list")
@@ -192,6 +225,12 @@ def render(curve, data):
     L.append(f"_Last verified: {data['last_verified']} · "
              f"{len(entries)} options · {len(front)} on the frontier._")
     L.append("")
+    da = data.get("default_axes") or {}
+    if da:
+        by = f" (chosen by Jev)" if da.get("chosen_by") else ""
+        L.append(f"_Default view on the [site](../index.html): **cost vs "
+                 f"{da.get('y', 'payoff')}**{by}. Axes are switchable there._")
+        L.append("")
     L.append("Axes: **x = cost to adopt** (lower is better, left of a row is cheaper), "
              "**y = payoff** (higher is better). The frontier is the non-dominated set.")
     L.append("")
@@ -282,6 +321,23 @@ def site_payload(parsed):
         entries = data["entries"]
         pts, frontier_ids, dominators, ties = analyse(entries)
         pos = {p[0]: (p[1], p[2]) for p in pts}
+        xs = [pos[e["id"]][0] for e in entries]
+        xmin, xmax = min(xs), max(xs)
+
+        def cheapness(x):
+            return 10.0 if xmax <= xmin else 10.0 * (1 - (x - xmin) / (xmax - xmin))
+
+        def metrics_for(e):
+            i = e["id"]
+            a = e["aspects"]
+            blended = (BLEND_WEIGHTS["quality"] * a["quality"]
+                       + BLEND_WEIGHTS["speed"] * a["speed"]
+                       + BLEND_WEIGHTS["maintenance"] * a["maintenance"]
+                       + BLEND_WEIGHTS["cheapness"] * cheapness(pos[i][0]))
+            return {"cost": round(pos[i][0], 3), "quality": a["quality"],
+                    "speed": a["speed"], "maintenance": a["maintenance"],
+                    "payoff": e["payoff"], "blended": round(blended, 2)}
+
         items = []
         for e in entries:
             i = e["id"]
@@ -297,7 +353,7 @@ def site_payload(parsed):
                 "cost": e["cost"],
                 "x": round(pos[i][0], 3),
                 "payoff": e["payoff"],
-                "on_frontier": i in frontier_ids,
+                "metrics": metrics_for(e),
                 "signals": e["signals"],
                 "evidence": e["evidence"],
                 "dominators": [{"id": b[0], "dc": round(pos[i][0] - b[1], 3),
@@ -311,9 +367,10 @@ def site_payload(parsed):
             "notes": data.get("notes", ""),
             "refresh_sources": data["refresh_sources"],
             "last_verified": data["last_verified"],
+            "default_axes": data.get("default_axes", {"x": "cost", "y": "payoff"}),
             "items": items,
         })
-    return curves
+    return {"metrics": METRIC_META, "blend_weights": BLEND_WEIGHTS, "curves": curves}
 
 
 def render_site(parsed):
@@ -386,7 +443,7 @@ def main():
             with open(target, "w") as f:
                 f.write(site)
             print(f"  {'index.html':20} {len(parsed)} curves, "
-                  f"{sum(len(c['items']) for c in site_payload(parsed))} options")
+                  f"{sum(len(c['items']) for c in site_payload(parsed)['curves'])} options")
 
     for w in warnings:
         print("WARN " + w)

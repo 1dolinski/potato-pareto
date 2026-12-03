@@ -110,7 +110,8 @@ potato-pareto/
 │   └── frontier.schema.json   the shape every curve must validate against
 ├── scripts/
 │   ├── build.py           validate + render every curve (stdlib only)
-│   └── site_template.html the page shell the visualizer is built from
+│   ├── site_template.html the page shell the visualizer is built from
+│   └── choose_default_axes.py  ask Jev for each curve's default value axis
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/validate.yml  CI: rebuild, fail if a curve is stale
@@ -133,9 +134,21 @@ Open [`index.html`](index.html) in a browser — no server, no build step. It ta
 through every curve and draws the frontier; click any point (or row) to see the
 evidence behind it.
 
-- Works straight from disk: the data is embedded, so `file://` needs no fetch.
-- Tab a curve into the URL hash (e.g. `index.html#llm-models`) to link one.
-- **← / →** switch curves; **◐** toggles light/dark.
+- **Put any two metrics on the axes.** Every option is scored on six — `cost to
+  adopt`, `quality`, `speed` (domain speed: runtime / latency / throughput),
+  `maintenance` (low ongoing upkeep), `blended` (a weighted mix), and `payoff`.
+  Change the X/Y selects and the frontier is **recomputed for that pair** — a
+  different pair is a different frontier (that's the point).
+- **Filter without lying.** "Open source only" hides points but the frontier is
+  still computed over *everything*, and the caption says so, so a hidden dominator
+  still counts.
+- **The default axis pair for each curve is chosen by [Jev](https://docs.typesafe.ai/)**
+  — TypeSafe's decision model — one typed `choice` per curve:
+  `scripts/choose_default_axes.py`. The chosen axis and its confidence show in the
+  page header.
+- **Deep-link a view:** `index.html#llm-models?x=quality&y=maintenance`.
+- Works straight from disk (data embedded, so `file://` needs no fetch);
+  **← / →** switch curves, **◐** toggles light/dark.
 
 Like `frontier.md`, it is **generated** from the curves by `scripts/build.py` —
 edit a `frontier.json`, run the build, and the page updates. CI fails if it's

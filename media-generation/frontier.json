@@ -16,15 +16,45 @@
       "homepage": "https://higgsfield.ai/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 3, "monthly_usd": 30, "lockin": 3 },
-      "payoff": 9,
-      "signals": {
-        "adoption": { "value": "40M users, 850M generations (vendor-disclosed)", "source": "https://higgsfield.ai/about", "as_of": "2026-12" },
-        "activity": { "value": "models added continuously, 20+ video families", "source": "https://docs.higgsfield.ai/docs/models/video-generation", "as_of": "2026-12" },
-        "changelog": { "value": "model docs and blog posts per model", "source": "https://docs.higgsfield.ai/", "as_of": "2026-12" },
-        "evals": [ { "value": "one API over many video model families (Kling, Seedance, Veo, Wan); no single-model lock-in", "source": "https://docs.higgsfield.ai/docs/models/video-generation", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 3,
+        "monthly_usd": 30,
+        "lockin": 3
       },
-      "evidence": [ "https://higgsfield.ai/", "https://docs.higgsfield.ai/docs/models/video-generation" ],
+      "payoff": 9,
+      "aspects": {
+        "quality": 9,
+        "speed": 7,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "40M users, 850M generations (vendor-disclosed)",
+          "source": "https://higgsfield.ai/about",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "models added continuously, 20+ video families",
+          "source": "https://docs.higgsfield.ai/docs/models/video-generation",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "model docs and blog posts per model",
+          "source": "https://docs.higgsfield.ai/",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "one API over many video model families (Kling, Seedance, Veo, Wan); no single-model lock-in",
+            "source": "https://docs.higgsfield.ai/docs/models/video-generation",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://higgsfield.ai/",
+        "https://docs.higgsfield.ai/docs/models/video-generation"
+      ],
       "verdict": "Video generation is where the model churn is fastest, so a multi-model platform beats betting on one. Highest payoff, and you pay for it."
     },
     {
@@ -34,15 +64,44 @@
       "homepage": "https://replicate.com/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 2, "monthly_usd": 30, "lockin": 2 },
-      "payoff": 8.5,
-      "signals": {
-        "adoption": { "value": "the default hosted-model catalog", "source": "https://replicate.com/explore", "as_of": "2026-12" },
-        "activity": { "value": "new community models daily", "source": "https://replicate.com/explore", "as_of": "2026-12" },
-        "changelog": { "value": "platform changelog", "source": "https://replicate.com/changelog", "as_of": "2026-12" },
-        "evals": [ { "value": "run any open model per-call over HTTP; breadth without owning GPUs", "source": "https://replicate.com/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 2,
+        "monthly_usd": 30,
+        "lockin": 2
       },
-      "evidence": [ "https://replicate.com/" ],
+      "payoff": 8.5,
+      "aspects": {
+        "quality": 8.5,
+        "speed": 8,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "the default hosted-model catalog",
+          "source": "https://replicate.com/explore",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "new community models daily",
+          "source": "https://replicate.com/explore",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "platform changelog",
+          "source": "https://replicate.com/changelog",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "run any open model per-call over HTTP; breadth without owning GPUs",
+            "source": "https://replicate.com/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://replicate.com/"
+      ],
       "verdict": "The broadest 'call any open image/video model' API. Cheapest way to use the open ecosystem without the GPU bill."
     },
     {
@@ -52,15 +111,44 @@
       "homepage": "https://magnific.com/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 1, "monthly_usd": 40, "lockin": 2 },
-      "payoff": 7.5,
-      "signals": {
-        "adoption": { "value": "reference-grade upscaler, priced per output megapixel", "source": "https://docs.magnific.com/api-reference/image-upscaler-creative/image-upscaler", "as_of": "2026-12" },
-        "activity": { "value": "engine + API upgrades (Precision V2)", "source": "https://docs.magnific.com/api-reference/image-upscaler-precision-v2/overview", "as_of": "2026-12" },
-        "changelog": { "value": "API docs per engine", "source": "https://magnific.com/ai/docs/image-upscaler", "as_of": "2026-12" },
-        "evals": [ { "value": "up to 16x with faithful (precision) or creative modes; a different job from generation", "source": "https://magnific.com/ai/image-upscaler", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 1,
+        "monthly_usd": 40,
+        "lockin": 2
       },
-      "evidence": [ "https://magnific.com/ai/image-upscaler" ],
+      "payoff": 7.5,
+      "aspects": {
+        "quality": 8,
+        "speed": 8,
+        "maintenance": 9
+      },
+      "signals": {
+        "adoption": {
+          "value": "reference-grade upscaler, priced per output megapixel",
+          "source": "https://docs.magnific.com/api-reference/image-upscaler-creative/image-upscaler",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "engine + API upgrades (Precision V2)",
+          "source": "https://docs.magnific.com/api-reference/image-upscaler-precision-v2/overview",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "API docs per engine",
+          "source": "https://magnific.com/ai/docs/image-upscaler",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "up to 16x with faithful (precision) or creative modes; a different job from generation",
+            "source": "https://magnific.com/ai/image-upscaler",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://magnific.com/ai/image-upscaler"
+      ],
       "verdict": "The enhance half of the curve: it makes an image print-ready. Not a substitute for a generator — pair it with one."
     },
     {
@@ -70,15 +158,44 @@
       "homepage": "https://www.midjourney.com/",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 1, "monthly_usd": 10, "lockin": 2 },
-      "payoff": 7,
-      "signals": {
-        "adoption": { "value": "large creative community", "source": "https://www.midjourney.com/", "as_of": "2026-12" },
-        "activity": { "value": "frequent model versions", "source": "https://www.midjourney.com/updates", "as_of": "2026-12" },
-        "changelog": { "value": "version updates page", "source": "https://www.midjourney.com/updates", "as_of": "2026-12" },
-        "evals": [ { "value": "top-tier aesthetic images, weakest API/automation story", "source": "https://www.midjourney.com/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 1,
+        "monthly_usd": 10,
+        "lockin": 2
       },
-      "evidence": [ "https://www.midjourney.com/" ],
+      "payoff": 7,
+      "aspects": {
+        "quality": 8.5,
+        "speed": 6,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "large creative community",
+          "source": "https://www.midjourney.com/",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "frequent model versions",
+          "source": "https://www.midjourney.com/updates",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "version updates page",
+          "source": "https://www.midjourney.com/updates",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "top-tier aesthetic images, weakest API/automation story",
+            "source": "https://www.midjourney.com/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://www.midjourney.com/"
+      ],
       "verdict": "Cheapest strong image generator for humans, but its weak programmatic surface makes it a poor fit for an agent pipeline."
     },
     {
@@ -88,16 +205,53 @@
       "homepage": "https://github.com/comfyanonymous/ComfyUI",
       "open_source": true,
       "license": "GPL-3.0",
-      "cost": { "setup_hours": 24, "monthly_usd": 20, "lockin": 3 },
-      "payoff": 8.5,
-      "signals": {
-        "adoption": { "value": 149802, "source": "https://github.com/Comfy-Org/ComfyUI", "as_of": "2026-12", "note": "GitHub stars" },
-        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/Comfy-Org/ComfyUI/commits/master", "as_of": "2026-12" },
-        "changelog": { "value": "release notes per version", "source": "https://github.com/Comfy-Org/ComfyUI/releases", "as_of": "2026-12" },
-        "evals": [ { "value": "unmatched control over open image/video pipelines; you own the GPUs and the graphs", "source": "https://github.com/comfyanonymous/ComfyUI", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 24,
+        "monthly_usd": 20,
+        "lockin": 3
       },
-      "evidence": [ "https://github.com/comfyanonymous/ComfyUI" ],
+      "payoff": 8.5,
+      "aspects": {
+        "quality": 8.5,
+        "speed": 9,
+        "maintenance": 4
+      },
+      "signals": {
+        "adoption": {
+          "value": 149802,
+          "source": "https://github.com/Comfy-Org/ComfyUI",
+          "as_of": "2026-12",
+          "note": "GitHub stars"
+        },
+        "activity": {
+          "value": "active, pushed 2026-12-03",
+          "source": "https://github.com/Comfy-Org/ComfyUI/commits/master",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "release notes per version",
+          "source": "https://github.com/Comfy-Org/ComfyUI/releases",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "unmatched control over open image/video pipelines; you own the GPUs and the graphs",
+            "source": "https://github.com/comfyanonymous/ComfyUI",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/comfyanonymous/ComfyUI"
+      ],
       "verdict": "Maximum control and the lowest per-image cost at volume — but only after you've paid for GPUs, setup and ongoing pipeline upkeep."
     }
-  ]
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "quality",
+    "chosen_by": "typesafe/jev-1.14-20261014",
+    "confidence": 0.46,
+    "note": "Chosen by Jev from a choice over the value-axis candidates."
+  }
 }

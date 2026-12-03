@@ -16,15 +16,45 @@
       "homepage": "https://docs.typesafe.ai/introduction",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 6, "monthly_usd": 10, "lockin": 3 },
-      "payoff": 9,
-      "signals": {
-        "adoption": { "value": "TypeSafe flagship; $42 per Btok, output tokens free", "source": "https://docs.typesafe.ai/models?full=1", "as_of": "2026-12" },
-        "activity": { "value": "Jev 1.14 released 2026-10-14; versioned models", "source": "https://docs.typesafe.ai/models?full=1", "as_of": "2026-12" },
-        "changelog": { "value": "per-version model pages", "source": "https://docs.typesafe.ai/models?full=1", "as_of": "2026-12" },
-        "evals": [ { "value": "returns typed choice/score/noul/box answers with probabilities and confidence; no text to parse", "source": "https://openrouter.ai/blog/insights/what-is-jev", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 6,
+        "monthly_usd": 10,
+        "lockin": 3
       },
-      "evidence": [ "https://docs.typesafe.ai/introduction", "https://openrouter.ai/blog/insights/what-is-jev" ],
+      "payoff": 9,
+      "aspects": {
+        "quality": 9,
+        "speed": 9,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "TypeSafe flagship; $42 per Btok, output tokens free",
+          "source": "https://docs.typesafe.ai/models?full=1",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "Jev 1.14 released 2026-10-14; versioned models",
+          "source": "https://docs.typesafe.ai/models?full=1",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "per-version model pages",
+          "source": "https://docs.typesafe.ai/models?full=1",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "returns typed choice/score/noul/box answers with probabilities and confidence; no text to parse",
+            "source": "https://openrouter.ai/blog/insights/what-is-jev",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://docs.typesafe.ai/introduction",
+        "https://openrouter.ai/blog/insights/what-is-jev"
+      ],
       "verdict": "The strongest typed-decision primitive: answers are values your code branches on, not sentences it hopes to parse. Pay in a new API and a new mental model."
     },
     {
@@ -34,15 +64,44 @@
       "homepage": "https://openrouter.ai/docs/guides/community/decisions",
       "open_source": false,
       "license": "proprietary",
-      "cost": { "setup_hours": 2, "monthly_usd": 20, "lockin": 2 },
-      "payoff": 8,
-      "signals": {
-        "adoption": { "value": "pplx-decider served on OpenRouter's alpha decisions/extractions routes", "source": "https://openrouter.ai/docs/guides/community/decisions", "as_of": "2026-12" },
-        "activity": { "value": "free slug rate-limited and versioned (v1.3)", "source": "https://openrouter.ai/docs/guides/community/decisions", "as_of": "2026-12" },
-        "changelog": { "value": "OpenRouter community guides", "source": "https://openrouter.ai/docs/guides/community/decisions", "as_of": "2026-12" },
-        "evals": [ { "value": "noul/choice/score + typed extractions with spans; text/list fields only on pplx models", "source": "https://openrouter.ai/docs/guides/community/decisions", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 2,
+        "monthly_usd": 20,
+        "lockin": 2
       },
-      "evidence": [ "https://openrouter.ai/docs/guides/community/decisions" ],
+      "payoff": 8,
+      "aspects": {
+        "quality": 8,
+        "speed": 9,
+        "maintenance": 8
+      },
+      "signals": {
+        "adoption": {
+          "value": "pplx-decider served on OpenRouter's alpha decisions/extractions routes",
+          "source": "https://openrouter.ai/docs/guides/community/decisions",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "free slug rate-limited and versioned (v1.3)",
+          "source": "https://openrouter.ai/docs/guides/community/decisions",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "OpenRouter community guides",
+          "source": "https://openrouter.ai/docs/guides/community/decisions",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "noul/choice/score + typed extractions with spans; text/list fields only on pplx models",
+            "source": "https://openrouter.ai/docs/guides/community/decisions",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://openrouter.ai/docs/guides/community/decisions"
+      ],
       "verdict": "Same typed-decision shape as Jev but reached through a key you may already hold, with a free tier. Great for trying the pattern before committing."
     },
     {
@@ -52,15 +111,46 @@
       "homepage": "https://dspy.ai/",
       "open_source": true,
       "license": "MIT",
-      "cost": { "setup_hours": 20, "monthly_usd": 0, "lockin": 3 },
-      "payoff": 8.5,
-      "signals": {
-        "adoption": { "value": 39355, "source": "https://github.com/stanfordnlp/dspy", "as_of": "2026-12", "note": "GitHub stars" },
-        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/stanfordnlp/dspy/commits/main", "as_of": "2026-12" },
-        "changelog": { "value": "release notes per version", "source": "https://github.com/stanfordnlp/dspy/releases", "as_of": "2026-12" },
-        "evals": [ { "value": "declarative LM programs you optimise against a metric; you supply the compute and the eval", "source": "https://dspy.ai/", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 20,
+        "monthly_usd": 0,
+        "lockin": 3
       },
-      "evidence": [ "https://dspy.ai/", "https://github.com/stanfordnlp/dspy" ],
+      "payoff": 8.5,
+      "aspects": {
+        "quality": 8.5,
+        "speed": 5,
+        "maintenance": 6
+      },
+      "signals": {
+        "adoption": {
+          "value": 39355,
+          "source": "https://github.com/stanfordnlp/dspy",
+          "as_of": "2026-12",
+          "note": "GitHub stars"
+        },
+        "activity": {
+          "value": "active, pushed 2026-12-03",
+          "source": "https://github.com/stanfordnlp/dspy/commits/main",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "release notes per version",
+          "source": "https://github.com/stanfordnlp/dspy/releases",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "declarative LM programs you optimise against a metric; you supply the compute and the eval",
+            "source": "https://dspy.ai/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://dspy.ai/",
+        "https://github.com/stanfordnlp/dspy"
+      ],
       "verdict": "The flexible engine if you want to program and optimise judgments yourself — but you own the metric, the tuning and the cost of getting it calibrated."
     },
     {
@@ -70,16 +160,52 @@
       "homepage": "https://arxiv.org/abs/2306.05685",
       "open_source": true,
       "license": "n/a (a prompt)",
-      "cost": { "setup_hours": 1, "monthly_usd": 20, "lockin": 1 },
-      "payoff": 4,
-      "signals": {
-        "adoption": { "value": "the default everyone reaches for first", "source": "https://arxiv.org/abs/2306.05685", "as_of": "2026-12" },
-        "activity": { "value": "n/a — a prompt you keep editing", "source": "https://arxiv.org/abs/2306.05685", "as_of": "2026-12" },
-        "changelog": { "value": "none", "source": "https://arxiv.org/abs/2306.05685", "as_of": "2026-12" },
-        "evals": [ { "value": "uncalibrated, unparsable, unversioned; confidence means nothing without a distribution", "source": "https://arxiv.org/abs/2306.05685", "as_of": "2026-12" } ]
+      "cost": {
+        "setup_hours": 1,
+        "monthly_usd": 20,
+        "lockin": 1
       },
-      "evidence": [ "https://arxiv.org/abs/2306.05685" ],
+      "payoff": 4,
+      "aspects": {
+        "quality": 4,
+        "speed": 8,
+        "maintenance": 4
+      },
+      "signals": {
+        "adoption": {
+          "value": "the default everyone reaches for first",
+          "source": "https://arxiv.org/abs/2306.05685",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "n/a — a prompt you keep editing",
+          "source": "https://arxiv.org/abs/2306.05685",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "none",
+          "source": "https://arxiv.org/abs/2306.05685",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "uncalibrated, unparsable, unversioned; confidence means nothing without a distribution",
+            "source": "https://arxiv.org/abs/2306.05685",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2306.05685"
+      ],
       "verdict": "Cheapest to prototype and the fastest to outgrow: no calibrated probability, no schema, no cache key. Fine for a throwaway check, not a system."
     }
-  ]
+  ],
+  "default_axes": {
+    "x": "cost",
+    "y": "quality",
+    "chosen_by": "typesafe/jev-1.14-20261014",
+    "confidence": 0.76,
+    "note": "Chosen by Jev from a choice over the value-axis candidates."
+  }
 }
