@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "need": "Turn web pages into clean, structured data an agent can actually use.",
+  "refresh_sources": [
+    "https://firecrawl.dev/",
+    "https://exa.ai/",
+    "https://jina.ai/reader/"
+  ],
+  "last_verified": "2026-12",
+  "notes": "Three different jobs hide under 'scraping': fetch-and-clean a known URL (Jina Reader), find the right pages by meaning (Exa), and crawl a whole site into structured output (Firecrawl). The build-your-own path rots fastest, because every anti-bot change is your maintenance bill.",
+  "entries": [
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "kind": "tool",
+      "homepage": "https://firecrawl.dev/",
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "cost": { "setup_hours": 2, "monthly_usd": 20, "lockin": 2 },
+      "payoff": 9,
+      "signals": {
+        "adoption": { "value": 216082, "source": "https://github.com/firecrawl/firecrawl", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/firecrawl/firecrawl/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "release notes per version", "source": "https://github.com/firecrawl/firecrawl/releases", "as_of": "2026-12" },
+        "evals": [ { "value": "crawl + JS render + structured extract in one API; the agent-data default", "source": "https://firecrawl.dev/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://firecrawl.dev/", "https://github.com/firecrawl/firecrawl" ],
+      "verdict": "Best all-rounder: crawl a site, render JS, return markdown or schema-shaped JSON. Adopt it unless you only need one page."
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "kind": "service",
+      "homepage": "https://exa.ai/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 1, "monthly_usd": 25, "lockin": 2 },
+      "payoff": 8.5,
+      "signals": {
+        "adoption": { "value": "search API built for AI, embeds-first", "source": "https://exa.ai/", "as_of": "2026-12" },
+        "activity": { "value": "continuous releases", "source": "https://github.com/exa-labs/exa-py/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "SDK release notes", "source": "https://github.com/exa-labs/exa-py/releases", "as_of": "2026-12" },
+        "evals": [ { "value": "finds pages by meaning and returns clean text + highlights; different job from crawling", "source": "https://exa.ai/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://exa.ai/" ],
+      "verdict": "Use it to FIND the right pages, then Firecrawl to crawl them. The two aren't substitutes — pick by whether you know the URL."
+    },
+    {
+      "id": "jina-reader",
+      "name": "Jina Reader",
+      "kind": "tool",
+      "homepage": "https://jina.ai/reader/",
+      "open_source": true,
+      "license": "Apache-2.0",
+      "cost": { "setup_hours": 1, "monthly_usd": 10, "lockin": 1 },
+      "payoff": 6,
+      "signals": {
+        "adoption": { "value": 12304, "source": "https://github.com/jina-ai/reader", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-12-01", "source": "https://github.com/jina-ai/reader/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "release notes", "source": "https://github.com/jina-ai/reader/releases", "as_of": "2026-12" },
+        "evals": [ { "value": "prefix a URL with r.jina.ai and get clean markdown; no crawl, no structuring", "source": "https://jina.ai/reader/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://jina.ai/reader/" ],
+      "verdict": "The cheapest way to read one known page as markdown. Reach for it before anything heavier — it's a prefix on a URL, not an integration."
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "kind": "framework",
+      "homepage": "https://playwright.dev/",
+      "open_source": true,
+      "license": "Apache-2.0",
+      "cost": { "setup_hours": 16, "monthly_usd": 0, "lockin": 2 },
+      "payoff": 7.5,
+      "signals": {
+        "adoption": { "value": 101691, "source": "https://github.com/microsoft/playwright", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/microsoft/playwright/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "release notes per version", "source": "https://github.com/microsoft/playwright/releases", "as_of": "2026-12" },
+        "evals": [ { "value": "full browser control for logins and dynamic pages, but you own extraction and anti-bot", "source": "https://playwright.dev/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://playwright.dev/" ],
+      "verdict": "Necessary when you must log in or click through a flow, but it hands you raw HTML — you still write and maintain the extraction."
+    },
+    {
+      "id": "crawl4ai",
+      "name": "Crawl4AI",
+      "kind": "tool",
+      "homepage": "https://github.com/unclecode/crawl4ai",
+      "open_source": true,
+      "license": "Apache-2.0",
+      "cost": { "setup_hours": 10, "monthly_usd": 0, "lockin": 2 },
+      "payoff": 7,
+      "signals": {
+        "adoption": { "value": 88444, "source": "https://github.com/unclecode/crawl4ai", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-11-30", "source": "https://github.com/unclecode/crawl4ai/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "release notes per version", "source": "https://github.com/unclecode/crawl4ai/releases", "as_of": "2026-12" },
+        "evals": [ { "value": "self-hosted LLM-friendly crawler; you run and scale it yourself", "source": "https://github.com/unclecode/crawl4ai", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://github.com/unclecode/crawl4ai" ],
+      "verdict": "The self-hosted cousin of Firecrawl. Cheaper per page at volume, but you inherit rendering, retries and anti-bot as your problem."
+    },
+    {
+      "id": "build-crawler",
+      "name": "Build your own crawler",
+      "kind": "method",
+      "homepage": "https://crawlee.dev/",
+      "open_source": true,
+      "license": "Apache-2.0",
+      "cost": { "setup_hours": 120, "monthly_usd": 5, "lockin": 4 },
+      "payoff": 6,
+      "signals": {
+        "adoption": { "value": "n/a — bespoke", "source": "https://crawlee.dev/", "as_of": "2026-12" },
+        "activity": { "value": "you maintain it", "source": "https://crawlee.dev/", "as_of": "2026-12" },
+        "changelog": { "value": "the web itself changes under you", "source": "https://crawlee.dev/", "as_of": "2026-12" },
+        "evals": [ { "value": "Crawlee gives you the scaffolding; the selectors, proxies and breakages stay yours", "source": "https://crawlee.dev/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://crawlee.dev/" ],
+      "verdict": "Building the crawler is the cheap part; keeping it alive as sites change is the expensive part. Buy it unless crawling IS your product."
+    }
+  ]
+}

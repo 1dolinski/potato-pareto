@@ -1,0 +1,150 @@
+# Potato Pareto
+
+An open-source cache of **Pareto frontiers** for the decisions builders and
+agents make over and over:
+
+> **when to build vs buy — and which option wins at a given cost.**
+
+Agents need to know when to build versus buy, and there is no use re-deriving
+it every session. This repo is the cache: one folder per **need**, each holding
+the non-dominated set of options for that need, with the evidence that put them
+there.
+
+---
+
+## Why this exists
+
+The same questions get re-researched, badly and expensively, by every agent and
+every team:
+
+- *Should I rewrite this service in Rust for the performance win?*
+- *Which model is best per dollar **today**?*
+- *Is there an open-source tool that schedules and posts to social media?*
+- *Do I build my own API aggregator, or buy one?*
+
+Each of these is a frontier: a set of options scored on **cost** and **payoff**,
+where most options are simply dominated by another and can be skipped. The
+frontier is stable enough to cache. Re-deriving it from scratch every time is
+wasted work and wasted tokens.
+
+The rule this whole repo serves:
+
+> **Know when to build vs buy. Don't look it up again.**
+
+---
+
+## The two axes
+
+Every option in every curve is scored on the same two axes, so numbers are
+comparable across folders.
+
+- **x — cost to adopt** (left is cheap). Paid in *your* hours and money, not the
+  vendor's, on a log scale so the fortieth hour is easier to find than the fourth:
+
+  ```
+  x = 2.0*ln(1 + setup_hours/8) + 1.5*ln(1 + monthly_usd/50) + 0.5*(lockin - 1)
+  ```
+
+  where `setup_hours` is realistic time to productive use, `monthly_usd` is
+  recurring cost, and `lockin` (1–5) is how hard it is to walk away
+  (1 = swap in an afternoon, 5 = rewriting your data model).
+
+- **y — payoff** (up is better), 0–10: leverage on the need. How much it moves
+  the needle, not how much you like it.
+
+The **frontier** is the non-dominated set: everything else is beaten by
+something that is cheaper-or-equal *and* higher-payoff, with a strict win on at
+least one axis. Every option that is **not** on the frontier names **what beats
+it and by how much** — that sentence is the reason to read the curve.
+
+### Signals — what "evidence" means here
+
+An option earns its place on a curve through four kinds of evidence, all of
+which must cite a source and an `as_of` date:
+
+| Signal | Question it answers | Typical source |
+|---|---|---|
+| **Downloads / adoption** | is anyone actually using it? | package registries, GitHub stars, npm/PyPI/crates, vendor disclosed usage |
+| **Updates** | is it alive, or abandoned? | release page, last-commit date, cadence |
+| **Changelog** | is it improving in a direction I care about? | CHANGELOG, release notes |
+| **Evals** | does it *win*, measurably? | independent benchmarks, head-to-head evals, leaderboards |
+
+Cost and license are mandatory too: an option with great eval numbers and a
+license you can't ship is not on your frontier.
+
+### Live sources worth re-verifying against
+
+Signals go stale. Each curve names its authoritative **refresh source**; when
+in doubt, re-check there before trusting a row:
+
+- Models at a price → <https://artificialanalysis.ai/>
+- Browser/agent evals → <https://www.swebench.com/>, <https://lmarena.ai/>
+- Web-data APIs → <https://firecrawl.dev/>, <https://exa.ai/>
+
+---
+
+## The curves
+
+| Folder | Need | Build vs buy in one line |
+|---|---|---|
+| [`app-performance/`](app-performance/) | make a small service fast | don't rewrite in Rust until the profile says the language is the bottleneck |
+| [`llm-models/`](llm-models/) | best model per dollar | route to a paid frontier model, don't self-host, until volume justifies it |
+| [`social-publishing/`](social-publishing/) | post + schedule to social | self-host Postiz; don't build a scheduler and don't pay Buffer per seat |
+| [`api-aggregation/`](api-aggregation/) | one API for many providers | buy the aggregator (OpenRouter, treg); building your own key-router is a tax |
+| [`web-data/`](web-data/) | turn the web into clean data | buy the scraper (Firecrawl/Exa); self-built crawlers rot in months |
+| [`media-generation/`](media-generation/) | produce images & video | buy the multi-model platform (Higgsfield/Replicate); don't run GPUs until volume says so |
+| [`design-systems/`](design-systems/) | don't design from zero | adopt a reference style (Refero); stop reinventing tokens and components |
+| [`memory-context/`](memory-context/) | give an agent durable memory | use a context box (ICM/gbrain); don't hand-roll a vector store |
+| [`decision-models/`](decision-models/) | make a judgment call | use a typed decision model (Jev/Decider); don't LLM-judge with a raw prompt |
+
+---
+
+## Repository layout
+
+```
+potato-pareto/
+├── README.md              ← you are here
+├── CONTRIBUTING.md        ← the rules (read before any PR)
+├── schema/
+│   └── frontier.schema.json   the shape every curve must validate against
+├── scripts/
+│   └── build.py           validate + render every curve (stdlib only)
+├── .github/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/validate.yml  CI: rebuild, fail if a curve is stale
+└── <curve>/               one folder per pareto curve
+    ├── README.md          what the need is, the axes, the live refresh source
+    ├── frontier.json      THE DATA — source of truth, hand-edited
+    └── frontier.md        GENERATED table — do not hand-edit
+```
+
+**`frontier.json` is the only thing you edit.** The table in `frontier.md` and
+the "what beats it" list are **computed** from it by `scripts/build.py`, so the
+data and the rendered curve can never disagree. CI runs the build and fails the
+PR if anything is stale.
+
+---
+
+## Use it as a cache
+
+Point an agent at a curve folder and it has the whole decision in ~1k tokens of
+JSON instead of a fresh research session. The contract is deliberately small:
+
+```
+need → curve folder → frontier.json → non-dominated set → build vs buy verdict
+```
+
+If you change a frontier, append one line to `builder-log.md` saying what you
+chose and what it beat. That log is the paper trail of the cache.
+
+---
+
+## Contributing
+
+Strict by design — an unverifiable claim is worse than no row. Read
+[`CONTRIBUTING.md`](CONTRIBUTING.md). In short: **cite sources, set `as_of`,
+add or move rows only with evidence, and never hand-edit a generated file.**
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).

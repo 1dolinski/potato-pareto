@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "need": "Give an agent durable, shareable memory of a project instead of starting cold every session.",
+  "refresh_sources": [
+    "https://useicm.com/",
+    "https://github.com/garrytan/gbrain",
+    "https://mem0.ai/"
+  ],
+  "last_verified": "2026-12",
+  "notes": "Two shapes of memory: a facts store you can point many agents at (ICM, GBrain) versus a memory library you wire into one app (mem0, Letta). The build-your-own path — a raw vector store — is the one that quietly becomes a second product you maintain.",
+  "entries": [
+    {
+      "id": "icm",
+      "name": "ICM (composable context boxes)",
+      "kind": "platform",
+      "homepage": "https://useicm.com/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 3, "monthly_usd": 10, "lockin": 3 },
+      "payoff": 9,
+      "signals": {
+        "adoption": { "value": "composable AI context boxes shared across agents", "source": "https://useicm.com/", "as_of": "2026-12" },
+        "activity": { "value": "active project", "source": "https://useicm.com/", "as_of": "2026-12" },
+        "changelog": { "value": "builder log", "source": "https://useicm.com/", "as_of": "2026-12" },
+        "evals": [ { "value": "one box of context many products read; structured, addressable, not a note pile", "source": "https://useicm.com/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://useicm.com/" ],
+      "verdict": "The highest-leverage memory when several agents must share one source of truth. Pay in lock-in to a hosted box rather than owning the store."
+    },
+    {
+      "id": "gbrain",
+      "name": "GBrain",
+      "kind": "tool",
+      "homepage": "https://github.com/garrytan/gbrain",
+      "open_source": true,
+      "license": "see repository",
+      "cost": { "setup_hours": 2, "monthly_usd": 0, "lockin": 3 },
+      "payoff": 8,
+      "signals": {
+        "adoption": { "value": "open-sourced brain layer, hosted option at gbrain.io", "source": "https://github.com/garrytan/gbrain", "as_of": "2026-12" },
+        "activity": { "value": "active open-source project", "source": "https://github.com/garrytan/gbrain/commits/master", "as_of": "2026-12" },
+        "changelog": { "value": "repo history + docs guides", "source": "https://github.com/garrytan/gbrain", "as_of": "2026-12" },
+        "evals": [ { "value": "local-first, sqlite/postgres backed, typed edges, published recall evals", "source": "https://gbrain.io/memory", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://github.com/garrytan/gbrain", "https://gbrain.io/memory" ],
+      "verdict": "Cheapest path to a self-owned brain you control: local by default, no account, plain files. Lower ceiling than a hosted context box, no lock-in."
+    },
+    {
+      "id": "mem0",
+      "name": "mem0",
+      "kind": "tool",
+      "homepage": "https://mem0.ai/",
+      "open_source": true,
+      "license": "Apache-2.0",
+      "cost": { "setup_hours": 8, "monthly_usd": 10, "lockin": 3 },
+      "payoff": 8,
+      "signals": {
+        "adoption": { "value": 70002, "source": "https://github.com/mem0ai/mem0", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-11-27", "source": "https://github.com/mem0ai/mem0/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "release notes per version", "source": "https://github.com/mem0ai/mem0/releases", "as_of": "2026-12" },
+        "evals": [ { "value": "a memory library you embed in one app; not a shared brain across agents", "source": "https://mem0.ai/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://mem0.ai/", "https://github.com/mem0ai/mem0" ],
+      "verdict": "Good when memory belongs to one app and you want it as a library. More integration work than pointing agents at a shared store."
+    },
+    {
+      "id": "letta",
+      "name": "Letta",
+      "kind": "tool",
+      "homepage": "https://letta.com/",
+      "open_source": true,
+      "license": "Apache-2.0",
+      "cost": { "setup_hours": 16, "monthly_usd": 20, "lockin": 3 },
+      "payoff": 8,
+      "signals": {
+        "adoption": { "value": 25635, "source": "https://github.com/letta-ai/letta", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-10-18", "source": "https://github.com/letta-ai/letta/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "release notes per version", "source": "https://github.com/letta-ai/letta/releases", "as_of": "2026-12" },
+        "evals": [ { "value": "full agent runtime with self-editing memory, not just a store; heavier to adopt", "source": "https://letta.com/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://letta.com/" ],
+      "verdict": "Pick it when you want a whole memory-owning agent framework, not a memory layer. More capability, more to learn and operate."
+    },
+    {
+      "id": "build-vectorstore",
+      "name": "Build your own vector store",
+      "kind": "method",
+      "homepage": "https://github.com/pgvector/pgvector",
+      "open_source": true,
+      "license": "PostgreSQL license",
+      "cost": { "setup_hours": 60, "monthly_usd": 20, "lockin": 4 },
+      "payoff": 6,
+      "signals": {
+        "adoption": { "value": "n/a — your schema and retrieval", "source": "https://github.com/pgvector/pgvector", "as_of": "2026-12" },
+        "activity": { "value": "you maintain it", "source": "https://github.com/pgvector/pgvector/commits/master", "as_of": "2026-12" },
+        "changelog": { "value": "your own migration history", "source": "https://github.com/pgvector/pgvector/releases", "as_of": "2026-12" },
+        "evals": [ { "value": "retrieval quality, chunking, dedup and freshness all become your problem", "source": "https://github.com/pgvector/pgvector", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://github.com/pgvector/pgvector" ],
+      "verdict": "Embeddings in Postgres is easy; the surrounding retrieval and maintenance is a product. Buy the memory layer unless retrieval IS your product."
+    }
+  ]
+}

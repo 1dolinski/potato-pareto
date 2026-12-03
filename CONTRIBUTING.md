@@ -1,0 +1,97 @@
+# Contributing to Potato Pareto
+
+This repo is a **cache of decisions**, so the bar is evidence, not opinion. A
+wrong row quietly poisons every agent that reads it. The rules below are strict
+on purpose.
+
+## The one rule that matters
+
+> **Every claim must point at a source URL and carry an `as_of` date.**
+
+If you can't cite it, don't add it. "Feels faster", "everyone is doing it",
+and "I read somewhere" are not sources.
+
+## What you may change
+
+1. **Add or move a row** inside a `frontier.json` — with evidence.
+2. **Add a new curve** (a new folder) when a *need* has no existing home. Needs
+   are stable categories ("make a service fast"), not products ("Rust") or
+   vendors ("OpenRouter").
+3. **Update a row's signals** when the world moved (a new release, a new
+   benchmark) — always refresh `as_of`.
+
+## What you may NOT change by hand
+
+- `frontier.md` — **generated**. Edit `frontier.json` and run `python3 scripts/build.py`.
+- Another curve's scoring vocabulary. Cost and payoff use the shared axes in the
+  root README; do not invent a private scale.
+- A row's position without evidence. Moving a row off the frontier requires a
+  source showing the dominator is genuinely cheaper-and-higher.
+
+## Editing a curve
+
+```bash
+# 1. edit <curve>/frontier.json  (the source of truth)
+# 2. rebuild + validate everything
+python3 scripts/build.py
+# 3. commit both the .json and the regenerated .md
+```
+
+`scripts/build.py` is stdlib-only and does the following, failing loudly:
+
+- validates every curve against `schema/frontier.schema.json`;
+- rejects duplicate entry ids, missing sources, missing `as_of`, bad URLs,
+  out-of-range `payoff`/`lockin`;
+- recomputes the **non-dominated set** on (cost, payoff) and regenerates
+  `frontier.md`.
+
+If it exits non-zero, your PR will too.
+
+## Row requirements
+
+Each entry in a curve's `entries` array **must** have:
+
+| Field | Rule |
+|---|---|
+| `id` | unique in the file, lowercase-kebab |
+| `name` | the thing's real name |
+| `kind` | one of `language`, `tool`, `model`, `service`, `platform`, `framework`, `method` |
+| `homepage` | a real URL |
+| `open_source` | boolean |
+| `license` | SPDX id or a short description, or `"proprietary"` |
+| `cost` | `{setup_hours, monthly_usd, lockin}` — realistic, yours not the vendor's |
+| `payoff` | 0–10 integer or decimal |
+| `signals` | see below |
+| `evidence` | ≥1 URL you actually read |
+| `verdict` | one sentence: why it sits where it does |
+
+`signals` must include `adoption`, `activity`, and `changelog`, plus optionally
+`evals`. Each signal is `{"value": <number|string>, "source": <url>, "as_of": "YYYY-MM"}`.
+Use `null` for `value` when you know the source but not the number, and say so in
+`verdict` — an honest blank beats a guess.
+
+## Honesty rules
+
+- **Do not fabricate numbers.** If you can't verify a download count, benchmark,
+  or release date, write a qualitative `value` and cite the page.
+- **Numbers are snapshots.** They have an `as_of`; the *ordering* is the claim,
+  not the digits. Say so if you're estimating.
+- **Cost is the reader's, instrumented, not the vendor's marketing.** A "5 minute
+  setup" that eats a weekend is a 12-hour row.
+- **One row per real option.** No near-duplicates to pad a frontier.
+
+## The build log
+
+Every change appends exactly one line to `builder-log.md` at the repo root:
+
+```
+- 2026-12-03 llm-models: added DeepSeek V3 as frontier — beats self-hosting on cost, source <url>
+```
+
+What you chose and what it beat. Append-only; never rewrite history.
+
+## Review
+
+PRs need one approval and a green **validate** check. Reviewers check the
+*sources*, not the opinions: does the citation say what the row claims, and does
+the `as_of` still hold?

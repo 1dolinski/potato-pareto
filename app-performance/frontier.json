@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "need": "Make a small service or CLI fast enough that raw speed stops being the bottleneck.",
+  "refresh_sources": [
+    "https://benchmarksgame-team.pages.debian.net/benchmarksgame/",
+    "https://www.techempower.com/benchmarks/"
+  ],
+  "last_verified": "2026-12",
+  "notes": "'Should I rewrite it in Rust?' lives here. Payoff is throughput / latency / memory headroom for the workload. Cost is hours to productive use plus ecosystem lock-in. The recurring finding: the language is rarely the bottleneck until a profiler says so.",
+  "entries": [
+    {
+      "id": "go",
+      "name": "Go",
+      "kind": "language",
+      "homepage": "https://go.dev/",
+      "open_source": true,
+      "license": "BSD-3-Clause",
+      "cost": { "setup_hours": 24, "monthly_usd": 0, "lockin": 2 },
+      "payoff": 8,
+      "signals": {
+        "adoption": { "value": 139735, "source": "https://github.com/golang/go", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/golang/go/commits/master", "as_of": "2026-12" },
+        "changelog": { "value": "dated release notes every 6 months", "source": "https://go.dev/doc/devel/release", "as_of": "2026-12" },
+        "evals": [ { "value": "mid-to-high on the language benchmark game; GC pauses in the tens of microseconds", "source": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://go.dev/doc/devel/release", "https://benchmarksgame-team.pages.debian.net/benchmarksgame/" ],
+      "verdict": "The cheapest large, predictable performance win: compile once, ship one static binary. Default answer when a profiler says 'this service is too slow'."
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "kind": "language",
+      "homepage": "https://www.rust-lang.org/",
+      "open_source": true,
+      "license": "MIT OR Apache-2.0",
+      "cost": { "setup_hours": 60, "monthly_usd": 0, "lockin": 2 },
+      "payoff": 9,
+      "signals": {
+        "adoption": { "value": 122574, "source": "https://github.com/rust-lang/rust", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/rust-lang/rust/commits/master", "as_of": "2026-12" },
+        "changelog": { "value": "RELEASES.md, every 6 weeks", "source": "https://github.com/rust-lang/rust/blob/master/RELEASES.md", "as_of": "2026-12" },
+        "evals": [ { "value": "top-tier throughput on the language benchmark game, no GC", "source": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://github.com/rust-lang/rust/blob/master/RELEASES.md", "https://benchmarksgame-team.pages.debian.net/benchmarksgame/" ],
+      "verdict": "Highest ceiling and no GC, at the price of the steepest ramp of any mainstream language. Justified only when the profile says the language itself is the wall."
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "kind": "language",
+      "homepage": "https://ziglang.org/",
+      "open_source": true,
+      "license": "MIT",
+      "cost": { "setup_hours": 50, "monthly_usd": 0, "lockin": 3 },
+      "payoff": 8.5,
+      "signals": {
+        "adoption": { "value": 43546, "source": "https://github.com/ziglang/zig", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "quiet on master, last push 2025-11-27", "source": "https://github.com/ziglang/zig/commits/master", "as_of": "2026-12" },
+        "changelog": { "value": "per-release notes on the download page", "source": "https://ziglang.org/download/", "as_of": "2026-12" },
+        "evals": [ { "value": "near-C throughput with simpler tooling; pre-1.0 language churn", "source": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://ziglang.org/download/" ],
+      "verdict": "C-class speed with a friendlier toolchain, but pre-1.0 churn and a thin ecosystem push the real cost past Rust for most teams."
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js / TypeScript",
+      "kind": "language",
+      "homepage": "https://nodejs.org/",
+      "open_source": true,
+      "license": "MIT (Node) / BSD (V8)",
+      "cost": { "setup_hours": 6, "monthly_usd": 0, "lockin": 2 },
+      "payoff": 4.5,
+      "signals": {
+        "adoption": { "value": 123832, "source": "https://github.com/nodejs/node", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/nodejs/node/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "release blog per line", "source": "https://nodejs.org/en/blog/", "as_of": "2026-12" },
+        "evals": [ { "value": "single-threaded for CPU work; fine for I/O-bound services", "source": "https://www.techempower.com/benchmarks/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://www.techempower.com/benchmarks/" ],
+      "verdict": "Near-zero ramp if you already write JS, and I/O-bound work is fine. Not a fix for a CPU-bound hot loop — that needs a native extension or a rewrite."
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "kind": "language",
+      "homepage": "https://www.python.org/",
+      "open_source": true,
+      "license": "PSF-2.0",
+      "cost": { "setup_hours": 2, "monthly_usd": 0, "lockin": 2 },
+      "payoff": 3,
+      "signals": {
+        "adoption": { "value": 78231, "source": "https://github.com/python/cpython", "as_of": "2026-12", "note": "GitHub stars on CPython" },
+        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/python/cpython/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "What's New per minor release", "source": "https://docs.python.org/3/whatsnew/", "as_of": "2026-12" },
+        "evals": [ { "value": "slowest of the mainstream set on raw CPU; the GIL limits threads", "source": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://benchmarksgame-team.pages.debian.net/benchmarksgame/" ],
+      "verdict": "Cheapest option there is, and often fast enough once the hot path is C or NumPy. Keep it until a profile shows pure-Python in the flame graph."
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "kind": "language",
+      "homepage": "https://isocpp.org/",
+      "open_source": true,
+      "license": "ISO standard (implementations vary)",
+      "cost": { "setup_hours": 80, "monthly_usd": 0, "lockin": 3 },
+      "payoff": 9,
+      "signals": {
+        "adoption": { "value": "top-5 on the TIOBE index", "source": "https://www.tiobe.com/tiobe-index/", "as_of": "2026-12" },
+        "activity": { "value": "standard updated on a 3-year cadence", "source": "https://isocpp.org/std/status", "as_of": "2026-12" },
+        "changelog": { "value": "compiler support matrix", "source": "https://en.cppreference.com/w/cpp/compiler_support", "as_of": "2026-12" },
+        "evals": [ { "value": "top-tier throughput, same class as Rust", "source": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://en.cppreference.com/w/cpp/compiler_support" ],
+      "verdict": "Same ceiling as Rust with more footguns and slower iteration. Choose it only when you need an existing C/C++ library, not for a greenfield service."
+    }
+  ]
+}

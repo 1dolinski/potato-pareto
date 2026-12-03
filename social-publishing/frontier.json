@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "need": "Publish and schedule posts across social accounts without a per-seat tax.",
+  "refresh_sources": [
+    "https://github.com/gitroomhq/postiz-app",
+    "https://buffer.com/pricing"
+  ],
+  "last_verified": "2026-12",
+  "notes": "The open-source option changed this curve: you no longer have to rent a scheduler. Cost is real setup (a VPS, API app credentials per platform, a postgres) plus lock-in to your own infra. Payoff is platform breadth and control, not polish.",
+  "entries": [
+    {
+      "id": "postiz",
+      "name": "Postiz",
+      "kind": "platform",
+      "homepage": "https://postiz.com/",
+      "open_source": true,
+      "license": "AGPL-3.0",
+      "cost": { "setup_hours": 12, "monthly_usd": 10, "lockin": 3 },
+      "payoff": 9,
+      "signals": {
+        "adoption": { "value": 42985, "source": "https://github.com/gitroomhq/postiz-app", "as_of": "2026-12", "note": "GitHub stars" },
+        "activity": { "value": "active, pushed 2026-12-03", "source": "https://github.com/gitroomhq/postiz-app/commits/main", "as_of": "2026-12" },
+        "changelog": { "value": "release notes per version", "source": "https://github.com/gitroomhq/postiz-app/releases", "as_of": "2026-12" },
+        "evals": [ { "value": "single self-hosted app for many platforms; scheduling + analytics + team roles", "source": "https://postiz.com/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://github.com/gitroomhq/postiz-app", "https://postiz.com/" ],
+      "verdict": "Self-host once and the per-seat fee disappears; you pay in setup and ops. The buy-vs-build answer for a team posting across many networks."
+    },
+    {
+      "id": "buffer",
+      "name": "Buffer",
+      "kind": "service",
+      "homepage": "https://buffer.com/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 1, "monthly_usd": 30, "lockin": 2 },
+      "payoff": 7,
+      "signals": {
+        "adoption": { "value": "established SaaS, multi-platform", "source": "https://buffer.com/pricing", "as_of": "2026-12" },
+        "activity": { "value": "continuous SaaS releases", "source": "https://buffer.com/changelog", "as_of": "2026-12" },
+        "changelog": { "value": "public changelog", "source": "https://buffer.com/changelog", "as_of": "2026-12" },
+        "evals": [ { "value": "broadest set of supported networks of the hosted tools", "source": "https://buffer.com/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://buffer.com/pricing" ],
+      "verdict": "Fastest to a first post and covers the most networks, at a recurring fee that scales with channels and seats."
+    },
+    {
+      "id": "typefully",
+      "name": "Typefully",
+      "kind": "service",
+      "homepage": "https://typefully.com/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 1, "monthly_usd": 12, "lockin": 2 },
+      "payoff": 6.5,
+      "signals": {
+        "adoption": { "value": "focused X/newsletter audience", "source": "https://typefully.com/pricing", "as_of": "2026-12" },
+        "activity": { "value": "continuous SaaS releases", "source": "https://typefully.com/changelog", "as_of": "2026-12" },
+        "changelog": { "value": "public changelog", "source": "https://typefully.com/changelog", "as_of": "2026-12" },
+        "evals": [ { "value": "best-in-class drafting UX for X/LinkedIn; narrow platform coverage", "source": "https://typefully.com/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://typefully.com/" ],
+      "verdict": "Cheapest hosted option and the nicest composer, but it covers a couple of networks — not a multi-platform scheduler."
+    },
+    {
+      "id": "hootsuite",
+      "name": "Hootsuite",
+      "kind": "service",
+      "homepage": "https://www.hootsuite.com/",
+      "open_source": false,
+      "license": "proprietary",
+      "cost": { "setup_hours": 2, "monthly_usd": 99, "lockin": 4 },
+      "payoff": 6,
+      "signals": {
+        "adoption": { "value": "enterprise incumbent", "source": "https://www.hootsuite.com/plans", "as_of": "2026-12" },
+        "activity": { "value": "continuous SaaS releases", "source": "https://www.hootsuite.com/", "as_of": "2026-12" },
+        "changelog": { "value": "product updates page", "source": "https://www.hootsuite.com/", "as_of": "2026-12" },
+        "evals": [ { "value": "deep enterprise tooling, priced per seat", "source": "https://www.hootsuite.com/plans", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://www.hootsuite.com/plans" ],
+      "verdict": "Enterprise breadth and approvals at an enterprise price, with seat-based lock-in that a self-hosted Postiz makes hard to justify."
+    },
+    {
+      "id": "build-scheduler",
+      "name": "Build your own scheduler",
+      "kind": "method",
+      "homepage": "https://developers.facebook.com/docs/pages-api/",
+      "open_source": true,
+      "license": "n/a (your code)",
+      "cost": { "setup_hours": 120, "monthly_usd": 5, "lockin": 4 },
+      "payoff": 6,
+      "signals": {
+        "adoption": { "value": "n/a — bespoke", "source": "https://developers.facebook.com/docs/pages-api/", "as_of": "2026-12" },
+        "activity": { "value": "you maintain it", "source": "https://developers.facebook.com/docs/pages-api/", "as_of": "2026-12" },
+        "changelog": { "value": "platform APIs churn and deprecate", "source": "https://developers.facebook.com/docs/pages-api/changelog", "as_of": "2026-12" },
+        "evals": [ { "value": "every platform's posting API is different and rate-limited; you re-absorb each breakage", "source": "https://developers.facebook.com/docs/pages-api/", "as_of": "2026-12" } ]
+      },
+      "evidence": [ "https://developers.facebook.com/docs/pages-api/" ],
+      "verdict": "Building a scheduler means owning N posting APIs, their OAuth quirks and their deprecations forever. Postiz already did that work — adopt it."
+    }
+  ]
+}

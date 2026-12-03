@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/1dolinski/potato-pareto/schema/frontier.schema.json",
+  "title": "Potato Pareto curve",
+  "description": "One Pareto curve: a need, the options that address it, and the evidence. frontier.md is generated from this file.",
+  "type": "object",
+  "required": ["schema_version", "need", "refresh_sources", "last_verified", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "need": {
+      "type": "string",
+      "minLength": 10,
+      "description": "The stable need this curve answers, phrased as a need not a product."
+    },
+    "refresh_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "format": "uri" },
+      "description": "Authoritative live sources to re-verify signals against."
+    },
+    "last_verified": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}$",
+      "description": "YYYY-MM the whole curve was last checked."
+    },
+    "notes": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/definitions/entry" }
+    }
+  },
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "required": ["id", "name", "kind", "homepage", "open_source", "license", "cost", "payoff", "signals", "evidence", "verdict"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["language", "tool", "model", "service", "platform", "framework", "method"]
+        },
+        "homepage": { "type": "string", "format": "uri" },
+        "open_source": { "type": "boolean" },
+        "license": { "type": "string", "minLength": 1 },
+        "cost": {
+          "type": "object",
+          "required": ["setup_hours", "monthly_usd", "lockin"],
+          "additionalProperties": false,
+          "properties": {
+            "setup_hours": { "type": "number", "minimum": 0 },
+            "monthly_usd": { "type": "number", "minimum": 0 },
+            "lockin": { "type": "integer", "minimum": 1, "maximum": 5 }
+          }
+        },
+        "payoff": { "type": "number", "minimum": 0, "maximum": 10 },
+        "signals": {
+          "type": "object",
+          "required": ["adoption", "activity", "changelog"],
+          "additionalProperties": false,
+          "properties": {
+            "adoption": { "$ref": "#/definitions/signal" },
+            "activity": { "$ref": "#/definitions/signal" },
+            "changelog": { "$ref": "#/definitions/signal" },
+            "evals": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/signal" }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "format": "uri" }
+        },
+        "verdict": { "type": "string", "minLength": 10 }
+      }
+    },
+    "signal": {
+      "type": "object",
+      "required": ["value", "source", "as_of"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": ["number", "string", "null"] },
+        "source": { "type": "string", "format": "uri" },
+        "as_of": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
