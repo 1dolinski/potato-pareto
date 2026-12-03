@@ -141,6 +141,9 @@ potato-pareto/
 ├── README.md              ← you are here
 ├── index.html             ← browser: tab every curve, any two metrics on the axes
 ├── og.png                 ← 1200×630 social card (og:image / twitter:image)
+├── favicon.svg · favicon-32.png · apple-touch-icon.png · icon-192.png · icon-512.png
+│                          ← tab + app icons (scripts/make_icons.sh)
+├── site.webmanifest       ← PWA manifest (name, theme, icons)
 ├── feedback/index.html    ← /feedback: agent instructions (open a PR, deploy)
 ├── llms.txt               ← agent quick-start (contract, metrics, curve index)
 ├── CHANGELOG.md           ← what changed per release

@@ -67,3 +67,6 @@ Do not edit or delete past lines.
   every curve + its verdict, and the verdict moved into the curve head as a plain
   sentence ("Recommendation: build — build it yourself: Go ..."). #all deep-links
   the overlay.
+- 2026-12-03 icons: the site had no favicon (live /favicon.ico 404'd), so added
+  favicon.svg + PNG sizes + apple-touch-icon + site.webmanifest, rendered from
+  scripts/icon_template.html by scripts/make_icons.sh (Chrome + sips resize).
