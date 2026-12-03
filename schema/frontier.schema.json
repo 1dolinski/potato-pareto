@@ -65,10 +65,11 @@
         "license": { "type": "string", "minLength": 1 },
         "cost": {
           "type": "object",
-          "required": ["setup_hours", "monthly_usd", "lockin"],
+          "required": ["setup_hours", "ai_setup_hours", "monthly_usd", "lockin"],
           "additionalProperties": false,
           "properties": {
-            "setup_hours": { "type": "number", "minimum": 0 },
+            "setup_hours": { "type": "number", "minimum": 0, "description": "Human hours to productive use." },
+            "ai_setup_hours": { "type": "number", "minimum": 0, "description": "Hours for an AI agent to reach productive use — the learning/typing half collapses, ops and lock-in do not." },
             "monthly_usd": { "type": "number", "minimum": 0 },
             "lockin": { "type": "integer", "minimum": 1, "maximum": 5 }
           }

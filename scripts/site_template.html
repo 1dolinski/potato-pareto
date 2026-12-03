@@ -121,6 +121,12 @@
     <p class="meta"><span id="last-verified"></span> · <a id="refresh" target="_blank" rel="noopener">refresh sources →</a></p>
   </section>
   <section class="controls">
+    <div class="ctl"><label for="who">Who's adopting?</label>
+      <select id="who">
+        <option value="human">🧑 human</option>
+        <option value="ai">🤖 AI-assisted</option>
+      </select>
+    </div>
     <div class="ctl"><label for="ax">X axis</label><select id="ax"></select></div>
     <div class="ctl"><label for="ay">Y axis</label><select id="ay"></select></div>
     <div class="ctl"><label for="filt">Show</label>
@@ -150,8 +156,8 @@
   </section>
 </main>
 <footer>
-  <p>Each point is scored on six metrics; put any two on the axes. The frontier is the non-dominated set for the chosen pair — everything else is beaten by something cheaper-and-better or higher-and-higher. Points are drawn dashed to the option that beats them.</p>
-  <p><b>cost to adopt</b> (always available): <code>x = 2.0·ln(1+h/8) + 1.5·ln(1+usd/50) + 0.5·(lockin−1)</code>. <b>quality/speed/maintenance</b> are authored 0–10 (higher better). <b>blended</b> = 0.4·quality + 0.2·speed + 0.2·maintenance + 0.2·cheapness.</p>
+  <p>Each point is scored on a set of metrics; put any two on the axes. The frontier is the non-dominated set for the chosen pair — everything else is beaten by something cheaper-and-better or higher-and-higher. Points are drawn dashed to the option that beats them.</p>
+  <p><b>cost to adopt</b> (always available): <code>x = 2.0·ln(1+h/8) + 1.5·ln(1+usd/50) + 0.5·(lockin−1)</code>. Two ways to pay it: <b>human</b> uses your hours to learn it; <b>AI-assisted</b> uses an agent's hours to write it — same formula, but AI collapses the learning half, so Rust stops costing 30× what Python does. <b>quality/speed/maintenance</b> are authored 0–10 (higher better). <b>blended</b> = 0.4·quality + 0.2·speed + 0.2·maintenance + 0.2·cheapness.</p>
   <p>Generated from each curve's <code>frontier.json</code> by <code>scripts/build.py</code>. Numbers are snapshots with an <code>as_of</code> date; the ordering is the claim, not the digits.</p>
 </footer>
 <script>
@@ -228,6 +234,9 @@ function renderControls() {
   ax.value = xKey; ay.value = yKey;
   ax.onchange = () => { xKey = ax.value; updateHash(); renderAll(); };
   ay.onchange = () => { yKey = ay.value; updateHash(); renderAll(); };
+  const who = $('#who');
+  who.value = (xKey === 'cost_ai') ? 'ai' : 'human';
+  who.onchange = (e) => { xKey = e.target.value === 'ai' ? 'cost_ai' : 'cost'; updateHash(); renderAll(); };
   $('#filt').value = filter;
   $('#filt').onchange = (e) => { filter = e.target.value; renderAll(); };
   const da = CURVES[cur].default_axes || {};
@@ -408,9 +417,12 @@ function selectItem(id) {
     : (dom[d.id] && dom[d.id][0]
         ? `<p class="verdict bad">Dominated by <b>${esc(dom[d.id][0].name)}</b>: ${beatText(d, dom[d.id][0])}.</p>`
         : '<p class="verdict">Ties with another option — either order works.</p>');
-  const mrows = Object.keys(METRICS).map(k =>
-    `<dt>${esc(mlabel(k))}</dt><dd>${fmtn(m[k], 2)}${k === 'cost'
-      ? ` — ${c.setup_hours}h setup, $${c.monthly_usd}/mo, lock-in ${c.lockin}/5` : ''}</dd>`).join('');
+  const mrows = Object.keys(METRICS).map(k => {
+    const note = k === 'cost'
+      ? ` — ${c.setup_hours}h human setup, $${c.monthly_usd}/mo, lock-in ${c.lockin}/5`
+      : (k === 'cost_ai' ? ` — ${c.ai_setup_hours}h agent setup, $${c.monthly_usd}/mo, lock-in ${c.lockin}/5` : '');
+    return `<dt>${esc(mlabel(k))}</dt><dd>${fmtn(m[k], 2)}${note}</dd>`;
+  }).join('');
   const ev = d.evidence.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(' ');
   $('#detail').innerHTML = `
     <h3>${esc(d.name)}</h3>

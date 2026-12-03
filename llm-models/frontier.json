@@ -18,6 +18,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 4,
+        "ai_setup_hours": 1,
         "monthly_usd": 200,
         "lockin": 3
       },
@@ -66,6 +67,7 @@
       "license": "MIT (weights, e.g. DeepSeek-V3)",
       "cost": {
         "setup_hours": 2,
+        "ai_setup_hours": 0.5,
         "monthly_usd": 30,
         "lockin": 2
       },
@@ -115,6 +117,7 @@
       "license": "Apache-2.0",
       "cost": {
         "setup_hours": 40,
+        "ai_setup_hours": 16,
         "monthly_usd": 300,
         "lockin": 4
       },
@@ -164,6 +167,7 @@
       "license": "MIT",
       "cost": {
         "setup_hours": 8,
+        "ai_setup_hours": 3,
         "monthly_usd": 0,
         "lockin": 1
       },
@@ -213,6 +217,7 @@
       "license": "Apache-2.0",
       "cost": {
         "setup_hours": 24,
+        "ai_setup_hours": 8,
         "monthly_usd": 40,
         "lockin": 3
       },

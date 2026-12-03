@@ -60,7 +60,7 @@ Each entry in a curve's `entries` array **must** have:
 | `homepage` | a real URL |
 | `open_source` | boolean |
 | `license` | SPDX id or a short description, or `"proprietary"` |
-| `cost` | `{setup_hours, monthly_usd, lockin}` — realistic, yours not the vendor's |
+| `cost` | `{setup_hours, ai_setup_hours, monthly_usd, lockin}` — realistic; human hours AND agent-assisted hours (AI collapses learning, not ops or lock-in) |
 | `payoff` | 0–10 integer or decimal — overall leverage, used as the canonical value axis |
 | `aspects.quality`, `aspects.speed`, `aspects.maintenance` | 0–10, **higher is better**. These are the switchable axes. `speed` is *domain* speed (runtime / latency / throughput), not dev velocity. |
 | `signals` | see below |

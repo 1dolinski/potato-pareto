@@ -32,3 +32,7 @@ Do not edit or delete past lines.
 - 2026-12-03 agent onboarding: added `llms.txt` (contract + metric vocabulary +
   curve index in one fetch) and `CHANGELOG.md` (Keep a Changelog); beat pointing
   agents at the README, which is human-framed and long.
+- 2026-12-03 adopter-relative cost: added `ai_setup_hours` + a `cost_ai` axis and a
+  "Who's adopting?" toggle; in an AI world the learning half of adoption collapses
+  (Rust 60h human -> 8h agent), so the model carries both indices rather than
+  assuming a human learner. Ops/money/lock-in deliberately do not collapse.

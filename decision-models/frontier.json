@@ -18,6 +18,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 6,
+        "ai_setup_hours": 3,
         "monthly_usd": 10,
         "lockin": 3
       },
@@ -66,6 +67,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 2,
+        "ai_setup_hours": 1,
         "monthly_usd": 20,
         "lockin": 2
       },
@@ -113,6 +115,7 @@
       "license": "MIT",
       "cost": {
         "setup_hours": 20,
+        "ai_setup_hours": 8,
         "monthly_usd": 0,
         "lockin": 3
       },
@@ -162,6 +165,7 @@
       "license": "n/a (a prompt)",
       "cost": {
         "setup_hours": 1,
+        "ai_setup_hours": 0.5,
         "monthly_usd": 20,
         "lockin": 1
       },

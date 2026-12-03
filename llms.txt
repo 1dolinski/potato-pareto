@@ -36,17 +36,24 @@ need -> curve folder -> frontier.json -> non-dominated set -> build-vs-buy verdi
 
 | metric | good direction | meaning |
 | --- | --- | --- |
-| `cost` | lower | cost to adopt — hours + recurring money + lock-in, log-scaled |
+| `cost` | lower | cost to adopt for a **human** — learning hours + recurring money + lock-in, log-scaled |
+| `cost_ai` | lower | cost to adopt for an **AI agent** — same, but `ai_setup_hours` replaces human learning hours |
 | `quality` | higher | ceiling of the result: how good the output is when it works |
 | `speed` | higher | **domain** speed: how fast it performs the job (runtime / latency / throughput) |
 | `maintenance` | higher | low ongoing upkeep; 10 = set and forget |
 | `blended` | higher | weighted mix of the above (below) |
 | `payoff` | higher | overall leverage on the need (canonical value axis) |
 
+Cost is **adopter-relative**: in an AI world the learning half of adoption
+collapses (an agent writes Rust about as readily as Python), so there are two
+indices. Ops, money and lock-in do not collapse — self-hosting GPUs is expensive
+whoever writes the code.
+
 ```
-cost index  x = 2.0*ln(1 + setup_hours/8) + 1.5*ln(1 + monthly_usd/50) + 0.5*(lockin - 1)
-blended       = 0.4*quality + 0.2*speed + 0.2*maintenance + 0.2*cheapness
-cheapness     = 10 * (1 - (x - min_x) / (max_x - min_x))   # per curve, cheapest = 10
+cost (human)   x = 2.0*ln(1 + setup_hours/8)    + 1.5*ln(1 + monthly_usd/50) + 0.5*(lockin - 1)
+cost (AI)      x = 2.0*ln(1 + ai_setup_hours/8)  + 1.5*ln(1 + monthly_usd/50) + 0.5*(lockin - 1)
+blended          = 0.4*quality + 0.2*speed + 0.2*maintenance + 0.2*cheapness
+cheapness        = 10 * (1 - (x - min_x) / (max_x - min_x))   # per curve, cheapest = 10, uses cost (human)
 ```
 
 ## The frontier rule

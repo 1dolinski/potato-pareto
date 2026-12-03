@@ -17,6 +17,7 @@
       "license": "AGPL-3.0",
       "cost": {
         "setup_hours": 12,
+        "ai_setup_hours": 4,
         "monthly_usd": 10,
         "lockin": 3
       },
@@ -66,6 +67,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 1,
+        "ai_setup_hours": 0.5,
         "monthly_usd": 30,
         "lockin": 2
       },
@@ -113,6 +115,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 1,
+        "ai_setup_hours": 0.5,
         "monthly_usd": 12,
         "lockin": 2
       },
@@ -160,6 +163,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 2,
+        "ai_setup_hours": 1,
         "monthly_usd": 99,
         "lockin": 4
       },
@@ -207,6 +211,7 @@
       "license": "n/a (your code)",
       "cost": {
         "setup_hours": 120,
+        "ai_setup_hours": 40,
         "monthly_usd": 5,
         "lockin": 4
       },

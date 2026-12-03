@@ -18,6 +18,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 3,
+        "ai_setup_hours": 1,
         "monthly_usd": 30,
         "lockin": 3
       },
@@ -66,6 +67,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 2,
+        "ai_setup_hours": 1,
         "monthly_usd": 30,
         "lockin": 2
       },
@@ -113,6 +115,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 1,
+        "ai_setup_hours": 0.5,
         "monthly_usd": 40,
         "lockin": 2
       },
@@ -160,6 +163,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 1,
+        "ai_setup_hours": 0.5,
         "monthly_usd": 10,
         "lockin": 2
       },
@@ -207,6 +211,7 @@
       "license": "GPL-3.0",
       "cost": {
         "setup_hours": 24,
+        "ai_setup_hours": 10,
         "monthly_usd": 20,
         "lockin": 3
       },

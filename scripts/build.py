@@ -40,7 +40,8 @@ def warn(curve, msg):
 # thing. `cost` is the cost index (lower is better); the rest are 0-10, higher
 # better. The viewer lets you put any two on the axes.
 METRIC_META = {
-    "cost":        {"label": "cost to adopt", "dir": -1, "hint": "cheaper is better"},
+    "cost":        {"label": "cost to adopt", "dir": -1, "hint": "cheaper is better — human adopter"},
+    "cost_ai":     {"label": "cost (AI-assisted)", "dir": -1, "hint": "cheaper is better — an agent writes it"},
     "quality":     {"label": "quality",        "dir": 1,  "hint": "ceiling of the result"},
     "speed":       {"label": "speed",          "dir": 1,  "hint": "domain speed — runtime / latency / throughput"},
     "maintenance": {"label": "maintenance",    "dir": 1,  "hint": "low ongoing upkeep (10 = set and forget)"},
@@ -60,6 +61,15 @@ ASPECTS = ("quality", "speed", "maintenance")
 def cost_index(cost):
     """Shared axis: x = 2.0*ln(1+h/8) + 1.5*ln(1+usd/50) + 0.5*(lockin-1)."""
     h = float(cost["setup_hours"])
+    usd = float(cost["monthly_usd"])
+    lockin = int(cost["lockin"])
+    return 2.0 * math.log(1 + h / 8.0) + 1.5 * math.log(1 + usd / 50.0) + 0.5 * (lockin - 1)
+
+
+def cost_index_ai(cost):
+    """Same formula on `ai_setup_hours`: cost to adopt when an agent writes it,
+    which collapses the learning/typing half but not ops, money or lock-in."""
+    h = float(cost["ai_setup_hours"])
     usd = float(cost["monthly_usd"])
     lockin = int(cost["lockin"])
     return 2.0 * math.log(1 + h / 8.0) + 1.5 * math.log(1 + usd / 50.0) + 0.5 * (lockin - 1)
@@ -99,11 +109,13 @@ def validate_entry(curve, e, seen_ids):
     if not isinstance(e.get("open_source"), bool):
         err(curve, f"{eid}: open_source must be a boolean")
     cost = e.get("cost", {})
-    if not isinstance(cost, dict) or not {"setup_hours", "monthly_usd", "lockin"} <= set(cost):
-        err(curve, f"{eid}: cost must have setup_hours, monthly_usd, lockin")
+    if not isinstance(cost, dict) or not {"setup_hours", "ai_setup_hours", "monthly_usd", "lockin"} <= set(cost):
+        err(curve, f"{eid}: cost must have setup_hours, ai_setup_hours, monthly_usd, lockin")
     else:
         if not (0 <= float(cost["setup_hours"])):
             err(curve, f"{eid}: setup_hours must be >= 0")
+        if not (0 <= float(cost["ai_setup_hours"])):
+            err(curve, f"{eid}: ai_setup_hours must be >= 0")
         if not (0 <= float(cost["monthly_usd"])):
             err(curve, f"{eid}: monthly_usd must be >= 0")
         if int(cost["lockin"]) not in (1, 2, 3, 4, 5):
@@ -334,8 +346,8 @@ def site_payload(parsed):
                        + BLEND_WEIGHTS["speed"] * a["speed"]
                        + BLEND_WEIGHTS["maintenance"] * a["maintenance"]
                        + BLEND_WEIGHTS["cheapness"] * cheapness(pos[i][0]))
-            return {"cost": round(pos[i][0], 3), "quality": a["quality"],
-                    "speed": a["speed"], "maintenance": a["maintenance"],
+            return {"cost": round(pos[i][0], 3), "cost_ai": round(cost_index_ai(e["cost"]), 3),
+                    "quality": a["quality"], "speed": a["speed"], "maintenance": a["maintenance"],
                     "payoff": e["payoff"], "blended": round(blended, 2)}
 
         items = []

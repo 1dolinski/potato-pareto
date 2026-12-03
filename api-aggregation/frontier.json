@@ -17,6 +17,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 1,
+        "ai_setup_hours": 0.5,
         "monthly_usd": 20,
         "lockin": 2
       },
@@ -64,6 +65,7 @@
       "license": "self-hostable (see repo)",
       "cost": {
         "setup_hours": 1,
+        "ai_setup_hours": 0.5,
         "monthly_usd": 20,
         "lockin": 3
       },
@@ -112,6 +114,7 @@
       "license": "proprietary",
       "cost": {
         "setup_hours": 2,
+        "ai_setup_hours": 1,
         "monthly_usd": 0,
         "lockin": 3
       },
@@ -159,6 +162,7 @@
       "license": "self-host (see repo)",
       "cost": {
         "setup_hours": 80,
+        "ai_setup_hours": 24,
         "monthly_usd": 10,
         "lockin": 3
       },

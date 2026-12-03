@@ -68,6 +68,15 @@ comparable across folders.
   x = 2.0*ln(1 + setup_hours/8) + 1.5*ln(1 + monthly_usd/50) + 0.5*(lockin - 1)
   ```
 
+  **Cost is adopter-relative — and AI moves it.** `setup_hours` is what a *human*
+  pays to learn the thing. In an AI world that half collapses: an agent writes
+  Rust about as readily as Python, so the borrow checker costs iterations, not
+  careers. Every option also carries `ai_setup_hours`, and the viewer has a
+  **"Who's adopting?"** toggle (`cost` vs `cost (AI-assisted)`) — same formula, so
+  Rust stops costing ~30× Python and the "rewrite it in Rust" frontier flattens a
+  lot. Ops, money and lock-in do *not* collapse: self-hosting GPUs is expensive
+  whoever writes the code.
+
   where `setup_hours` is realistic time to productive use, `monthly_usd` is
   recurring cost, and `lockin` (1–5) is how hard it is to walk away
   (1 = swap in an afternoon, 5 = rewriting your data model).

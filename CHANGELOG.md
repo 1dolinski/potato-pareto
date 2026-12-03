@@ -13,6 +13,14 @@ The data schema carries its own `schema_version`.
 
 ## [Unreleased]
 
+### Added
+
+- **AI-assisted cost axis** (`cost_ai`) and a **"Who's adopting?"** toggle in the
+  viewer. Cost to adopt is computed twice — for a human (`setup_hours`) and for an
+  agent (`ai_setup_hours`) — so the Rust-vs-Python gap reflects that AI writes both
+  about as readily, not just human learning time. Ops, money and lock-in do not
+  collapse. Schema: `cost.ai_setup_hours` is now required.
+
 ### Changed
 
 - README now leads with an explicit **"For agents: start with `llms.txt`"**
