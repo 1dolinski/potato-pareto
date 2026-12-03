@@ -34,6 +34,7 @@ Switch axes in the [viewer](../index.html#repo-visualization).
 | Tool | Cost | Payoff |
 |---|---|---|
 | GitHub Insights (built-in) | ~0 | 5 |
+| Repo Visualizer (GitHub Next) | ~0.25 h (Action, archived) | 5 |
 | **Git Truck** | ~0.5 h (`npx -y git-truck`) | 8 |
 | markmap | ~0.5 h | 5.5 |
 | Gource | ~1 h | 6 |
@@ -42,6 +43,7 @@ Switch axes in the [viewer](../index.html#repo-visualization).
 | GitDiagram | ~0 (URL swap) | 7.5 |
 | DeepWiki | ~0 (URL swap) | 8 |
 | DeepWiki-Open | ~2 h (self-host) | 8 |
+| CodeFlow | ~0 (paste URL) | 7.5 |
 | dependency-cruiser | ~1 h | 7.5 |
 | XState / Stately viz | ~0.5 h | 6 |
 | Structurizr | ~3 h | 6.5 |
@@ -68,6 +70,13 @@ search is overkill for one repo) are dominated.
 one build-vs-buy pair here: identical output — an AI-written wiki with diagrams — differing
 only in who runs it. Both are dominated on cost vs payoff by the local tools, but pick
 DeepWiki-Open if the code must stay on your own machines.
+
+## Not scored
+
+Three more tools in this space are real but too small or frozen to rank: **GitHubTree**
+(~200 stars, structure tree), **VS Code Repo Stats** (~5 stars, in-editor treemap + churn)
+and **ProjectMind** (~5 stars, v0.12 — AI-guided tours and 16 diagram kinds including
+activity heatmap and timeline river). Worth a look; not yet worth a verdict.
 
 ## Refresh
 

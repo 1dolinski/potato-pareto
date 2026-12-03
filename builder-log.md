@@ -118,4 +118,9 @@ Do not edit or delete past lines.
   observed from behaviour (pm4py process mining). Frontier = {coding-agent-skill,
   pm4py, swimm-system-intelligence}. Kept as its own curve rather than folding into
   repo-visualization because the OUTPUT differs: business rules you hand to an
-  analyst, not a picture of the files.
+- 2026-12-03 repo-visualization 13 → 15: added codeflow (~5.6k stars, MIT — paste a
+  URL for folder/layer/churn/blast modes plus a health grade) and githubocto's
+  repo-visualizer (the original folder-tree SVG Action, now archived). Left
+  GitHubTree (~200), VS Code Repo Stats (~5) and ProjectMind (~5, v0.12) as links
+  under a new 'Not scored' heading rather than scoring projects too small to rank.
+  Frontier unchanged (github-insights, git-truck, codecharta, codescene).

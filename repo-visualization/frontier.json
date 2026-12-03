@@ -10,7 +10,7 @@
     "https://sourcegraph.com/pricing"
   ],
   "last_verified": "2026-12",
-  "notes": "Four different pictures get called 'visualize the repo': (1) change over time — gource (animated history), GitHub Insights; (2) structure + category/activity — git-truck (treemap: colour = file type or author, size = commits/line changes, over a time range), CodeCharta's 3D city, dependency graphs; (3) behavioural 'where the bugs are' — CodeScene hotspots, change coupling, knowledge maps; (4) state machines — XState/Stately, only if the code models a statechart. Two common asks have no native repo tool: a MINDMAP (markmap renders an outline you feed it, not the code; GitDiagram and ProjectMind are the closest code-native component maps) and a category×activity view (git-truck is the exact fit). cost = your setup hours + money to first insight; payoff = how much of the picture you actually get.",
+  "notes": "Four different pictures get called 'visualize the repo': (1) change over time — gource (animated history), GitHub Insights; (2) structure + category/activity — git-truck (treemap: colour = file type or author, size = commits/line changes, over a time range), CodeCharta's 3D city, dependency graphs; (3) behavioural 'where the bugs are' — CodeScene hotspots, change coupling, knowledge maps; (4) state machines — XState/Stately, only if the code models a statechart. Two common asks have no native repo tool: a MINDMAP (markmap renders an outline you feed it, not the code; GitDiagram and ProjectMind are the closest code-native component maps) and a category×activity view (git-truck is the exact fit). Also in this space but not scored here, because they are too small or frozen to rank: GitHubTree (~200 stars, structure tree), VS Code Repo Stats (~5 stars, in-editor treemap + churn), ProjectMind (~5 stars, v0.12, AI-guided tours + 16 diagram kinds). cost = your setup hours + money to first insight; payoff = how much of the picture you actually get.",
   "entries": [
     {
       "id": "github-insights",
@@ -652,6 +652,107 @@
       "verdict": "The 'build' answer to DeepWiki: same AI wiki and diagrams, MIT, self-hosted, your own keys, nothing leaves your machine. Dominated on cost vs payoff by the plain local tools — but it is the one to pick when you want the wiki artifact AND the code must stay off someone else's servers.",
       "added": "2026-12-03T20:44:48Z",
       "updated": "2026-12-03T20:44:48Z"
+    },
+    {
+      "id": "codeflow",
+      "name": "CodeFlow",
+      "kind": "tool",
+      "homepage": "https://github.com/braedonsaunders/codeflow",
+      "open_source": true,
+      "license": "MIT",
+      "cost": {
+        "setup_hours": 0.5,
+        "ai_setup_hours": 0.5,
+        "monthly_usd": 0,
+        "lockin": 2
+      },
+      "payoff": 7.5,
+      "aspects": {
+        "quality": 7,
+        "speed": 9,
+        "maintenance": 7
+      },
+      "signals": {
+        "adoption": {
+          "value": "~5.6k stars, MIT; paste any GitHub URL in the browser — no install, no account",
+          "source": "https://github.com/braedonsaunders/codeflow",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "active (pushed 2026-10-20)",
+          "source": "https://github.com/braedonsaunders/codeflow",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "visualisation modes: folder, layer, churn, blast, code; plus health grade, pattern detection and PR impact analysis",
+          "source": "https://github.com/braedonsaunders/codeflow",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Churn mode colours files by commit frequency (hot spots) and blast-radius mode answers 'if I change this file, what breaks?' — two of the questions the local tools need a config for",
+            "source": "https://github.com/braedonsaunders/codeflow",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/braedonsaunders/codeflow"
+      ],
+      "verdict": "The fastest zero-install way to see churn AND change-impact together: paste a repo URL and switch between folder, layer and churn colouring, with a blast-radius view and an A-F health grade. Dominated here only because it is a one-shot heuristic map — Git Truck gives git facts and CodeCharta adds real metrics — but for a ten-second look it is the best on the curve.",
+      "added": "2026-12-03T21:03:45Z",
+      "updated": "2026-12-03T21:03:45Z"
+    },
+    {
+      "id": "githubocto-repo-visualizer",
+      "name": "Repo Visualizer (GitHub Next)",
+      "kind": "tool",
+      "homepage": "https://github.com/githubocto/repo-visualizer",
+      "open_source": true,
+      "license": "MIT",
+      "cost": {
+        "setup_hours": 0.25,
+        "ai_setup_hours": 0.25,
+        "monthly_usd": 0,
+        "lockin": 1
+      },
+      "payoff": 5,
+      "aspects": {
+        "quality": 5.5,
+        "speed": 8,
+        "maintenance": 3
+      },
+      "signals": {
+        "adoption": {
+          "value": "~1.3k stars; the origin of the 'diagram of your repo' README image",
+          "source": "https://github.com/githubocto/repo-visualizer",
+          "as_of": "2026-12"
+        },
+        "activity": {
+          "value": "ARCHIVED by GitHub Next (last push 2026-01-22) — frozen, not broken",
+          "source": "https://github.com/githubocto/repo-visualizer",
+          "as_of": "2026-12"
+        },
+        "changelog": {
+          "value": "a GitHub Action that regenerates diagram.svg on every push; excluded_paths and colour-scheme options",
+          "source": "https://github.com/githubocto/repo-visualizer",
+          "as_of": "2026-12"
+        },
+        "evals": [
+          {
+            "value": "Renders the folder tree as an SVG committed to your repo: circle colour = file type, circle size = file size. Structure only — no history, no dependencies, no health",
+            "source": "https://githubnext.com/projects/repo-visualization/",
+            "as_of": "2026-12"
+          }
+        ]
+      },
+      "evidence": [
+        "https://github.com/githubocto/repo-visualizer",
+        "https://githubnext.com/projects/repo-visualization/"
+      ],
+      "verdict": "The original folder-tree SVG Action: colour by file type, size by file size, regenerated on every push and committed to the README. Archived by GitHub Next, so it is frozen — it still works, but pick Git Truck or CodeCharta unless you specifically want a static structure image in your repo.",
+      "added": "2026-12-03T21:03:45Z",
+      "updated": "2026-12-03T21:03:45Z"
     }
   ],
   "default_axes": {
@@ -667,5 +768,5 @@
     "why": "Run the free local tools yourself. Git Truck gives the category × activity view (colour by file type or author, size by commits) in one npx command — the fastest high-payoff start. CodeCharta goes deeper (metrics + dependencies + domain view). If you truly want a mindmap, markmap renders an outline you feed it; for a zero-install architecture map, GitDiagram."
   },
   "added": "2026-12-03T20:15:09Z",
-  "updated": "2026-12-03T20:44:48Z"
+  "updated": "2026-12-03T21:03:45Z"
 }
