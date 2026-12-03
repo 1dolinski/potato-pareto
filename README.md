@@ -105,6 +105,8 @@ in doubt, re-check there before trusting a row:
 potato-pareto/
 ├── README.md              ← you are here
 ├── index.html             ← open in a browser: tab through every frontier
+├── llms.txt               ← agent quick-start (contract, metrics, curve index)
+├── CHANGELOG.md           ← what changed per release
 ├── CONTRIBUTING.md        ← the rules (read before any PR)
 ├── schema/
 │   └── frontier.schema.json   the shape every curve must validate against
@@ -165,8 +167,13 @@ JSON instead of a fresh research session. The contract is deliberately small:
 need → curve folder → frontier.json → non-dominated set → build vs buy verdict
 ```
 
+**Agents: start at [`llms.txt`](llms.txt)** — one fetch gets the contract, the
+metric vocabulary and frontier rule, and the per-curve index with each curve's
+default axes.
+
 If you change a frontier, append one line to `builder-log.md` saying what you
-chose and what it beat. That log is the paper trail of the cache.
+chose and what it beat, and note it under `[Unreleased]` in `CHANGELOG.md`. That
+pair is the paper trail of the cache.
 
 ---
 

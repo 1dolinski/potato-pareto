@@ -1,0 +1,67 @@
+# Changelog
+
+All notable changes to Potato Pareto are documented here.
+
+This file is the human-facing release log. It is **not** the same as
+[`builder-log.md`](builder-log.md): the builder log is the append-only record of
+*why* a thing was chosen over its alternative (one line per decision), while this
+changelog is the *what changed* summary per release.
+
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The data schema carries its own `schema_version`.
+
+## [Unreleased]
+
+## [0.3.0] - 2026-12-03
+
+### Added
+
+- **Switchable axes.** Every option is scored on `quality`, `speed` (domain
+  speed: runtime / latency / throughput), and `maintenance` (low ongoing
+  upkeep), alongside the existing `cost` and `payoff`; `blended` is computed.
+  The viewer puts any two on the axes and recomputes the frontier for that pair.
+- **Jev-picked default axes.** `scripts/choose_default_axes.py` asks Jev
+  (TypeSafe System One) one typed `choice` per curve for its default value axis,
+  recording the model and confidence in each `frontier.json` (`default_axes`).
+- **Display filter** in the viewer (all / open source / proprietary) that hides
+  points without changing the computed frontier.
+- `llms.txt` — an agent quick-start (what this is, how to use it as a cache).
+- This `CHANGELOG.md`.
+
+### Changed
+
+- `speed` is now **domain** speed, not developer velocity (the velocity reading
+  collapsed app-performance's frontier to a single point).
+- The X axis renders as a natural number line (cheapest on the left); metric
+  direction affects only the frontier comparison, never the axis layout.
+- `schema/frontier.schema.json`: `aspects` is now required on every entry;
+  `default_axes` and the `metric` enum added.
+
+## [0.2.0] - 2026-12-03
+
+### Added
+
+- `index.html` — a self-contained visualizer (data embedded, so it opens from
+  `file://` with no server): tabs per curve, SVG scatter with the non-dominated
+  staircase, dashed edges from each dominated option to what beats it, a
+  click-through evidence panel, light/dark, hash routing, arrow-key navigation.
+- `scripts/site_template.html` — the page shell the visualizer is generated from.
+- CI now fails if `index.html` is stale.
+
+## [0.1.0] - 2026-12-03
+
+### Added
+
+- Initial release: nine Pareto curves (`app-performance`, `llm-models`,
+  `social-publishing`, `api-aggregation`, `web-data`, `media-generation`,
+  `design-systems`, `memory-context`, `decision-models`).
+- `schema/frontier.schema.json` — the curve data shape.
+- `scripts/build.py` — stdlib-only validate + render (generates `frontier.md`).
+- GitHub Actions `validate` workflow, PR template, and strict contribution rules.
+- `builder-log.md` — the append-only decision log.
+
+[Unreleased]: https://github.com/1dolinski/potato-pareto/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/1dolinski/potato-pareto/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/1dolinski/potato-pareto/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/1dolinski/potato-pareto/releases/tag/v0.1.0

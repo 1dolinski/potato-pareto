@@ -1,0 +1,95 @@
+# Potato Pareto
+
+> An open-source cache of Pareto frontiers for build-vs-buy decisions. One folder
+> per need; each holds the non-dominated set of options plus the evidence
+> (downloads, updates, changelog, evals) that put them there. Use it as a cache so
+> an agent does not re-derive the same decision every session.
+
+Repo: https://github.com/1dolinski/potato-pareto · License: MIT · Data format:
+JSON (validated and rendered by a stdlib-only Python script; no dependencies).
+
+Raw base for machine fetches:
+`https://raw.githubusercontent.com/1dolinski/potato-pareto/main/`
+
+## What this is for
+
+Agents and people keep re-researching the same questions: *should I rewrite this
+in Rust?*, *which model is best per dollar today?*, *is there an open-source
+social scheduler?*, *do I build my own API aggregator or buy one?* Each is a
+frontier. The frontier is stable enough to cache, and re-deriving it wastes work
+and tokens.
+
+## How to use it as a cache (the contract)
+
+```
+need -> curve folder -> frontier.json -> non-dominated set -> build-vs-buy verdict
+```
+
+1. Match the task to a curve below (by need, not by product name).
+2. Read that folder's `frontier.json` — the source of truth. (`frontier.md` is a
+   generated table; `index.html` is a generated visualizer. Do not parse those
+   for data.)
+3. The **non-dominated set** on the chosen axes is the recommendation; every
+   other option names what beats it and by how much.
+
+## Metrics (shared vocabulary, so curves are comparable)
+
+| metric | good direction | meaning |
+| --- | --- | --- |
+| `cost` | lower | cost to adopt — hours + recurring money + lock-in, log-scaled |
+| `quality` | higher | ceiling of the result: how good the output is when it works |
+| `speed` | higher | **domain** speed: how fast it performs the job (runtime / latency / throughput) |
+| `maintenance` | higher | low ongoing upkeep; 10 = set and forget |
+| `blended` | higher | weighted mix of the above (below) |
+| `payoff` | higher | overall leverage on the need (canonical value axis) |
+
+```
+cost index  x = 2.0*ln(1 + setup_hours/8) + 1.5*ln(1 + monthly_usd/50) + 0.5*(lockin - 1)
+blended       = 0.4*quality + 0.2*speed + 0.2*maintenance + 0.2*cheapness
+cheapness     = 10 * (1 - (x - min_x) / (max_x - min_x))   # per curve, cheapest = 10
+```
+
+## The frontier rule
+
+A option **A dominates B** iff A is at least as good as B on *both* chosen axes
+and strictly better on at least one. Identical points are a *tie*, not domination.
+The **frontier** is the set of options nothing dominates — compute it over the
+chosen pair of metrics (a different pair is a different frontier).
+
+## Curves
+
+Each: need -> default axes (the pair the viewer opens on). `x` is always `cost`.
+
+- [app-performance](app-performance/frontier.json) — make a service/CLI fast enough that raw speed stops being the bottleneck. Default: cost vs **speed**.
+- [llm-models](llm-models/frontier.json) — pick the model with the most capability per dollar. Default: cost vs **quality**.
+- [social-publishing](social-publishing/frontier.json) — post and schedule across social accounts without a per-seat tax. Default: cost vs **quality**.
+- [api-aggregation](api-aggregation/frontier.json) — reach many providers through one API/key/bill instead of integrating each. Default: cost vs **maintenance**.
+- [web-data](web-data/frontier.json) — turn web pages into clean, structured data an agent can use. Default: cost vs **maintenance**.
+- [media-generation](media-generation/frontier.json) — produce images and video without hiring an artist or running a GPU farm. Default: cost vs **quality**.
+- [design-systems](design-systems/frontier.json) — ship a coherent UI without designing one from scratch. Default: cost vs **speed**.
+- [memory-context](memory-context/frontier.json) — give an agent durable, shareable memory of a project. Default: cost vs **maintenance**.
+- [decision-models](decision-models/frontier.json) — make a repeatable judgment call (score/classify/route) instead of a raw LLM prompt. Default: cost vs **quality**.
+
+## Files worth reading
+
+- [index.html](index.html) — visualizer: tab every curve, put any two metrics on
+  the axes, click a point for the evidence. Data is embedded (opens from `file://`).
+- [schema/frontier.schema.json](schema/frontier.schema.json) — the exact data shape.
+- [scripts/build.py](scripts/build.py) — validate + regenerate `frontier.md` and
+  `index.html`. Run `python3 scripts/build.py` after editing any `frontier.json`.
+- [scripts/choose_default_axes.py](scripts/choose_default_axes.py) — ask Jev for a
+  curve's default axes.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — the rules (strict: every claim cites a source).
+- [CHANGELOG.md](CHANGELOG.md) — what changed per release.
+- [builder-log.md](builder-log.md) — append-only log: what was chosen and what it beat.
+
+## Contribution rules (short form)
+
+- Every claim cites a **source URL** and an **`as_of`** date. No source, no row.
+- Do not fabricate numbers; unknowns are `null` plus a note.
+- Edit `frontier.json` only — never hand-edit `frontier.md` or `index.html`; run
+  `python3 scripts/build.py`, which CI checks for staleness.
+
+## Optional
+
+- [README.md](README.md) — the same story for humans, with the rationale.

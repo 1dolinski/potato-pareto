@@ -110,6 +110,12 @@ Every change appends exactly one line to `builder-log.md` at the repo root:
 
 What you chose and what it beat. Append-only; never rewrite history.
 
+## The changelog
+
+Human-facing changes also go under `[Unreleased]` in `CHANGELOG.md` (Keep a
+Changelog format). The builder log is *why* (per decision); the changelog is
+*what changed* (per release). Update both when you add or move rows or curves.
+
 ## Review
 
 PRs need one approval and a green **validate** check. Reviewers check the

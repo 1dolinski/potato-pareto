@@ -25,4 +25,5 @@
 - [ ] Every new/changed signal has a `source` and an `as_of`.
 - [ ] I did not fabricate any number; unknowns are `null` with a note.
 - [ ] I appended exactly one line to `builder-log.md`.
+- [ ] I noted the change under `[Unreleased]` in `CHANGELOG.md`.
 - [ ] No near-duplicate rows; cost is the reader's hours/dollars, not the vendor's claim.

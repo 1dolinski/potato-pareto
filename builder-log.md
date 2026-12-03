@@ -29,3 +29,6 @@ Do not edit or delete past lines.
 - 2026-12-03 axis orientation: the X axis is a natural number line (cheap left),
   never flipped by metric direction; direction affects only the frontier
   comparison. Caught by rendering cost-on-x and finding cheap on the right.
+- 2026-12-03 agent onboarding: added `llms.txt` (contract + metric vocabulary +
+  curve index in one fetch) and `CHANGELOG.md` (Keep a Changelog); beat pointing
+  agents at the README, which is human-framed and long.
