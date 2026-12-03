@@ -13,3 +13,4 @@ venv/
 
 # Generated scratch
 *.tmp
+.vercel

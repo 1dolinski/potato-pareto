@@ -5,8 +5,9 @@
 > (downloads, updates, changelog, evals) that put them there. Use it as a cache so
 > an agent does not re-derive the same decision every session.
 
-Repo: https://github.com/1dolinski/potato-pareto · License: MIT · Data format:
-JSON (validated and rendered by a stdlib-only Python script; no dependencies).
+Repo: https://github.com/1dolinski/potato-pareto · Live: https://potato-pareto.vercel.app
+· License: MIT · Data format: JSON (validated and rendered by a stdlib-only
+Python script; no dependencies).
 
 Raw base for machine fetches:
 `https://raw.githubusercontent.com/1dolinski/potato-pareto/main/`

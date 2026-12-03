@@ -193,6 +193,8 @@ evidence behind it.
   horizontally (so the list can grow without wrapping) and reorder by what you
   opened last (stored in `localStorage`); the active curve sits first.
 - **Deep-link a view:** `index.html#llm-models?x=quality&y=maintenance`.
+- **Live:** <https://potato-pareto.vercel.app> (deployed from this repo; `/feedback`
+  and `/llms.txt` work there).
 - Works straight from disk (data embedded, so `file://` needs no fetch);
   **← / →** switch curves. Styled with the [Slush](https://styles.refero.design/)
   sticker-book system (pastel paper, black outlines, pill shapes).

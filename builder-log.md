@@ -55,3 +55,7 @@ Do not edit or delete past lines.
   (build|buy + pick) shown as a header chip, and turned the curve tabs into an
   MRU carousel (localStorage order, active first) so the list scales as curves are
   added. Beat a wrapping pill row, which gets tall and unordered.
+- 2026-12-03 deploy: pushed to Vercel (project 413-potato-pareto, alias
+  potato-pareto.vercel.app). Had to disable the team's Vercel Authentication
+  (ssoProtection) — it defaults to "all_except_custom_domains", which SSO-gated
+  the site with a 302 until turned off.
