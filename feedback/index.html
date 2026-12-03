@@ -166,15 +166,42 @@ npx vercel --prod # production</pre></div>
   <section class="blk" id="connect">
     <h2 class="sec"><span class="sec-num">3</span>Connect your agent</h2>
     <div class="card card--mint">
-      <p style="margin-top:0"><b>Point your agent at this repo and it stops re-deriving build-vs-buy decisions.</b> <code>llms.txt</code> carries the cache contract, the metric vocabulary, the frontier rule, and every curve. Copy the block and paste it into your agent.</p>
+      <p style="margin-top:0"><b>Point your agent at this repo and it stops re-deriving build-vs-buy decisions.</b> <code>llms.txt</code> carries the cache contract, the metric vocabulary, the frontier rule, and every curve. Copy a block and paste it into your agent — a <b>general</b> one for anything, and a <b>coding</b> one scoped to engineering choices.</p>
+      <p style="font:700 12px var(--font-ui);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 6px">General — anything</p>
       <div class="snippet"><button class="btn" data-copy>Copy</button><pre id="agentPrompt">Use Potato Pareto as a cache for build-vs-buy decisions.
 Read: https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
 
-When the task is "should I build or buy X" — a Rust rewrite, a model, a
-scheduler, an API aggregator, a design system, memory, a decision model —
-find the matching curve, read its frontier.json, and prefer the non-dominated
-options. Cite each option's source URL and as_of date, and don't re-derive the
-frontier from scratch.</pre></div>
+Before you build OR buy anything — a language or runtime, a model, a dataset, a
+scheduler, an API or data aggregator, a design system, memory/context, a decision
+model, a health screen, a physical build, even an idea list — check whether a
+curve already covers the need. This is for ANY "should I build or buy X" call,
+not just software.
+
+If a curve matches: read its frontier.json, prefer the non-dominated options, and
+cite each option's source URL and as_of date. Do not re-derive the frontier — the
+whole point is to stop re-researching what has already been decided.
+
+If no curve matches: say so explicitly, then contribute one (see /feedback)
+instead of guessing a comparison from memory.</pre></div>
+      <p style="font:700 12px var(--font-ui);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 6px">Coding</p>
+      <div class="snippet"><button class="btn" data-copy>Copy</button><pre id="agentPromptCoding">Use Potato Pareto as a cache for build-vs-buy decisions while coding.
+Read: https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
+
+Before you add a dependency, service, model or subsystem, check the engineering
+curves first — they already answer the recurring calls:
+  app-performance   — should we rewrite this hot path in Rust/Go?
+  llm-models        — which model, per dollar?
+  api-aggregation   — build or buy the key-router / API layer?
+  web-data          — build or buy the scraper + extraction?
+  design-systems    — adopt a UI kit instead of designing one?
+  memory-context    — adopt ICM/GBrain instead of hand-rolling memory?
+  decision-models   — adopt a typed decision model over a raw LLM prompt?
+  media-generation, social-publishing, sha256-risk
+
+Match the task to a curve, read its frontier.json, prefer the non-dominated
+options, and adopt the winner instead of re-implementing it. Cite each option's
+source URL and as_of date in your commit or PR. If no curve fits: note the gap
+and open a PR adding one (see /feedback) — don't invent a comparison.</pre></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
         <a class="btn btn--fill" href="https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt" target="_blank" rel="noopener">Open llms.txt ↗</a>
         <a class="btn" href="../">Browse the curves →</a>

@@ -198,7 +198,12 @@
   .connect__actions{display:flex;gap:10px;flex-wrap:wrap}
   .connect__copy pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--carbon);color:var(--paper);
                      border:var(--line);border-radius:20px;padding:16px;margin:0 0 12px;
-                     font:500 12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:230px;overflow:auto}
+                     font:500 12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:260px;overflow:auto}
+  .connect__tabs{display:flex;gap:6px;margin-bottom:8px}
+  .ctab{font:700 11px var(--font-ui);text-transform:uppercase;letter-spacing:.05em;border:var(--line);
+        border-radius:999px;background:var(--paper);color:var(--carbon);padding:7px 13px;cursor:pointer}
+  .ctab:hover{background:var(--sky)}
+  .ctab.active{background:var(--carbon);color:var(--paper)}
 
   /* ---- mobile tables ---- */
   .viz>*, .tables>*, .tbl-col, .chart-wrap{min-width:0}
@@ -256,14 +261,43 @@
       </div>
     </div>
     <div class="connect__copy">
-<pre id="agentPrompt">Use Potato Pareto as a cache for build-vs-buy decisions.
+      <div class="connect__tabs" role="tablist">
+        <button class="ctab active" data-variant="general" type="button">General — anything</button>
+        <button class="ctab" data-variant="coding" type="button">Coding</button>
+      </div>
+<pre id="agentPrompt" data-variant="general">Use Potato Pareto as a cache for build-vs-buy decisions.
 Read: https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
 
-When the task is "should I build or buy X" — a Rust rewrite, a model, a
-scheduler, an API aggregator, a design system, memory, a decision model —
-find the matching curve, read its frontier.json, and prefer the non-dominated
-options. Cite each option's source URL and as_of date, and don't re-derive the
-frontier from scratch.</pre>
+Before you build OR buy anything — a language or runtime, a model, a dataset, a
+scheduler, an API or data aggregator, a design system, memory/context, a decision
+model, a health screen, a physical build, even an idea list — check whether a
+curve already covers the need. This is for ANY "should I build or buy X" call,
+not just software.
+
+If a curve matches: read its frontier.json, prefer the non-dominated options, and
+cite each option's source URL and as_of date. Do not re-derive the frontier — the
+whole point is to stop re-researching what has already been decided.
+
+If no curve matches: say so explicitly, then contribute one (see /feedback)
+instead of guessing a comparison from memory.</pre>
+<pre id="agentPromptCoding" data-variant="coding" hidden>Use Potato Pareto as a cache for build-vs-buy decisions while coding.
+Read: https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
+
+Before you add a dependency, service, model or subsystem, check the engineering
+curves first — they already answer the recurring calls:
+  app-performance   — should we rewrite this hot path in Rust/Go?
+  llm-models        — which model, per dollar?
+  api-aggregation   — build or buy the key-router / API layer?
+  web-data          — build or buy the scraper + extraction?
+  design-systems    — adopt a UI kit instead of designing one?
+  memory-context    — adopt ICM/GBrain instead of hand-rolling memory?
+  decision-models   — adopt a typed decision model over a raw LLM prompt?
+  media-generation, social-publishing, sha256-risk
+
+Match the task to a curve, read its frontier.json, prefer the non-dominated
+options, and adopt the winner instead of re-implementing it. Cite each option's
+source URL and as_of date in your commit or PR. If no curve fits: note the gap
+and open a PR adding one (see /feedback) — don't invent a comparison.</pre>
       <button class="btn btn--fill" id="copyPrompt">Copy agent prompt</button>
     </div>
   </div>
@@ -706,8 +740,18 @@ function boot() {
 boot();
 let __rz; window.addEventListener('resize', () => { clearTimeout(__rz); __rz = setTimeout(renderChart, 150); });
 (function () {
-  const b = document.getElementById('copyPrompt'), p = document.getElementById('agentPrompt');
-  if (b && p) b.addEventListener('click', () => copyText(p.textContent.trim(), b));
+  const pres = { general: document.getElementById('agentPrompt'), coding: document.getElementById('agentPromptCoding') };
+  const tabs = document.querySelectorAll('.ctab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.toggle('active', x === t));
+    Object.keys(pres).forEach(k => { if (pres[k]) pres[k].hidden = (k !== t.dataset.variant); });
+  }));
+  const b = document.getElementById('copyPrompt');
+  if (b) b.addEventListener('click', () => {
+    const a = document.querySelector('.ctab.active');
+    const el = pres[(a && a.dataset.variant) || 'general'] || pres.general;
+    copyText(el.textContent.trim(), b);
+  });
 })();
 </script>
 </body>

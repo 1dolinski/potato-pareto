@@ -33,6 +33,10 @@ curl -s https://raw.githubusercontent.com/1dolinski/potato-pareto/main/schema/fr
 Raw base: `https://raw.githubusercontent.com/1dolinski/potato-pareto/main/`.
 (`llm.txt` also exists and points at `llms.txt`, for anyone who types it.)
 
+**Two copy-paste prompts** live in [`llms.txt`](llms.txt) (and on the home page and
+`/feedback`): a **general** one for any build-vs-buy call — software or not — and a
+**coding** one scoped to the engineering curves.
+
 Found a wrong row or a missing curve? **[`/feedback`](feedback/index.html)** has
 the pull-request instructions and how to deploy on Vercel.
 

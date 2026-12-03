@@ -12,6 +12,37 @@ Python script; no dependencies).
 Raw base for machine fetches:
 `https://raw.githubusercontent.com/1dolinski/potato-pareto/main/`
 
+## Paste this into your agent (general — anything)
+
+```
+Use Potato Pareto as a cache for build-vs-buy decisions.
+Read: https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
+
+Before you build OR buy anything — a language or runtime, a model, a dataset, a
+scheduler, an API or data aggregator, a design system, memory/context, a decision
+model, a health screen, a physical build, even an idea list — check whether a
+curve already covers the need. This is for ANY "should I build or buy X" call,
+not just software. Match the task to a curve, read its frontier.json, prefer the
+non-dominated options, and cite each option's source URL and as_of date. Do not
+re-derive the frontier. If no curve matches, say so and contribute one (see
+/feedback) instead of guessing.
+```
+
+## Paste this into your agent (coding focus)
+
+```
+Use Potato Pareto as a cache for build-vs-buy decisions while coding.
+Read: https://raw.githubusercontent.com/1dolinski/potato-pareto/main/llms.txt
+
+Before you add a dependency, service, model or subsystem, check the engineering
+curves first: app-performance (Rust/Go rewrite), llm-models, api-aggregation,
+web-data, design-systems, memory-context, decision-models, media-generation,
+social-publishing, sha256-risk. Match the task to a curve, read its
+frontier.json, prefer the non-dominated options, and adopt the winner instead of
+re-implementing it. Cite each option's source URL and as_of date in your commit
+or PR. If no curve fits, note the gap and open a PR adding one (see /feedback).
+```
+
 ## What this is for
 
 Agents and people keep re-researching the same questions: *should I rewrite this

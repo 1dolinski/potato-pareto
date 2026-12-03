@@ -87,3 +87,8 @@ Do not edit or delete past lines.
   real threat is Shor's on RSA/ECC) and elf-on-the-shelf (7 styles; frontier
   {opt-out, quick-props, funny-mischief, elaborate-scene}) — the second is a
   non-technical curve to show the schema generalises beyond software.
+- 2026-12-03 connect prompts: the agent prompt was software-only, so split it into
+  a General ("anything") variant and a Coding variant, shown as tabs in the
+  home-page connect block and on /feedback (copy copies the active one), with both
+  also in llms.txt. The general prompt explicitly says "any build-vs-buy call,
+  not just software".
